@@ -234,14 +234,14 @@
       padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
     }
 
     .concept-detail-text {
       flex: 1;
-      min-width: 260px;
+      min-width: 280px;
     }
 
     .concept-detail-text h4 {
@@ -257,14 +257,17 @@
     }
 
     .concept-phrase {
-      margin-top: 8px;
+      margin-top: 10px;
       font-weight: 700;
-      color: #92400e;
+      color: #78350f;
       background: #fef3c7;
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 1rem;
+      border: 1px solid #fde68a;
+      display: block;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      white-space: pre-line;
     }
 
     .audio-source-note {
@@ -393,15 +396,22 @@
       flex-direction: column;
     }
 
+    .visual-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
     .gender-ribbon {
-      align-self: flex-start;
       background: #e0f2fe;
       color: #0369a1;
       padding: 8px 18px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 1.05rem;
-      margin-bottom: 18px;
     }
 
     .gender-ribbon.female {
@@ -409,10 +419,21 @@
       color: #be185d;
     }
 
+    .anim-toggle-chip {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1.5px solid #99f6e4;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .illustration-box {
       flex: 1;
       min-height: 430px;
-      background: #f8fafc;
+      background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%);
       border: 2px dashed #cbd5e1;
       border-radius: 18px;
       display: flex;
@@ -424,11 +445,37 @@
       overflow: hidden;
     }
 
+    @keyframes stepFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-7px) scale(1.012);
+      }
+    }
+
+    .illustration-box.animated-media img,
+    .illustration-box.animated-media .placeholder-emoji {
+      animation: stepFadeIn 0.45s ease-out, gentleFloat 3.6s ease-in-out 0.45s infinite;
+    }
+
     .illustration-box img {
       max-width: 100%;
       max-height: 480px;
       object-fit: contain;
       border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.1);
     }
 
     .placeholder-emoji {
@@ -1071,8 +1118,11 @@
 
       <div class="lesson-grid">
         <div class="visual-card">
-          <div class="gender-ribbon" id="genderRibbon">👦 Erkek Çocuk Duruşu</div>
-          <div class="illustration-box" id="illustrationBox"></div>
+          <div class="visual-top-row">
+            <div class="gender-ribbon" id="genderRibbon">👦 Erkek Çocuk Duruşu</div>
+            <button class="anim-toggle-chip" id="btnToggleMediaAnim" onclick="toggleMediaAnimation()">✨ Hareket: Açık</button>
+          </div>
+          <div class="illustration-box animated-media" id="illustrationBox"></div>
         </div>
 
         <div class="info-card">
@@ -1228,12 +1278,13 @@
       ]
     };
 
+    // Tam okunuş metinlerini 'phrase' alanlarına kendi elindeki hatasız metinlerle doldurabilirsin.
     const CONCEPT_CARDS = [
       {
         id: "fatiha",
         title: "Fâtiha Sûresi",
         tag: "Namaz Suresi",
-        phrase: "Bismillâhirrahmânirrahîm • Elhamdülillahi rabbil'âlemîn...",
+        phrase: "",
         description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
         audio_url: "",
         audio_urls: [
@@ -1250,7 +1301,7 @@
         id: "subhaneke",
         title: "Sübhaneke Duası",
         tag: "Namaz Duası",
-        phrase: "Sübhânekellâhümme ve bi hamdik...",
+        phrase: "",
         description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/subhaneke.mp3"
       },
@@ -1258,7 +1309,7 @@
         id: "ettehiyyatu",
         title: "Ettehiyyâtü Duası",
         tag: "Oturuş Duası",
-        phrase: "Ettehiyyâtü lillâhi ve's-salevâtü...",
+        phrase: "",
         description: "Namazın oturuşlarında okunan, güzel sözlerin ve duaların Allah'a ait olduğunu ifade eden duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/ettehiyyatu.mp3"
       },
@@ -1266,7 +1317,7 @@
         id: "salli-barik",
         title: "Salli - Bârik Duaları",
         tag: "Son Oturuş Duası",
-        phrase: "Allâhümme salli / bârik alâ Muhammedin...",
+        phrase: "",
         description: "Son oturuşta Hz. Muhammed'e (s.a.v.) ve ailesine rahmet ve bereket dilemek için okunan dualardır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/salli_barik.mp3"
       },
@@ -1274,7 +1325,7 @@
         id: "rabbena",
         title: "Rabbenâ Duaları",
         tag: "Son Oturuş Duası",
-        phrase: "Rabbenâ âtinâ fi'd-dünyâ haseneten...",
+        phrase: "",
         description: "Son oturuşta dünyada ve ahirette güzellik dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbena.mp3"
       },
@@ -1282,7 +1333,7 @@
         id: "rabbenagfirli",
         title: "Rabbenâğfirli Duası",
         tag: "Son Oturuş Duası",
-        phrase: "Rabbenâğfir lî ve li vâlideyye...",
+        phrase: "",
         description: "Kendimiz, anne-babamız ve müminler için bağışlanma dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbenagfirli.mp3"
       },
@@ -1290,7 +1341,7 @@
         id: "kunut1",
         title: "Kunut Duası 1",
         tag: "Vitir Namazı Duası",
-        phrase: "Allâhümme innâ nesteînüke...",
+        phrase: "",
         description: "Vitir namazının üçüncü rekatında okunan kunut dualarının ilkidir.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut1.mp3"
       },
@@ -1298,7 +1349,7 @@
         id: "kunut2",
         title: "Kunut Duası 2",
         tag: "Vitir Namazı Duası",
-        phrase: "Allâhümme iyyâke na'büdü...",
+        phrase: "",
         description: "Vitir namazında Kunut 1'den sonra okunan ikinci duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut2.mp3"
       },
@@ -1306,7 +1357,7 @@
         id: "kevser",
         title: "Kevser Sûresi",
         tag: "Namaz Suresi",
-        phrase: "Bismillâhirrahmânirrahîm • İnnâ a'taynâke'l-kevser...",
+        phrase: "",
         description: "Namazlarda Fâtiha'dan sonra okunan kısa ve akıcı surelerden biridir.",
         audio_url: "",
         audio_urls: [
@@ -1320,7 +1371,7 @@
         id: "ihlas",
         title: "İhlâs Sûresi",
         tag: "Namaz Suresi",
-        phrase: "Bismillâhirrahmânirrahîm • Kul hüvellâhü ehad...",
+        phrase: "",
         description: "Allah'ın birliğini ve eşsizliğini anlatan, namazlarda sıkça okunan kısa suredir.",
         audio_url: "",
         audio_urls: [
@@ -1337,15 +1388,14 @@
         tag: "Namaz Kavramı",
         phrase: "Allahu Ekber",
         speech_phrase: "Allahü ekber.",
-        description: "Namaza başlarken kıbleye dönüp elleri kaldırarak 'Allahu Ekber' demektir.",
+        description: "Namaza başlarken kıbleye dönüp elleri kaldırarak tekbir getirmektir.",
         audio_url: ""
       },
       {
         id: "ruku",
         title: "Rükû",
         tag: "Namaz Duruşu",
-        phrase: "Sübhâne Rabbiye'l-Azîm",
-        speech_phrase: "Sübhane rabbiyel azim.",
+        phrase: "",
         description: "Namazda eğilip elleri dizlere koyarak saygı ile durmaktır.",
         audio_url: ""
       },
@@ -1353,8 +1403,7 @@
         id: "secde",
         title: "Secde",
         tag: "Namaz Duruşu",
-        phrase: "Sübhâne Rabbiye'l-A'lâ",
-        speech_phrase: "Sübhane rabbiyel ala.",
+        phrase: "",
         description: "Alın, burun, eller, dizler ve ayakların yere değdiği kulluk duruşudur.",
         audio_url: ""
       },
@@ -1362,8 +1411,7 @@
         id: "selam",
         title: "Selam",
         tag: "Namaz Sonu",
-        phrase: "Esselâmü aleyküm ve rahmetullah",
-        speech_phrase: "Esselamü aleyküm ve rahmetullah.",
+        phrase: "",
         description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
         audio_url: ""
       },
@@ -1508,14 +1556,14 @@
         { type: "tf", level: "Orta", module: "abdest", piece_index: 2, question_text: "Boyun mesh edilirken boğaz kısmı sıkıca ovulur.", is_true: false, hint_text: "Ellerin tersiyle enseden geçilir, boğaz sıkılmaz." },
         { type: "mcq", level: "Orta", module: "namaz", piece_index: 3, question_text: "Namazda ayakta durup Kur'an okumaya ne denir?", options: ["Kıyam ve Kıraat", "Secde", "Selam", "Celse"], correct_index: 0, hint_text: "Ayakta durma kıyam, Kur'an okuma kıraattir." },
         { type: "tf", level: "Zor", module: "namaz", piece_index: 4, question_text: "Namazın ilk rekatında iftitah tekbirinden sonra Sübhaneke okunur.", is_true: true, hint_text: "Namaza başlarken Sübhaneke duasını okuruz." },
-        { type: "mcq", level: "Zor", module: "namaz", piece_index: 5, question_text: "Namazın sonunda sağa ve sola dönerek ne yapılır?", options: ["Selam verilir", "Ezan okunur", "Rükûya gidilir", "Niyet bozulur"], correct_index: 0, hint_text: "'Esselâmü aleyküm ve rahmetullah' diyerek selam veririz." }
+        { type: "mcq", level: "Zor", module: "namaz", piece_index: 5, question_text: "Namazın sonunda sağa ve sola dönerek ne yapılır?", options: ["Selam verilir", "Ezan okunur", "Rükûya gidilir", "Niyet bozulur"], correct_index: 0, hint_text: "Namaz bitiminde sağa ve sola selam veririz." }
       ],
       [
         { type: "tf", level: "Kolay", module: "abdest", piece_index: 0, question_text: "Abdestte el ve ayak parmak aralarının kuru kalmamasına dikkat edilir.", is_true: true, hint_text: "Parmak aralarının ıslanması temizlik için önemlidir." },
         { type: "mcq", level: "Kolay", module: "abdest", piece_index: 1, question_text: "Abdestte hangi organ mesh edilir?", options: ["Baş", "Yüz", "Kollar", "Ayaklar"], correct_index: 0, hint_text: "Baş mesh edilir; yüz, kollar ve ayaklar yıkanır." },
         { type: "mcq", level: "Orta", module: "abdest", piece_index: 2, question_text: "Kulaklar mesh edilirken hangi parmaklar kulak kıvrımlarına sürülür?", options: ["İşaret parmakları", "Serçe parmaklar", "Topuklar", "Dirsekler"], correct_index: 0, hint_text: "İşaret parmakları kulak kıvrımlarına, başparmaklar arkasına sürülür." },
         { type: "tf", level: "Orta", module: "namaz", piece_index: 3, question_text: "Namazda kıyam duruşunda gözlerimiz tavana bakar.", is_true: false, hint_text: "Gözlerimiz secde edeceğimiz yere bakar; bu ifade yanlıştır." },
-        { type: "mcq", level: "Zor", module: "namaz", piece_index: 4, question_text: "Secdede en az kaç defa tesbih okunur?", options: ["3 defa", "1 defa", "10 defa", "15 defa"], correct_index: 0, hint_text: "Secdede genellikle üç kez 'Sübhâne Rabbiye'l-A'lâ' denir." },
+        { type: "mcq", level: "Zor", module: "namaz", piece_index: 4, question_text: "Secdede en az kaç defa tesbih okunur?", options: ["3 defa", "1 defa", "10 defa", "15 defa"], correct_index: 0, hint_text: "Secdede genellikle üç kez tesbih okunur." },
         { type: "tf", level: "Zor", module: "namaz", piece_index: 5, question_text: "Namazın son oturuşunda Ettehiyyâtü, Salli-Bârik ve Rabbenâ duaları okunur.", is_true: true, hint_text: "Son oturuşta bu dualar sırasıyla okunur." }
       ],
       [
@@ -1545,6 +1593,7 @@
     let currentModule = "abdest";
     let currentGender = "male";
     let currentStepIndex = 0;
+    let mediaAnimationEnabled = true;
 
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
@@ -1569,6 +1618,14 @@
 
     function getQuestionKey(q, idx) {
       return `${q.module || "genel"}::${q.question_text || idx}`;
+    }
+
+    function toggleMediaAnimation() {
+      mediaAnimationEnabled = !mediaAnimationEnabled;
+      const box = document.getElementById("illustrationBox");
+      const btn = document.getElementById("btnToggleMediaAnim");
+      if (box) box.classList.toggle("animated-media", mediaAnimationEnabled);
+      if (btn) btn.textContent = mediaAnimationEnabled ? "✨ Hareket: Açık" : "⏸ Hareket: Kapalı";
     }
 
     function getSelectedSpeechRate() {
@@ -1795,9 +1852,10 @@
       });
 
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
+      const phraseDisplay = (active.phrase || "").trim() || "Tam okunuş metni bu kartın 'phrase' alanına eklenecek.";
       document.getElementById("conceptDetailTitle").textContent = active.title;
       document.getElementById("conceptDetailDesc").textContent = active.description;
-      document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade: ${active.phrase}`;
+      document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade:\n${phraseDisplay}`;
 
       const validList = Array.isArray(active.audio_urls)
         ? active.audio_urls.map(u => (u || "").trim()).filter(Boolean)
@@ -1818,12 +1876,12 @@
 
     function speakSelectedConcept() {
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
-      const spokenPhrase = active.speech_phrase || active.phrase;
+      const spokenPhrase = (active.speech_phrase || active.phrase || "").trim();
       const fallbackSegments = [
         active.title,
         spokenPhrase,
         active.description
-      ];
+      ].filter(Boolean);
       const onStatus = msg => {
         const el = document.getElementById("conceptAudioStatus");
         if (el) el.textContent = msg;
@@ -2042,6 +2100,7 @@
       const ribbon = document.getElementById("genderRibbon");
       const noteText = document.getElementById("genderNoteText");
       const illBox = document.getElementById("illustrationBox");
+      illBox.classList.toggle("animated-media", mediaAnimationEnabled);
 
       const imgUrl = currentGender === "male" ? step.male_image_url : step.female_image_url;
       const genderNote = currentGender === "male" ? step.male_note : step.female_note;
