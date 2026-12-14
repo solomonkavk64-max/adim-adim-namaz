@@ -192,7 +192,7 @@
 
     .concept-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -239,6 +239,11 @@
       gap: 16px;
     }
 
+    .concept-detail-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
     .concept-detail-text h4 {
       font-size: 1.25rem;
       color: var(--primary-dark);
@@ -260,6 +265,31 @@
       padding: 6px 12px;
       border-radius: 10px;
       font-size: 1rem;
+    }
+
+    .audio-source-note {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .stop-audio-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .order-chips {
@@ -974,7 +1004,7 @@
         <span class="badge">✨ 4. Sınıf Keşif Etkinlikleri</span>
         <div class="activity-buttons">
           <button class="activity-toggle-btn" id="btnToggleConcepts" onclick="toggleActivityPanel('concepts')">
-            🔊 Sesli Kavram ve Dua Kartları
+            🔊 Dua, Sure ve Kavram Kartları
           </button>
           <button class="activity-toggle-btn" id="btnToggleMatching" onclick="toggleActivityPanel('matching')">
             🧩 Adım Adım "Ne Gelir?" Eşleştirme
@@ -983,16 +1013,20 @@
       </div>
 
       <section class="class-activity-card hidden" id="conceptsCard">
-        <h3>🔊 Sesli Kavram ve Dua Kartları</h3>
-        <p class="tray-desc">Bir kavram veya kısa söz seç; açıklamasını oku ve tek dokunuşla sesli dinle.</p>
+        <h3>🔊 Dua, Sure ve Kavram Kartları</h3>
+        <p class="tray-desc">Bir dua, namaz suresi veya kavram seç; açıklamasını oku ve harici ses dosyasını çal.</p>
         <div class="concept-grid" id="conceptGrid"></div>
         <div class="concept-detail-box" id="conceptDetailBox">
           <div class="concept-detail-text">
-            <h4 id="conceptDetailTitle">Kavram Seçin</h4>
+            <h4 id="conceptDetailTitle">Kart Seçin</h4>
             <p id="conceptDetailDesc">Yukarıdaki kartlardan birine dokunarak anlamını görebilirsin.</p>
             <div class="concept-phrase" id="conceptDetailPhrase">Okunuş / İfade</div>
+            <div class="audio-source-note" id="conceptAudioStatus">Ses durumu: Hazır</div>
           </div>
-          <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
+          <div class="audio-controls-row">
+            <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
+            <button class="stop-audio-btn" onclick="stopAllAudio()">⏹ Durdur</button>
+          </div>
         </div>
       </section>
 
@@ -1177,62 +1211,104 @@
       ]
     };
 
+    // Dışarıdan bulduğun ses dosyalarının URL'lerini ilgili kartın `audio_url` alanına ekleyebilirsin.
+    // Örnek: audio_url: "https://.../subhaneke.mp3" veya "./sesler/fatiha.mp3"
     const CONCEPT_CARDS = [
+      {
+        id: "subhaneke",
+        title: "Sübhaneke Duası",
+        tag: "Namaz Duası",
+        phrase: "Sübhânekellâhümme ve bi hamdik...",
+        description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
+        audio_url: ""
+      },
+      {
+        id: "fatiha",
+        title: "Fâtiha Sûresi",
+        tag: "Namaz Suresi",
+        phrase: "Elhamdülillahi rabbil'âlemîn...",
+        description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
+        audio_url: ""
+      },
+      {
+        id: "kevser",
+        title: "Kevser Sûresi",
+        tag: "Namaz Suresi",
+        phrase: "İnnâ a'taynâke'l-kevser...",
+        description: "Namazlarda Fâtiha'dan sonra okunan kısa ve akıcı surelerden biridir.",
+        audio_url: ""
+      },
+      {
+        id: "ihlas",
+        title: "İhlâs Sûresi",
+        tag: "Namaz Suresi",
+        phrase: "Kul hüvellâhü ehad...",
+        description: "Allah'ın birliğini ve eşsizliğini anlatan, namazlarda sıkça okunan kısa suredir.",
+        audio_url: ""
+      },
+      {
+        id: "ettehiyyatu",
+        title: "Ettehiyyâtü Duası",
+        tag: "Oturuş Duası",
+        phrase: "Ettehiyyâtü lillâhi ve's-salevâtü...",
+        description: "Namazın oturuşlarında okunan, güzel sözlerin ve duaların Allah'a ait olduğunu ifade eden duadır.",
+        audio_url: ""
+      },
+      {
+        id: "salli-barik",
+        title: "Salli - Bârik Duaları",
+        tag: "Son Oturuş Duası",
+        phrase: "Allâhümme salli / bârik alâ Muhammedin...",
+        description: "Son oturuşta Hz. Muhammed'e (s.a.v.) ve ailesine rahmet ve bereket dilemek için okunan dualardır.",
+        audio_url: ""
+      },
+      {
+        id: "rabbena",
+        title: "Rabbenâ Duaları",
+        tag: "Son Oturuş Duası",
+        phrase: "Rabbenâ âtinâ fi'd-dünyâ haseneten...",
+        description: "Son oturuşta dünyada ve ahirette güzellik ile bağışlanma dilediğimiz dualardır.",
+        audio_url: ""
+      },
       {
         id: "iftitah",
         title: "İftitah Tekbiri",
         tag: "Namaz Kavramı",
         phrase: "Allâhü Ekber",
-        description: "Namaza başlarken kıbleye dönüp elleri kaldırarak 'Allahu Ekber' demektir; namaza giriş kapısı gibidir."
+        description: "Namaza başlarken kıbleye dönüp elleri kaldırarak 'Allahu Ekber' demektir.",
+        audio_url: ""
       },
       {
         id: "ruku",
         title: "Rükû",
         tag: "Namaz Duruşu",
         phrase: "Sübhâne Rabbiye'l-Azîm",
-        description: "Namazda belin yere paralel olacak şekilde eğilip elleri dizlere koyarak saygı ile durmaktır."
+        description: "Namazda eğilip elleri dizlere koyarak saygı ile durmaktır.",
+        audio_url: ""
       },
       {
         id: "secde",
         title: "Secde",
         tag: "Namaz Duruşu",
         phrase: "Sübhâne Rabbiye'l-A'lâ",
-        description: "Alın, burun, eller, dizler ve ayakların yere değdiği; kulluğun ve alçakgönüllülüğün en derin halidir."
+        description: "Alın, burun, eller, dizler ve ayakların yere değdiği kulluk duruşudur.",
+        audio_url: ""
       },
       {
         id: "selam",
         title: "Selam",
         tag: "Namaz Sonu",
         phrase: "Esselâmü aleyküm ve rahmetullah",
-        description: "Namazın sonunda önce sağa sonra sola dönerek selam vermek ve namazdan çıkmaktır."
+        description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
+        audio_url: ""
       },
       {
-        id: "mazmaza",
-        title: "Mazmaza",
+        id: "mazmaza-istinsak",
+        title: "Mazmaza ve İstinşak",
         tag: "Abdest Kavramı",
-        phrase: "Ağza su alıp çalkalamak",
-        description: "Abdest alırken ağza sağ elle üç kez su verip çalkalamaktır; ağzımızın temizlenmesini sağlar."
-      },
-      {
-        id: "istinsak",
-        title: "İstinşak",
-        tag: "Abdest Kavramı",
-        phrase: "Burna nazikçe su çekmek",
-        description: "Abdest alırken sağ elle burna su çekip sol elle sümkürerek burnun temizlenmesidir."
-      },
-      {
-        id: "subhaneke",
-        title: "Sübhaneke Duası",
-        tag: "Kısa Dua",
-        phrase: "Sübhânekellâhümme ve bi hamdik...",
-        description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan kısa duadır."
-      },
-      {
-        id: "rabbena",
-        title: "Rabbenâ Duaları",
-        tag: "Kısa Dua",
-        phrase: "Rabbenâ âtinâ fi'd-dünyâ haseneten...",
-        description: "Son oturuşta okunan, dünyada ve ahirette güzellik ile bağışlanma dilediğimiz güzel dualardır."
+        phrase: "Ağza ve burna su vermek",
+        description: "Abdestte ağza sağ elle su verip çalkalamak (mazmaza) ve burna su çekmektir (istinşak).",
+        audio_url: ""
       }
     ];
 
@@ -1411,6 +1487,8 @@
     let activeMatchingSetIndex = 0;
     let pickedMatchingSteps = [];
 
+    let currentAudioPlayer = null;
+
     let puzzleProgressMap = {};
     try {
       puzzleProgressMap = JSON.parse(localStorage.getItem("puzzleProgressMapNoScoreV1") || "{}") || {};
@@ -1423,6 +1501,69 @@
 
     function getQuestionKey(q, idx) {
       return `${q.module || "genel"}::${q.question_text || idx}`;
+    }
+
+    function stopAllAudio() {
+      if (currentAudioPlayer) {
+        currentAudioPlayer.pause();
+        currentAudioPlayer.currentTime = 0;
+        currentAudioPlayer = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const statusEl = document.getElementById("conceptAudioStatus");
+      if (statusEl) {
+        statusEl.textContent = "Ses durumu: Durduruldu";
+      }
+    }
+
+    function playExternalOrSpeech(audioUrl, fallbackText, onStatusUpdate) {
+      stopAllAudio();
+      const trimmedUrl = (audioUrl || "").trim();
+
+      if (trimmedUrl) {
+        if (onStatusUpdate) onStatusUpdate("Ses durumu: Harici ses dosyası yükleniyor...");
+        const player = new Audio(trimmedUrl);
+        currentAudioPlayer = player;
+
+        player.oncanplaythrough = () => {
+          if (currentAudioPlayer === player && onStatusUpdate) {
+            onStatusUpdate("Ses durumu: Harici ses dosyası çalınıyor");
+          }
+        };
+
+        player.onended = () => {
+          if (currentAudioPlayer === player) {
+            currentAudioPlayer = null;
+            if (onStatusUpdate) onStatusUpdate("Ses durumu: Tamamlandı");
+          }
+        };
+
+        player.onerror = () => {
+          if (currentAudioPlayer === player) {
+            currentAudioPlayer = null;
+            if (onStatusUpdate) onStatusUpdate("Ses durumu: Dosya açılamadı, sesli okuma kullanılıyor");
+            speakTextWithSpeechSynthesis(fallbackText);
+          }
+        };
+
+        player.play().catch(() => {
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Sesli okuma kullanılıyor");
+          speakTextWithSpeechSynthesis(fallbackText);
+        });
+      } else {
+        if (onStatusUpdate) onStatusUpdate("Ses durumu: Harici ses dosyası eklenmemiş (sesli okuma aktif)");
+        speakTextWithSpeechSynthesis(fallbackText);
+      }
+    }
+
+    function speakTextWithSpeechSynthesis(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "tr-TR";
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
     }
 
     function toggleActivityPanel(panelName) {
@@ -1453,9 +1594,10 @@
       grid.innerHTML = "";
 
       CONCEPT_CARDS.forEach(item => {
+        const hasAudio = Boolean((item.audio_url || "").trim());
         const btn = document.createElement("button");
         btn.className = "concept-chip" + (item.id === selectedConceptId ? " selected" : "");
-        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}</span>`;
+        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : ""}</span>`;
         btn.onclick = () => {
           selectedConceptId = item.id;
           renderConceptCards();
@@ -1466,17 +1608,21 @@
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
       document.getElementById("conceptDetailTitle").textContent = active.title;
       document.getElementById("conceptDetailDesc").textContent = active.description;
-      document.getElementById("conceptDetailPhrase").textContent = `İfade / Okunuş: ${active.phrase}`;
+      document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade: ${active.phrase}`;
+
+      const hasAudio = Boolean((active.audio_url || "").trim());
+      document.getElementById("conceptAudioStatus").textContent = hasAudio
+        ? `Ses durumu: Harici ses dosyası bağlı (${active.audio_url})`
+        : "Ses durumu: Harici ses dosyası tanımlanmadı (sesli okuma yedeği hazır)";
     }
 
     function speakSelectedConcept() {
-      if (!("speechSynthesis" in window)) return;
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(`${active.title}. ${active.phrase}. ${active.description}`);
-      utterance.lang = "tr-TR";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
+      const fallbackText = `${active.title}. ${active.phrase}. ${active.description}`;
+      playExternalOrSpeech(active.audio_url, fallbackText, msg => {
+        const el = document.getElementById("conceptAudioStatus");
+        if (el) el.textContent = msg;
+      });
     }
 
     function resetMatchingGame() {
@@ -1622,6 +1768,7 @@
     }
 
     function switchModule(mod) {
+      stopAllAudio();
       currentModule = mod;
       currentStepIndex = 0;
 
@@ -1750,6 +1897,7 @@
     }
 
     function startQuizForActivePuzzle(preferredMod = null) {
+      stopAllAudio();
       const state = getPuzzleState(activePuzzle && activePuzzle.id);
       const queue = buildQuestionsForActivePuzzle(preferredMod);
 
@@ -1929,6 +2077,7 @@
     }
 
     function backToLessons() {
+      stopAllAudio();
       showOnlyView("lessonView");
       renderLesson();
     }
@@ -2080,6 +2229,7 @@
     }
 
     function showPuzzleBoard() {
+      stopAllAudio();
       document.getElementById("btnModuleAbdest").classList.remove("active");
       document.getElementById("btnModuleNamaz").classList.remove("active");
       document.getElementById("btnViewPuzzle").classList.add("active");
@@ -2178,18 +2328,17 @@
     }
 
     function speakCurrentStep() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-
+      const steps = allLessons.filter(l => l.module === currentModule);
+      const currentStep = steps[currentStepIndex] || {};
       const title = document.getElementById("lessonTitle").textContent;
       const desc = document.getElementById("lessonDesc").textContent;
       const note = document.getElementById("genderNoteText").textContent;
       const attention = document.getElementById("attentionNoteText").textContent;
+      const stepAudioUrl = currentGender === "male"
+        ? (currentStep.male_audio_url || currentStep.audio_url || "")
+        : (currentStep.female_audio_url || currentStep.audio_url || "");
 
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc} ${note} Dikkat: ${attention}`);
-      utterance.lang = "tr-TR";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
+      playExternalOrSpeech(stepAudioUrl, `${title}. ${desc} ${note} Dikkat: ${attention}`);
     }
 
     function toggleFullscreen() {
