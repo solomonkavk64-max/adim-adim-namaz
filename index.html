@@ -115,7 +115,7 @@
     }
 
     .main-content {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 24px auto;
       padding: 0 20px;
     }
@@ -438,12 +438,12 @@
 
     .puzzle-layout {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .puzzle-layout {
         grid-template-columns: 1fr;
       }
@@ -452,8 +452,6 @@
     .puzzle-board {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background-size: cover;
-      background-position: center;
       border-radius: 20px;
       overflow: hidden;
       display: grid;
@@ -461,41 +459,167 @@
       grid-template-rows: repeat(2, 1fr);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
       border: 4px solid #fff;
+      background: #e2e8f0;
+      gap: 3px;
+      padding: 3px;
     }
 
-    .puzzle-piece {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      border: 2px solid rgba(255, 255, 255, 0.35);
+    .puzzle-slot {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.25rem;
       text-align: center;
-      padding: 10px;
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .puzzle-piece span {
-      font-size: 0.85rem;
-      font-weight: 500;
+    .puzzle-slot.locked-slot {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 8px;
+    }
+
+    .puzzle-slot.locked-slot small {
+      font-size: 0.78rem;
       opacity: 0.85;
       margin-top: 4px;
+      font-weight: 500;
     }
 
-    .puzzle-piece.unlocked {
-      opacity: 0;
-      transform: scale(0.92);
+    .puzzle-slot.drop-target {
+      background: #fef3c7;
+      border: 3px dashed var(--accent);
+      color: #92400e;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .puzzle-slot.drag-over {
+      transform: scale(1.02);
+      box-shadow: inset 0 0 0 3px #d97706, 0 6px 16px rgba(217, 119, 6, 0.3);
+      background: #fde68a;
+    }
+
+    .puzzle-slot.placed-slot {
+      background-repeat: no-repeat;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.25);
+    }
+
+    .puzzle-slot .slot-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
       pointer-events: none;
     }
 
-    .puzzle-info-panel {
+    .puzzle-side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tray-card, .puzzle-info-panel {
       background: #fff;
-      padding: 24px;
+      padding: 22px;
       border-radius: 20px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .tray-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .tray-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .tray-pieces {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 12px;
+      min-height: 84px;
+    }
+
+    .draggable-piece {
+      aspect-ratio: 3 / 2;
+      border-radius: 12px;
+      border: 3px solid var(--accent);
+      background-repeat: no-repeat;
+      cursor: grab;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .draggable-piece:hover {
+      transform: translateY(-2px);
+    }
+
+    .draggable-piece:active, .draggable-piece.dragging {
+      cursor: grabbing;
+      transform: scale(1.04);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      z-index: 20;
+    }
+
+    .draggable-piece.selected-piece {
+      outline: 4px solid #0f766e;
+      transform: scale(1.03);
+    }
+
+    .draggable-piece .piece-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(180, 83, 9, 0.92);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .tray-empty {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .puzzle-status-toast {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 20px;
+      color: var(--primary-dark);
     }
 
     .puzzle-info-panel h3 {
@@ -550,7 +674,7 @@
         <div class="btn-group" role="group" aria-label="Konu Seçimi">
           <button class="tab-btn active" id="btnModuleAbdest" onclick="switchModule('abdest')">💧 Abdest</button>
           <button class="tab-btn" id="btnModuleNamaz" onclick="switchModule('namaz')">🤲 Namaz</button>
-          <button class="tab-btn puzzle-tab" id="btnViewPuzzle" onclick="showPuzzleBoard()">🧩 Yapboz (<span id="unlockedCount">0</span>/6)</button>
+          <button class="tab-btn puzzle-tab" id="btnViewPuzzle" onclick="showPuzzleBoard()">🧩 Yapboz (<span id="placedCount">0</span>/6)</button>
         </div>
 
         <div class="btn-group gender-group" role="group" aria-label="Karakter Seçimi">
@@ -632,7 +756,7 @@
       <div class="puzzle-header">
         <div>
           <h2>🧩 Gizemli Yapıyı Keşfet!</h2>
-          <p>Abdest ve Namaz sorularını doğru bildikçe parçalar açılır.</p>
+          <p>Doğru bildiğin her soru 1 parça açar; açılan parçayı tutup görseldeki yerine bırak.</p>
         </div>
         <div class="puzzle-actions">
           <select id="puzzleSelector" class="puzzle-select" onchange="selectPuzzle(this.value)"></select>
@@ -643,22 +767,31 @@
       <div class="puzzle-layout">
         <div class="puzzle-board" id="puzzleBoard"></div>
 
-        <div class="puzzle-info-panel" id="puzzleInfoPanel">
-          <div class="locked-info" id="puzzleLockedInfo">
-            <h3>🔒 Yapı Henüz Tamamlanmadı</h3>
-            <p>Açılan Parça: <strong id="panelUnlockedCount">0</strong> / 6</p>
-            <p class="small-hint">Tüm parçalar açıldığında bu önemli eserin adı ve hikayesi burada görünecek!</p>
-            <div class="quick-links">
-              <button class="nav-btn primary" onclick="startQuizForModule('abdest')">💧 Abdest Sorularını Çöz</button>
-              <button class="nav-btn primary" onclick="startQuizForModule('namaz')">🤲 Namaz Sorularını Çöz</button>
-            </div>
+        <div class="puzzle-side-column">
+          <div class="tray-card">
+            <h3>🖐️ Açılan Yapboz Parçaları</h3>
+            <p class="tray-desc">Parçayı sürükleyip tahtadaki uygun yuvaya bırak veya parçaya dokunup yuvayı seç.</p>
+            <div class="tray-pieces" id="trayPieces"></div>
+            <div class="puzzle-status-toast" id="puzzleStatusToast"></div>
           </div>
 
-          <div class="unlocked-info hidden" id="puzzleUnlockedInfo">
-            <span class="badge success-badge">🎉 TEBRİKLER! YAPI TAMAMLANDI</span>
-            <h3 id="puzzleTitle">Süleymaniye Camii</h3>
-            <p class="puzzle-location" id="puzzleLocation">📍 İstanbul, Türkiye</p>
-            <p class="puzzle-story" id="puzzleStory"></p>
+          <div class="puzzle-info-panel" id="puzzleInfoPanel">
+            <div class="locked-info" id="puzzleLockedInfo">
+              <h3>🔒 Yapı Henüz Tamamlanmadı</h3>
+              <p>Yerleştirilen Parça: <strong id="panelPlacedCount">0</strong> / 6 (Açılan: <strong id="panelUnlockedCount">0</strong> / 6)</p>
+              <p class="small-hint">Tüm parçalar yerine yerleştirildiğinde bu önemli eserin adı ve hikayesi burada görünecek!</p>
+              <div class="quick-links">
+                <button class="nav-btn primary" onclick="startQuizForModule('abdest')">💧 Abdest Sorularını Çöz</button>
+                <button class="nav-btn primary" onclick="startQuizForModule('namaz')">🤲 Namaz Sorularını Çöz</button>
+              </div>
+            </div>
+
+            <div class="unlocked-info hidden" id="puzzleUnlockedInfo">
+              <span class="badge success-badge">🎉 TEBRİKLER! YAPI TAMAMLANDI</span>
+              <h3 id="puzzleTitle">Süleymaniye Camii</h3>
+              <p class="puzzle-location" id="puzzleLocation">📍 İstanbul, Türkiye</p>
+              <p class="puzzle-story" id="puzzleStory"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -681,7 +814,26 @@
 
     let moduleQuestions = [];
     let currentQuizIndex = 0;
+
+    // Sorular bilindikçe açılan parça indeksleri (tepside bekleyenler)
     let unlockedPieces = JSON.parse(localStorage.getItem('unlockedPieces') || '[]');
+    // Kullanıcının tutup tahtada doğru yerine yapıştırdığı parça indeksleri
+    let placedPieces = JSON.parse(localStorage.getItem('placedPieces') || '[]');
+
+    let draggedPieceIndex = null;
+    let selectedPieceIndex = null;
+
+    function normalizeIndexList(list) {
+      return [...new Set((Array.isArray(list) ? list : []).map(n => Number(n)).filter(n => Number.isInteger(n) && n >= 0 && n < 6))];
+    }
+
+    unlockedPieces = normalizeIndexList(unlockedPieces);
+    placedPieces = normalizeIndexList(placedPieces).filter(idx => unlockedPieces.includes(idx));
+
+    function savePuzzleState() {
+      localStorage.setItem('unlockedPieces', JSON.stringify(unlockedPieces));
+      localStorage.setItem('placedPieces', JSON.stringify(placedPieces));
+    }
 
     async function initApp() {
       try {
@@ -702,7 +854,7 @@
 
         renderPuzzleSelector();
         document.getElementById('loadingState').classList.add('hidden');
-        updateUnlockedCounter();
+        updatePuzzleCounters();
         renderLesson();
       } catch (err) {
         console.error('Veri yükleme hatası:', err);
@@ -724,9 +876,11 @@
     }
 
     function selectPuzzle(puzzleId) {
-      const found = puzzleList.find(p => p.id === puzzleId);
+      const found = puzzleList.find(p => String(p.id) === String(puzzleId));
       if (found) {
         activePuzzle = found;
+        selectedPieceIndex = null;
+        setPuzzleToast('');
         renderPuzzleBoardContent();
       }
     }
@@ -867,6 +1021,18 @@
       });
     }
 
+    function pickNextPieceToUnlock(preferredIndex) {
+      const totalPieces = getTotalPieces();
+      const parsed = Number(preferredIndex);
+      if (Number.isInteger(parsed) && parsed >= 0 && parsed < totalPieces && !unlockedPieces.includes(parsed)) {
+        return parsed;
+      }
+      for (let i = 0; i < totalPieces; i++) {
+        if (!unlockedPieces.includes(i)) return i;
+      }
+      return null;
+    }
+
     function checkAnswer(selectedIndex, clickedBtn) {
       const q = moduleQuestions[currentQuizIndex];
       const allBtns = document.querySelectorAll('.option-btn');
@@ -876,19 +1042,22 @@
         allBtns.forEach(b => (b.disabled = true));
         clickedBtn.classList.add('correct');
 
-        if (!unlockedPieces.includes(q.piece_index)) {
-          unlockedPieces.push(q.piece_index);
-          localStorage.setItem('unlockedPieces', JSON.stringify(unlockedPieces));
-          updateUnlockedCounter();
+        const newlyUnlocked = pickNextPieceToUnlock(q.piece_index);
+        if (newlyUnlocked !== null) {
+          unlockedPieces.push(newlyUnlocked);
+          savePuzzleState();
+          updatePuzzleCounters();
+          feedback.className = 'quiz-feedback success';
+          feedback.textContent = `🎉 Harika! Doğru cevap! Parça #${newlyUnlocked + 1} açıldı; yapboz ekranında tutup yerine yapıştırabilirsin!`;
+        } else {
+          feedback.className = 'quiz-feedback success';
+          feedback.textContent = `🎉 Harika! Doğru cevap! Tüm yapboz parçaları açıldı.`;
         }
-
-        feedback.className = 'quiz-feedback success';
-        feedback.textContent = `🎉 Harika! Doğru cevap! Yapbozun ${q.piece_index + 1}. parçası açıldı!`;
         feedback.classList.remove('hidden');
 
         const nextQBtn = document.getElementById('btnNextQuestion');
         nextQBtn.textContent =
-          currentQuizIndex < moduleQuestions.length - 1 ? 'Sonraki Soru ➡️' : '🧩 Yapbozu Gör!';
+          currentQuizIndex < moduleQuestions.length - 1 ? 'Sonraki Soru ➡️' : '🧩 Yapboza Geç ve Yerleştir!';
         nextQBtn.classList.remove('hidden');
       } else {
         clickedBtn.classList.add('wrong');
@@ -913,9 +1082,115 @@
       renderLesson();
     }
 
-    function updateUnlockedCounter() {
-      document.getElementById('unlockedCount').textContent = unlockedPieces.length;
+    function getTotalPieces() {
+      if (!activePuzzle) return 6;
+      return (activePuzzle.grid_cols || 3) * (activePuzzle.grid_rows || 2);
+    }
+
+    function updatePuzzleCounters() {
+      document.getElementById('placedCount').textContent = placedPieces.length;
+      document.getElementById('panelPlacedCount').textContent = placedPieces.length;
       document.getElementById('panelUnlockedCount').textContent = unlockedPieces.length;
+    }
+
+    function setPuzzleToast(msg, isError = false) {
+      const el = document.getElementById('puzzleStatusToast');
+      el.textContent = msg;
+      el.style.color = isError ? '#dc2626' : '#0f766e';
+    }
+
+    function applyPieceBackground(el, pieceIndex, cols, rows, imageUrl) {
+      const col = pieceIndex % cols;
+      const row = Math.floor(pieceIndex / cols);
+      const posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
+      const posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+      el.style.backgroundImage = `url('${imageUrl}')`;
+      el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+      el.style.backgroundPosition = `${posX}% ${posY}%`;
+    }
+
+    function attemptPlacePiece(pieceIndex, targetSlotIndex) {
+      const pIdx = Number(pieceIndex);
+      const sIdx = Number(targetSlotIndex);
+
+      if (!unlockedPieces.includes(pIdx)) {
+        setPuzzleToast('Bu parça henüz açılmadı. Soruları bilerek parça açabilirsin!', true);
+        return;
+      }
+
+      if (pIdx === sIdx) {
+        if (!placedPieces.includes(pIdx)) {
+          placedPieces.push(pIdx);
+          savePuzzleState();
+          updatePuzzleCounters();
+        }
+        selectedPieceIndex = null;
+        draggedPieceIndex = null;
+        setPuzzleToast(`✅ Parça #${pIdx + 1} doğru yerine yapıştırıldı!`);
+        renderPuzzleBoardContent();
+      } else {
+        selectedPieceIndex = null;
+        draggedPieceIndex = null;
+        setPuzzleToast(`↩️ Parça #${pIdx + 1} bu yuvaya uymadı; #${pIdx + 1} numaralı yuvaya bırakmayı dene.`, true);
+        renderTrayPieces();
+      }
+    }
+
+    function renderTrayPieces() {
+      const tray = document.getElementById('trayPieces');
+      tray.innerHTML = '';
+
+      if (!activePuzzle) return;
+      const cols = activePuzzle.grid_cols || 3;
+      const rows = activePuzzle.grid_rows || 2;
+
+      const pendingPieces = unlockedPieces.filter(idx => !placedPieces.includes(idx));
+
+      if (!pendingPieces.length) {
+        tray.innerHTML = `<div class="tray-empty">Yerleştirilmeyi bekleyen yeni parça yok. Soru çözerek parça açabilirsin!</div>`;
+        return;
+      }
+
+      pendingPieces.forEach(pieceIdx => {
+        const pieceEl = document.createElement('div');
+        pieceEl.className = 'draggable-piece' + (selectedPieceIndex === pieceIdx ? ' selected-piece' : '');
+        pieceEl.draggable = true;
+        pieceEl.title = `Parça #${pieceIdx + 1} — Sürükle veya tıkla`;
+        applyPieceBackground(pieceEl, pieceIdx, cols, rows, activePuzzle.image_url);
+
+        const badge = document.createElement('span');
+        badge.className = 'piece-badge';
+        badge.textContent = `#${pieceIdx + 1}`;
+        pieceEl.appendChild(badge);
+
+        pieceEl.addEventListener('dragstart', e => {
+          draggedPieceIndex = pieceIdx;
+          selectedPieceIndex = pieceIdx;
+          pieceEl.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.setData('text/plain', String(pieceIdx));
+            e.dataTransfer.effectAllowed = 'move';
+          }
+        });
+
+        pieceEl.addEventListener('dragend', () => {
+          pieceEl.classList.remove('dragging');
+          draggedPieceIndex = null;
+          document.querySelectorAll('.puzzle-slot.drag-over').forEach(slot => slot.classList.remove('drag-over'));
+        });
+
+        pieceEl.addEventListener('click', () => {
+          selectedPieceIndex = selectedPieceIndex === pieceIdx ? null : pieceIdx;
+          setPuzzleToast(
+            selectedPieceIndex !== null
+              ? `Parça #${pieceIdx + 1} seçildi. Şimdi tahtadaki hedef yuvaya dokun.`
+              : ''
+          );
+          renderTrayPieces();
+        });
+
+        tray.appendChild(pieceEl);
+      });
     }
 
     function showPuzzleBoard() {
@@ -931,25 +1206,69 @@
       if (!activePuzzle) return;
 
       const board = document.getElementById('puzzleBoard');
-      board.style.backgroundImage = `url('${activePuzzle.image_url}')`;
       board.innerHTML = '';
 
-      const totalPieces = (activePuzzle.grid_cols || 3) * (activePuzzle.grid_rows || 2);
+      const cols = activePuzzle.grid_cols || 3;
+      const rows = activePuzzle.grid_rows || 2;
+      board.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      board.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+
+      const totalPieces = cols * rows;
 
       for (let i = 0; i < totalPieces; i++) {
-        const piece = document.createElement('div');
+        const slot = document.createElement('div');
+        const isPlaced = placedPieces.includes(i);
         const isUnlocked = unlockedPieces.includes(i);
-        piece.className = 'puzzle-piece' + (isUnlocked ? ' unlocked' : '');
-        const label = i < 3 ? '💧 Abdest Sorusu' : '🤲 Namaz Sorusu';
-        piece.innerHTML = `Parça #${i + 1}<span>${label}</span>`;
-        board.appendChild(piece);
+
+        if (isPlaced) {
+          slot.className = 'puzzle-slot placed-slot';
+          applyPieceBackground(slot, i, cols, rows, activePuzzle.image_url);
+          slot.innerHTML = `<span class="slot-tag">#${i + 1} ✓</span>`;
+        } else if (isUnlocked) {
+          slot.className = 'puzzle-slot drop-target';
+          const label = i < 3 ? '💧 Abdest' : '🤲 Namaz';
+          slot.innerHTML = `<span>Yeri #${i + 1}</span><small>${label} • Buraya Bırak</small>`;
+
+          slot.addEventListener('dragover', e => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+          });
+
+          slot.addEventListener('dragleave', () => {
+            slot.classList.remove('drag-over');
+          });
+
+          slot.addEventListener('drop', e => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            const fromData = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+            const pieceToPlace = draggedPieceIndex !== null ? draggedPieceIndex : Number(fromData);
+            attemptPlacePiece(pieceToPlace, i);
+          });
+
+          slot.addEventListener('click', () => {
+            if (selectedPieceIndex !== null) {
+              attemptPlacePiece(selectedPieceIndex, i);
+            } else {
+              setPuzzleToast(`Parça #${i + 1} açık! Tepsiden sürükleyip buraya bırakabilirsin.`);
+            }
+          });
+        } else {
+          slot.className = 'puzzle-slot locked-slot';
+          const label = i < 3 ? '💧 Abdest Sorusu' : '🤲 Namaz Sorusu';
+          slot.innerHTML = `<span>Parça #${i + 1}</span><small>${label}</small>`;
+        }
+
+        board.appendChild(slot);
       }
 
-      const allDone = unlockedPieces.length >= totalPieces;
-      document.getElementById('puzzleLockedInfo').classList.toggle('hidden', allDone);
-      document.getElementById('puzzleUnlockedInfo').classList.toggle('hidden', !allDone);
+      renderTrayPieces();
 
-      if (allDone) {
+      const allPlaced = placedPieces.length >= totalPieces;
+      document.getElementById('puzzleLockedInfo').classList.toggle('hidden', allPlaced);
+      document.getElementById('puzzleUnlockedInfo').classList.toggle('hidden', !allPlaced);
+
+      if (allPlaced) {
         document.getElementById('puzzleTitle').textContent = activePuzzle.title;
         document.getElementById('puzzleLocation').textContent = `📍 ${activePuzzle.location}`;
         document.getElementById('puzzleStory').textContent = activePuzzle.info_text;
@@ -958,8 +1277,12 @@
 
     function resetPuzzleProgress() {
       unlockedPieces = [];
-      localStorage.removeItem('unlockedPieces');
-      updateUnlockedCounter();
+      placedPieces = [];
+      selectedPieceIndex = null;
+      draggedPieceIndex = null;
+      savePuzzleState();
+      updatePuzzleCounters();
+      setPuzzleToast('Yapboz ilerlemesi sıfırlandı.');
       renderPuzzleBoardContent();
     }
 
