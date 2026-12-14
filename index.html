@@ -428,18 +428,104 @@
       color: var(--text);
     }
 
+    .phrase-panel {
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      padding: 14px 16px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .phrase-panel.meaning-mode {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    body.theme-paper .phrase-panel.meaning-mode {
+      background: #fef9c3;
+      border-color: #fde047;
+    }
+
+    .phrase-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .phrase-mode-pill {
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .phrase-panel.meaning-mode .phrase-mode-pill {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .meaning-toggle-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .meaning-toggle-btn:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    .meaning-toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
     .concept-phrase {
-      margin-top: 10px;
       font-weight: 700;
       color: #78350f;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      display: block;
-      padding: 14px 16px;
-      border-radius: 12px;
       font-size: 1.06rem;
-      line-height: 1.7;
+      line-height: 1.72;
       white-space: pre-line;
+      animation: textSoftSwap 0.25s ease;
+    }
+
+    .phrase-panel.meaning-mode .concept-phrase {
+      color: #134e4a;
+      font-weight: 600;
+    }
+
+    body.theme-paper .phrase-panel.meaning-mode .concept-phrase {
+      color: #422006;
+    }
+
+    @keyframes textSoftSwap {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .concept-action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .audio-source-note {
@@ -1445,16 +1531,29 @@
 
       <section class="class-activity-card hidden" id="conceptsCard">
         <h3>🔊 Dua, Sure ve Kavram Kartları</h3>
-        <p class="tray-desc">Bir dua, namaz suresi veya kavram seç; açıklamasını oku ve ses kaydını veya sesli okumayı dinle.</p>
+        <p class="tray-desc">Bir dua, namaz suresi veya kavram seç; okunuşunu dinle ve istersen tek tıkla Türkçe anlamına geç.</p>
         <div class="concept-grid" id="conceptGrid"></div>
         <div class="concept-detail-box" id="conceptDetailBox">
           <div class="concept-detail-text">
             <h4 id="conceptDetailTitle">Kart Seçin</h4>
             <p id="conceptDetailDesc">Yukarıdaki kartlardan birine dokunarak anlamını görebilirsin.</p>
-            <div class="concept-phrase" id="conceptDetailPhrase">Okunuş / İfade</div>
+
+            <div class="phrase-panel" id="phrasePanel">
+              <div class="phrase-panel-header">
+                <span class="phrase-mode-pill" id="phraseModePill">📖 Okunuş / İfade</span>
+                <button class="meaning-toggle-btn" id="btnToggleMeaning" onclick="toggleConceptMeaning()">
+                  🇹🇷 Türkçe Anlamı
+                </button>
+              </div>
+              <div class="concept-phrase" id="conceptDetailPhrase">Okunuş / İfade</div>
+            </div>
+
             <div class="audio-source-note" id="conceptAudioStatus">Ses durumu: Hazır</div>
           </div>
-          <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
+
+          <div class="concept-action-btns">
+            <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
+          </div>
         </div>
       </section>
 
@@ -1800,6 +1899,14 @@
           "İyyâke na'büdü ve iyyâke neste'în.\n" +
           "İhdinassırâtal müstakîm.\n" +
           "Sırâtallezîne en'amte aleyhim, ğayrilmağdûbi aleyhim ve leddâllîn.",
+        meaning:
+          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
+          "Hamd, âlemlerin Rabbi Allah'a mahsustur.\n" +
+          "O, Rahmân'dır ve Rahîm'dir.\n" +
+          "Ceza (din) gününün tek sahibidir.\n" +
+          "(Rabbimiz!) Yalnız sana kulluk eder ve yalnız senden yardım dileriz.\n" +
+          "Bizi doğru yola ilet.\n" +
+          "Kendilerine nimet verdiklerinin yoluna; gazaba uğrayanların ve sapmışların yoluna değil.",
         description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
         audio_url: "",
         audio_urls: [
@@ -1821,6 +1928,11 @@
           "ve tebârakesmük,\n" +
           "ve te'âlâ ceddük,\n" +
           "ve lâ ilâhe ğayrük.",
+        meaning:
+          "Allah'ım! Seni her türlü eksiklikten tenzih eder ve sana hamd ederim.\n" +
+          "Senin adın mübarektir.\n" +
+          "Senin şanın ve yüceliğin çok yüksektir.\n" +
+          "Senden başka ilah yoktur.",
         description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/subhaneke.mp3"
       },
@@ -1833,6 +1945,11 @@
           "Esselâmü aleyke eyyühennebiyyü ve rahmetüllâhi ve berekâtüh.\n" +
           "Esselâmü aleynâ ve alâ ibâdillâhissâlihîn.\n" +
           "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh.",
+        meaning:
+          "Dil ile yapılan saygı ve selamlar, beden ile yapılan ibadetler ve mal ile yapılan iyiliklerin tümü Allah'a aittir.\n" +
+          "Ey Peygamber! Sana selam olsun; Allah'ın rahmeti ve bereketi senin üzerine olsun.\n" +
+          "Selam bizim üzerimize ve Allah'ın salih kullarının üzerine olsun.\n" +
+          "Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
         description: "Namazın oturuşlarında okunan, güzel sözlerin ve duaların Allah'a ait olduğunu ifade eden duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/ettehiyyatu.mp3"
       },
@@ -1843,6 +1960,9 @@
         phrase:
           "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.\n\n" +
           "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.",
+        meaning:
+          "Allah'ım! İbrâhîm'e ve âline rahmet ettiğin gibi Muhammed'e ve âline de rahmet eyle; şüphesiz sen övülmeye layık ve çok yücesin.\n\n" +
+          "Allah'ım! İbrâhîm'e ve âline bereket verdiğin gibi Muhammed'e ve âline de bereket ver; şüphesiz sen övülmeye layık ve çok yücesin.",
         description: "Son oturuşta Hz. Muhammed'e (s.a.v.) ve ailesine rahmet ve bereket dilemek için okunan dualardır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/salli_barik.mp3"
       },
@@ -1852,6 +1972,8 @@
         tag: "Son Oturuş Duası",
         phrase:
           "Rabbenâ âtinâ fiddünyâ haseneten ve fil'âhirati haseneten ve kınâ azâbennâr.",
+        meaning:
+          "Rabbimiz! Bize dünyada da iyilik ve güzellik ver, ahirette de iyilik ve güzellik ver; bizi ateş azabından koru.",
         description: "Son oturuşta dünyada ve ahirette güzellik dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbena.mp3"
       },
@@ -1861,6 +1983,8 @@
         tag: "Son Oturuş Duası",
         phrase:
           "Rabbenâğfirlî ve li vâlideyye ve lilmü'minîne yevme yekûmul hisâb.",
+        meaning:
+          "Rabbimiz! Hesap gününde beni, anne-babamı ve bütün müminleri bağışla.",
         description: "Kendimiz, anne-babamız ve müminler için bağışlanma dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbenagfirli.mp3"
       },
@@ -1873,6 +1997,11 @@
           "Ve nü'minü bike ve netûbü ileyk ve netevekkelü aleyk.\n" +
           "Ve nüsnî aleykel hayra küllehû neşküruk ve lâ nekfürük.\n" +
           "Ve nahle'u ve netrukü men yefcüruk.",
+        meaning:
+          "Allah'ım! Doğrusu biz senden yardım isteriz, senden bağışlanma dileriz ve senden doğru yolu göstermeni isteriz.\n" +
+          "Sana iman eder, sana tövbe eder ve sana güveniriz.\n" +
+          "Seni bütün hayırlarla över, sana şükrederiz ve nankörlük etmeyiz.\n" +
+          "Sana karşı gelip günaha dalanlardan uzaklaşır ve onları terk ederiz.",
         description: "Vitir namazının üçüncü rekatında okunan kunut dualarının ilkidir.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut1.mp3"
       },
@@ -1885,6 +2014,11 @@
           "ve ileyke nes'â ve nahfid.\n" +
           "Ve nercû rahmetek ve nahşâ azâbek,\n" +
           "inne azâbeke bilküffâri mülhık.",
+        meaning:
+          "Allah'ım! Yalnız sana kulluk eder, yalnız senin için namaz kılar ve sana secde ederiz.\n" +
+          "Sana koşar ve rızana ermek için gayret gösteririz.\n" +
+          "Senin rahmetini umar, azabından çekiniriz.\n" +
+          "Şüphesiz senin azabın inkarcılara ulaşacaktır.",
         description: "Vitir namazında Kunut 1'den sonra okunan ikinci duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut2.mp3"
       },
@@ -1897,6 +2031,11 @@
           "İnnâ a'taynâkel kevser.\n" +
           "Fesalli lirabbike venhar.\n" +
           "İnne şânieke hüvel ebter.",
+        meaning:
+          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
+          "Şüphesiz biz sana Kevser'i (bol hayır, bereket ve güzellikleri) verdik.\n" +
+          "Öyleyse Rabbin için namaz kıl ve kurban kes.\n" +
+          "Asıl soyu kesik ve bereketsiz olan, sana kin besleyendir.",
         description: "Namazlarda Fâtiha'dan sonra okunan kısa ve akıcı surelerden biridir.",
         audio_url: "",
         audio_urls: [
@@ -1916,6 +2055,12 @@
           "Allâhüssamed.\n" +
           "Lem yelid ve lem yûled.\n" +
           "Ve lem yekün lehû küfüven ehad.",
+        meaning:
+          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
+          "De ki: O Allah birdir (tektir).\n" +
+          "Allah Samed'dir (hiçbir şeye muhtaç olmayan, her şeyin kendisine muhtaç olduğu tek varlıktır).\n" +
+          "O doğurmamış ve doğurulmamıştır.\n" +
+          "Hiçbir şey O'na denk değildir.",
         description: "Allah'ın birliğini ve eşsizliğini anlatan, namazlarda sıkça okunan kısa suredir.",
         audio_url: "",
         audio_urls: [
@@ -1932,6 +2077,7 @@
         tag: "Namaz Kavramı",
         phrase: "Allâhü ekber.",
         speech_phrase: "Allahü ekber.",
+        meaning: "Allah en büyüktür.",
         description: "Namaza başlarken kıbleye dönüp elleri kaldırarak tekbir getirmektir.",
         audio_url: ""
       },
@@ -1941,6 +2087,7 @@
         tag: "Namaz Duruşu",
         phrase: "Sübhâne rabbiyel'azîm. (3 defa)",
         speech_phrase: "Sübhâne rabbiyel'azîm.",
+        meaning: "Büyük Rabbimi her türlü eksiklikten uzak tutar, yüceltirim. (3 defa)",
         description: "Namazda eğilip elleri dizlere koyarak saygı ile durmaktır.",
         audio_url: ""
       },
@@ -1950,6 +2097,7 @@
         tag: "Namaz Duruşu",
         phrase: "Sübhâne rabbiyel'a'lâ. (3 defa)",
         speech_phrase: "Sübhâne rabbiyel'a'lâ.",
+        meaning: "En yüce Rabbimi her türlü eksiklikten uzak tutar, yüceltirim. (3 defa)",
         description: "Alın, burun, eller, dizler ve ayakların yere değdiği kulluk duruşudur.",
         audio_url: ""
       },
@@ -1960,6 +2108,9 @@
         phrase:
           "Sağa dönerken: Esselâmü aleyküm ve rahmetüllâh.\n" +
           "Sola dönerken: Esselâmü aleyküm ve rahmetüllâh.",
+        meaning:
+          "Sağa dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.\n" +
+          "Sola dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.",
         description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
         audio_url: ""
       },
@@ -1971,6 +2122,9 @@
           "Mazmaza: Ağza sağ elle su verip çalkalamak.\n" +
           "İstinşak: Burna sağ elle su çekip sol elle sümkürmek.",
         speech_phrase: "Mazmaza, ağza su vermek. İstinşak, burna su çekmektir.",
+        meaning:
+          "Mazmaza: Temizlik niyetiyle ağzı su ile çalkalamak.\n" +
+          "İstinşak: Temizlik niyetiyle burna nazikçe su çekip temizlemek.",
         description: "Abdestte ağza sağ elle su verip çalkalamak (mazmaza) ve burna su çekmektir (istinşak).",
         audio_url: ""
       }
@@ -2233,6 +2387,7 @@
     let vakitPartFeedbackMap = {};
 
     let selectedConceptId = CONCEPT_CARDS[0].id;
+    let showConceptMeaning = false;
     let clozeCardIndex = 0;
     let clozeSolved = false;
     let clozeSelectedOption = null;
@@ -2638,6 +2793,7 @@
         btn.onclick = () => {
           stopAllAudio();
           selectedConceptId = item.id;
+          showConceptMeaning = false;
           renderConceptCards();
         };
         grid.appendChild(btn);
@@ -2645,9 +2801,32 @@
 
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
       const phraseDisplay = (active.phrase || "").trim();
+      const meaningDisplay = (active.meaning || active.description || "").trim();
+
       document.getElementById("conceptDetailTitle").textContent = active.title;
       document.getElementById("conceptDetailDesc").textContent = active.description;
-      document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade:\n${phraseDisplay}`;
+
+      const panel = document.getElementById("phrasePanel");
+      const modePill = document.getElementById("phraseModePill");
+      const toggleBtn = document.getElementById("btnToggleMeaning");
+      const phraseEl = document.getElementById("conceptDetailPhrase");
+
+      panel.classList.toggle("meaning-mode", showConceptMeaning);
+      toggleBtn.classList.toggle("active", showConceptMeaning);
+
+      if (showConceptMeaning) {
+        modePill.textContent = "🇹🇷 Türkçe Anlamı";
+        toggleBtn.textContent = "📖 Okunuşunu Göster";
+        phraseEl.textContent = meaningDisplay;
+      } else {
+        modePill.textContent = "📖 Okunuş / İfade";
+        toggleBtn.textContent = "🇹🇷 Türkçe Anlamı";
+        phraseEl.textContent = phraseDisplay;
+      }
+
+      phraseEl.style.animation = "none";
+      void phraseEl.offsetWidth;
+      phraseEl.style.animation = "textSoftSwap 0.25s ease";
 
       const validList = Array.isArray(active.audio_urls)
         ? active.audio_urls.map(u => (u || "").trim()).filter(Boolean)
@@ -2666,23 +2845,30 @@
       }
     }
 
+    function toggleConceptMeaning() {
+      showConceptMeaning = !showConceptMeaning;
+      renderConceptCards();
+    }
+
     function speakSelectedConcept() {
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
-      const spokenPhrase = (active.speech_phrase || active.phrase || "").trim();
-      const fallbackSegments = [
-        active.title,
-        spokenPhrase,
-        active.description
-      ].filter(Boolean);
+      const spokenText = showConceptMeaning
+        ? (active.meaning || active.description || "").trim()
+        : (active.speech_phrase || active.phrase || "").trim();
+      const fallbackSegments = showConceptMeaning
+        ? [`${active.title} Türkçe Anlamı`, spokenText].filter(Boolean)
+        : [active.title, spokenText, active.description].filter(Boolean);
       const onStatus = msg => {
         const el = document.getElementById("conceptAudioStatus");
         if (el) el.textContent = msg;
       };
 
-      if (Array.isArray(active.audio_urls) && active.audio_urls.some(u => (u || "").trim())) {
+      if (!showConceptMeaning && Array.isArray(active.audio_urls) && active.audio_urls.some(u => (u || "").trim())) {
         playAudioPlaylist(active.audio_urls, fallbackSegments, onStatus);
-      } else {
+      } else if (!showConceptMeaning) {
         playExternalOrSpeech(active.audio_url, fallbackSegments, onStatus);
+      } else {
+        playExternalOrSpeech("", fallbackSegments, onStatus);
       }
     }
 
