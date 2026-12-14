@@ -115,7 +115,7 @@
     }
 
     .main-content {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 24px auto;
       padding: 0 20px;
     }
@@ -323,7 +323,7 @@
     }
 
     .quiz-container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       background: #fff;
       padding: 32px;
@@ -337,6 +337,8 @@
       align-items: center;
       margin-bottom: 20px;
       font-weight: 700;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .quiz-badge {
@@ -345,7 +347,7 @@
     }
 
     .quiz-question {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       margin-bottom: 24px;
       line-height: 1.4;
     }
@@ -407,6 +409,8 @@
     .quiz-footer {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .puzzle-header {
@@ -438,91 +442,139 @@
 
     .puzzle-layout {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .puzzle-layout {
         grid-template-columns: 1fr;
       }
     }
 
-    .puzzle-board {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 20px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
-      border: 4px solid #fff;
-      background: #e2e8f0;
-      gap: 3px;
-      padding: 3px;
+    /* Gerçek jigsaw yapboz tahtası: girinti/çıkıntı taşmaları için hafif taşma izni */
+    .puzzle-board-wrapper {
+      background: #fff;
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      border: 1px solid #e2e8f0;
     }
 
-    .puzzle-slot {
+    .puzzle-board {
       position: relative;
-      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      background: #e2e8f0;
+      overflow: visible;
+    }
+
+    .jigsaw-slot,
+    .jigsaw-tray-piece {
+      position: relative;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      user-select: none;
+    }
+
+    .jigsaw-shape-layer {
+      position: absolute;
+      inset: 0;
       overflow: hidden;
+      pointer-events: none;
+    }
+
+    .jigsaw-outline-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .jigsaw-slot.board-piece {
+      position: absolute;
+      z-index: 3;
+    }
+
+    .jigsaw-slot.locked-slot .jigsaw-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0f766e, #115e59);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      user-select: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .puzzle-slot.locked-slot {
-      background: linear-gradient(135deg, #0f766e, #115e59);
       color: #fff;
-      border: 2px dashed rgba(255, 255, 255, 0.35);
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      padding: 6px;
     }
 
-    .puzzle-slot.locked-slot small {
-      font-size: 0.78rem;
-      opacity: 0.85;
-      margin-top: 4px;
-      font-weight: 500;
+    .jigsaw-slot.locked-slot small {
+      font-size: 0.75rem;
+      opacity: 0.88;
+      margin-top: 3px;
+      font-weight: 600;
     }
 
-    .puzzle-slot.drop-target {
-      background: #fef3c7;
-      border: 3px dashed var(--accent);
+    .jigsaw-slot.drop-target {
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .jigsaw-slot.drop-target .jigsaw-fill {
+      width: 100%;
+      height: 100%;
+      background: rgba(254, 243, 199, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       color: #92400e;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 6px;
     }
 
-    .puzzle-slot.drag-over {
-      transform: scale(1.02);
-      box-shadow: inset 0 0 0 3px #d97706, 0 6px 16px rgba(217, 119, 6, 0.3);
-      background: #fde68a;
+    .jigsaw-slot.drop-target small {
+      font-size: 0.72rem;
+      margin-top: 2px;
+      color: #b45309;
     }
 
-    .puzzle-slot.placed-slot {
-      background-repeat: no-repeat;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.25);
+    .jigsaw-slot.drag-over {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.75));
+      z-index: 8;
     }
 
-    .puzzle-slot .slot-tag {
+    .jigsaw-slot.placed-slot {
+      z-index: 5;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
+    }
+
+    .jigsaw-photo-slice {
       position: absolute;
-      bottom: 6px;
-      right: 8px;
-      background: rgba(15, 23, 42, 0.65);
+      inset: 0;
+      background-repeat: no-repeat;
+    }
+
+    .slot-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.72);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
+      z-index: 4;
       pointer-events: none;
     }
 
@@ -547,7 +599,7 @@
     }
 
     .tray-desc {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
       margin-bottom: 14px;
       line-height: 1.45;
@@ -555,55 +607,55 @@
 
     .tray-pieces {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 12px;
-      min-height: 84px;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 14px;
+      min-height: 92px;
+      align-items: center;
+      justify-items: center;
+      padding: 4px;
     }
 
-    .draggable-piece {
-      aspect-ratio: 3 / 2;
-      border-radius: 12px;
-      border: 3px solid var(--accent);
-      background-repeat: no-repeat;
+    .jigsaw-tray-piece {
+      width: 132px;
+      height: 88px;
       cursor: grab;
-      position: relative;
-      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
       touch-action: none;
-      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(217, 119, 6, 0.25));
     }
 
-    .draggable-piece:hover {
-      transform: translateY(-2px);
+    .jigsaw-tray-piece:hover {
+      transform: translateY(-2px) scale(1.02);
     }
 
-    .draggable-piece:active, .draggable-piece.dragging {
+    .jigsaw-tray-piece:active,
+    .jigsaw-tray-piece.dragging {
       cursor: grabbing;
-      transform: scale(1.04);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
-      z-index: 20;
+      transform: scale(1.06);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.28));
     }
 
-    .draggable-piece.selected-piece {
-      outline: 4px solid #0f766e;
-      transform: scale(1.03);
+    .jigsaw-tray-piece.selected-piece {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 10px rgba(15, 118, 110, 0.85));
     }
 
-    .draggable-piece .piece-badge {
+    .piece-num-pill {
       position: absolute;
       top: 6px;
-      left: 6px;
-      background: rgba(180, 83, 9, 0.92);
+      left: 10px;
+      background: rgba(180, 83, 9, 0.94);
       color: #fff;
       font-size: 0.75rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
+      z-index: 4;
       pointer-events: none;
     }
 
     .tray-empty {
       grid-column: 1 / -1;
+      width: 100%;
       background: #f8fafc;
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
@@ -736,7 +788,8 @@
       <div class="quiz-container">
         <div class="quiz-header">
           <span class="badge quiz-badge" id="quizModuleBadge">🎯 ABDEST SORULARI</span>
-          <span id="quizProgressText">Soru 1 / 3</span>
+          <span id="quizPuzzleLabel" class="badge">🕌 Yapı</span>
+          <span id="quizProgressText">Soru 1 / 6</span>
         </div>
 
         <h2 class="quiz-question" id="quizQuestionText">Soru metni buraya gelecek?</h2>
@@ -756,21 +809,24 @@
       <div class="puzzle-header">
         <div>
           <h2>🧩 Gizemli Yapıyı Keşfet!</h2>
-          <p>Doğru bildiğin her soru 1 parça açar; açılan parçayı tutup görseldeki yerine bırak.</p>
+          <p>Her yapı için 3 abdest ve 3 namaz sorusu var; doğru bildiğin her soru 1 yapboz parçası açar.</p>
         </div>
         <div class="puzzle-actions">
           <select id="puzzleSelector" class="puzzle-select" onchange="selectPuzzle(this.value)"></select>
+          <button class="nav-btn primary" onclick="startQuizForActivePuzzle()">❓ Bu Yapının 6 Sorusu</button>
           <button class="nav-btn secondary" onclick="resetPuzzleProgress()">🔄 Yapbozu Sıfırla</button>
         </div>
       </div>
 
       <div class="puzzle-layout">
-        <div class="puzzle-board" id="puzzleBoard"></div>
+        <div class="puzzle-board-wrapper">
+          <div class="puzzle-board" id="puzzleBoard"></div>
+        </div>
 
         <div class="puzzle-side-column">
           <div class="tray-card">
             <h3>🖐️ Açılan Yapboz Parçaları</h3>
-            <p class="tray-desc">Parçayı sürükleyip tahtadaki uygun yuvaya bırak veya parçaya dokunup yuvayı seç.</p>
+            <p class="tray-desc">Girintili-çıkıntılı parçayı sürükleyip tahtadaki yerine bırak veya dokunup yuvayı seç.</p>
             <div class="tray-pieces" id="trayPieces"></div>
             <div class="puzzle-status-toast" id="puzzleStatusToast"></div>
           </div>
@@ -779,7 +835,7 @@
             <div class="locked-info" id="puzzleLockedInfo">
               <h3>🔒 Yapı Henüz Tamamlanmadı</h3>
               <p>Yerleştirilen Parça: <strong id="panelPlacedCount">0</strong> / 6 (Açılan: <strong id="panelUnlockedCount">0</strong> / 6)</p>
-              <p class="small-hint">Tüm parçalar yerine yerleştirildiğinde bu önemli eserin adı ve hikayesi burada görünecek!</p>
+              <p class="small-hint">6 soruyu (3 abdest + 3 namaz) yanıtlayıp tüm parçaları yerine yerleştirdiğinde eserin hikayesi açılır!</p>
               <div class="quick-links">
                 <button class="nav-btn primary" onclick="startQuizForModule('abdest')">💧 Abdest Sorularını Çöz</button>
                 <button class="nav-btn primary" onclick="startQuizForModule('namaz')">🤲 Namaz Sorularını Çöz</button>
@@ -788,8 +844,8 @@
 
             <div class="unlocked-info hidden" id="puzzleUnlockedInfo">
               <span class="badge success-badge">🎉 TEBRİKLER! YAPI TAMAMLANDI</span>
-              <h3 id="puzzleTitle">Süleymaniye Camii</h3>
-              <p class="puzzle-location" id="puzzleLocation">📍 İstanbul, Türkiye</p>
+              <h3 id="puzzleTitle">Camii</h3>
+              <p class="puzzle-location" id="puzzleLocation">📍 Türkiye</p>
               <p class="puzzle-story" id="puzzleStory"></p>
             </div>
           </div>
@@ -803,36 +859,291 @@
     const SUPABASE_KEY = 'sb_publishable_oCOh-0lyfEvgDxSs1rR4rg_Vp02YuHh';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const FALLBACK_NINE_PUZZLES = [
+      {
+        id: 'p-1',
+        title: 'Selimiye Camii',
+        location: 'Edirne, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selimiyecami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Mimar Sinan''ın ustalık eseri olarak bilinen, tek büyük kubbesi ve dört zarif minaresiyle ünlü tarihi camidir.'
+      },
+      {
+        id: 'p-2',
+        title: 'Ayasofya-i Kebir Camii',
+        location: 'İstanbul, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/ayasofyacami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Tarihi Yarımada''da yer alan, geniş kubbesi ve ince işçiliğiyle dikkat çeken önemli bir mabettir.'
+      },
+      {
+        id: 'p-3',
+        title: 'Sultanahmet Camii',
+        location: 'İstanbul, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sultanahmetcami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Mavi İznik çinileri ve altı minaresiyle tanınan, İstanbul''un simge yapılarından biridir.'
+      },
+      {
+        id: 'p-4',
+        title: 'Bursa Ulu Camii',
+        location: 'Bursa, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaulucami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Yirmi kubbesi, şadırvanı ve duvarlarındaki hat yazılarıyla erken dönem Osmanlı mimarisinin başyapıtlarındandır.'
+      },
+      {
+        id: 'p-5',
+        title: 'Emir Sultan Camii',
+        location: 'Bursa, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaemirsultancami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Bursa''nın manevi merkezlerinden biri olan ve huzurlu atmosferiyle bilinen tarihi camidir.'
+      },
+      {
+        id: 'p-6',
+        title: 'Fatih Camii',
+        location: 'İstanbul, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/fatihcami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'İstanbul''un fethinden sonra kurulan külliyenin kalbinde yer alan köklü bir mabettir.'
+      },
+      {
+        id: 'p-7',
+        title: 'Divriği Ulu Camii',
+        location: 'Sivas, Türkiye',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sivasdivrigiulucami.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Taç kapılarındaki eşsiz taş oymacılığı ile UNESCO Dünya Mirası Listesi''nde yer alan şaheserdir.'
+      },
+      {
+        id: 'p-8',
+        title: 'Kâbe-i Muazzama',
+        location: 'Mekke, Suudi Arabistan',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kabe.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Müslümanların namazda yöneldikleri kıble olan ve Mescid-i Haram''ın ortasında bulunan kutsal yapıdır.'
+      },
+      {
+        id: 'p-9',
+        title: 'Mescid-i Nebevî',
+        location: 'Medine, Suudi Arabistan',
+        image_url: 'https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/mescidinebevi.jpg',
+        grid_cols: 3,
+        grid_rows: 2,
+        info_text: 'Medine''de yer alan, yeşil kubbesiyle tanınan ve İslam tarihinde özel yeri bulunan mescittir.'
+      }
+    ];
+
+    // Her yapboz için 3 Abdest + 3 Namaz = 6 çeşitlendirilmiş soru
+    const PUZZLE_QUESTION_BANKS = [
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdeste başlarken önce hangi sözler söylenir?', options: ['Eûzü Besmele çekilir', 'Sadece "Elhamdülillah" denir', 'Doğrudan selam verilir', 'Hiçbir şey söylenmez'], correct_index: 0, hint_text: 'Abdeste başlarken Eûzü ve Besmele okuruz.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Ağza ve burna su verirken hangi el kullanılır?', options: ['Sol el', 'Sağ el', 'İki el birlikte dirsekten', 'Sadece parmak ucu'], correct_index: 1, hint_text: 'Temizlik ve su verme işlerinde sağ el tercih edilir.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Abdestte yüz yıkanırken sınırlar neresidir?', options: ['Sadece burun ve yanaklar', 'Alın saç bitiminden çene altına, iki kulak arasına', 'Sadece göz kapakları', 'Boyun ve ense'], correct_index: 1, hint_text: 'Yüzün tamamı kuru yer kalmayacak şekilde yıkanır.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namaza başlarken "Allahu Ekber" diyerek elleri kaldırmaya ne denir?', options: ['Rükû', 'İftitah Tekbiri', 'Secde', 'Kavme'], correct_index: 1, hint_text: 'Namaza giriş tekbiri bu isimle anılır.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Namazda eğilip elleri dizlere koyduğumuz duruş hangisidir?', options: ['Secde', 'Kıyam', 'Rükû', 'Ka''de'], correct_index: 2, hint_text: 'Eğilme duruşudur; sırt düz tutulur.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazın sonunda sağa ve sola dönerek okunan söz hangisidir?', options: ['Sübhaneke', 'Selam ("Esselâmü aleyküm ve rahmetullah")', 'Ezan', 'Kamet'], correct_index: 1, hint_text: 'Namazdan çıkarken selam veririz.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdestte kollar nereye kadar yıkanır?', options: ['Bileklere kadar', 'Dirseklerle beraber', 'Sadece parmaklara', 'Omuzlara kadar'], correct_index: 1, hint_text: 'Önce sağ kol, sonra sol kol dirsekleri içine alacak şekilde yıkanır.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Baş mesh edilirken ıslak el başın ne kadar kısmına sürülür?', options: ['Başın en az dörtte birine', 'Tamamını yıkayarak', 'Sadece alına', 'Sadece tepeye'], correct_index: 0, hint_text: 'Başın en az dörtte biri ıslak elle mesh edilir.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Kulaklar mesh edilirken hangi parmaklar kulak kıvrımlarına sürülür?', options: ['Serçe parmaklar', 'İşaret parmakları', 'Sadece avuç içi', 'Topuklar'], correct_index: 1, hint_text: 'İşaret parmakları kulak içlerine, başparmaklar arkasına gider.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namaza durmadan önce kıbleye yönelmek hangi şarttır?', options: ['İstikbal-i Kıble', 'Sitr-i Avret', 'Vakit', 'Niyet'], correct_index: 0, hint_text: 'Kıbleye dönmek anlamına gelen namaz şartıdır.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Rükûdan doğrulup ayakta dik durmaya ne denir?', options: ['Secde', 'Kavme', 'Celse', 'Tahiyyat'], correct_index: 1, hint_text: '"Semiallahu limen hamideh" diyerek doğrulduğumuz andır.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Alın, burun, eller, dizler ve ayakların yere değdiği duruş hangisidir?', options: ['Kıyam', 'Secde', 'Rükû', 'İftitah'], correct_index: 1, hint_text: 'Namazda en derin saygı ve kulluk duruşudur.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdestte ayaklar yıkanırken hangi kısımların kuru kalmamasına dikkat edilir?', options: ['Sadece kaval kemiği', 'Topuklar ve ayak parmak araları', 'Sadece ayak tabanı', 'Sadece bilek üstü'], correct_index: 1, hint_text: 'Serçe parmaktan başlanarak aralar da yıkanır.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Suyu kullanırken hangi davranışa özellikle dikkat etmeliyiz?', options: ['Musluğu sonuna kadar açmak', 'Suyu israf etmemek', 'Suyu boşa akıtmak', 'Aceleyle etrafı ıslatmak'], correct_index: 1, hint_text: 'Az ve yeterli su ile abdest almak sünnettir.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Boyun mesh edilirken neye dikkat edilir?', options: ['Boğaz kısmına dokunmamaya', 'Ensenin tamamını ıslatmaya', 'Sabun sürmeye', 'Havlu ile silmeye'], correct_index: 0, hint_text: 'Ellerin tersiyle enseden geçilir, boğaz sıkılmaz.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namazda ayakta durup Kur''an okunan duruş hangisidir?', options: ['Kıyam', 'Secde', 'Rükû', 'Oturuş'], correct_index: 0, hint_text: 'Namazda ayakta durma halidir.' },
+        { module: 'namaz', piece_index: 4, question_text: 'İki secde arasında kısa süre oturmaya ne denir?', options: ['Celse', 'Kıyam', 'Tekbir', 'Kıraat'], correct_index: 0, hint_text: 'İki secde arasındaki ara oturuştur.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazın son oturuşunda hangi dualar okunur?', options: ['Sadece Fatiha', 'Ettehiyyâtü, Salli-Bârik ve Rabbenâ duaları', 'Sadece Ezan', 'Sadece Kâfirûn'], correct_index: 1, hint_text: 'Son oturuşta tahiyyat, salli-barik ve rabbena duaları okunur.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdest alırken yüzük veya saat varsa ne yapmalıyız?', options: ['Altına su geçmesini sağlamalıyız', 'Hiç umursamamalıyız', 'Sadece sağ eldekini çıkarmalıyız', 'Abdesti bırakmalıyız'], correct_index: 0, hint_text: 'Derinin altında kuru yer kalmamalıdır.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Mazmaza ne demektir?', options: ['Burna su çekmek', 'Ağza su vermek', 'Ayakları yıkamak', 'Başı mesh etmek'], correct_index: 1, hint_text: 'Ağza üç kez su alıp çalkalamaktır.' },
+        { module: 'abdest', piece_index: 2, question_text: 'İstinşak ne demektir?', options: ['Burna su çekmek', 'Ellerle yüzü silmek', 'Dirsekleri kurulamak', 'Niyet etmek'], correct_index: 0, hint_text: 'Burna nazikçe su çekme işlemidir.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namazda kıyam duruşunda gözlerimiz nereye bakmalıdır?', options: ['Tavana', 'Secde edeceğimiz yere', 'Sağa sola', 'Duvarlara'], correct_index: 1, hint_text: 'Dikkatimizin dağılmaması için secde yerine bakarız.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Rükûda en az kaç defa "Sübhâne Rabbiye''l-Azîm" denir?', options: ['1 defa', '3 defa', '10 defa', '7 defa'], correct_index: 1, hint_text: 'Rükû tesbihi genellikle üç kere okunur.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Secdede en az kaç defa "Sübhâne Rabbiye''l-A''lâ" denir?', options: ['3 defa', '2 defa', '6 defa', '1 defa'], correct_index: 0, hint_text: 'Secde tesbihi de en az üç kez okunur.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdestte organlar genellikle kaç kez yıkanır?', options: ['1 kez', '3 kez', '5 kez', '7 kez'], correct_index: 1, hint_text: 'Abdest organlarının üçer kez yıkanması sünnettir.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Abdeste niyet ederken ne yapmalıyız?', options: ['İçimizden veya dilimizle abdest almaya niyet ederiz', 'Sadece sessizce bekleriz', 'Yalnızca ayakkabı giyeriz', 'Abdesti yarıda keseriz'], correct_index: 0, hint_text: 'Kalpten niyet etmek temel şartlardandır.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Abdestte sıra nasıl takip edilir?', options: ['Karışık sırayla', 'Belirlenen tertibe uygun sırayla', 'Tersten başlayarak', 'Rastgele'], correct_index: 1, hint_text: 'Yüz, kollar, baş ve ayaklar sırasıyla ilerler.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namazdan önce örtünmeye ne denir?', options: ['Sitr-i Avret', 'İstikbal-i Kıble', 'Rükû', 'Tahiyyat'], correct_index: 0, hint_text: 'Temiz ve uygun kıyafetle örtünme şartıdır.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Namazda kıraat ne demektir?', options: ['Ayakta Kur''an okumak', 'Eğilmek', 'Selam vermek', 'Oturmak'], correct_index: 0, hint_text: 'Namazda ayakta iken ayet veya sure okumaktır.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazın ilk rekatında iftitah tekbirinden sonra okunan dua hangisidir?', options: ['Sübhaneke', 'Ettehiyyâtü', 'Rabbenâ', 'Salli'], correct_index: 0, hint_text: 'Sübhaneke duası namazın başında okunur.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdest alırken kollarımızı nasıl sıvamalıyız?', options: ['Dirseklerin üzerine kadar rahatça', 'Sadece bileğe kadar', 'Hiç sıvamadan', 'Sadece sol kolu'], correct_index: 0, hint_text: 'Dirseklerin ıslanması için kollar yukarı sıvanır.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Oruçlu iken ağza ve burna su verirken neye dikkat edilir?', options: ['Boğaza su kaçırmamaya', 'Suyu yutmaya', 'Çok fazla su çekmeye', 'Burnu tıkamaya'], correct_index: 0, hint_text: 'Orucun bozulmaması için ölçülü ve dikkatli olunur.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Abdest bittikten sonra hangi duayı okumak güzeldir?', options: ['Kelime-i Şehadet veya abdest duası', 'Uyku duası', 'Yemek duası', 'Yolculuk duası'], correct_index: 0, hint_text: 'Abdest sonunda Şehadet getirmek sünnettir.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namaz vaktinin girdiğini bilmeye ne denir?', options: ['Vakit', 'Secde', 'Selam', 'Niyet'], correct_index: 0, hint_text: 'Her namazın kendi vakti vardır.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Namazda Fatiha suresinden sonra başka bir sure okumaya ne denir?', options: ['Zamm-ı Sûre', 'İftitah', 'Kavme', 'Celse'], correct_index: 0, hint_text: 'Fatiha''nın ardından eklenen sure veya ayetlerdir.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazda secdeye giderken önce nereye ineriz?', options: ['Önce dizler ve eller, sonra alın ve burun', 'Önce başı yere vurarak', 'Ayakta zıplayarak', 'Oturmadan'], correct_index: 0, hint_text: 'Kontrollü ve sakin bir şekilde secdeye inilir.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdestin farzlarından biri aşağıdakilerden hangisidir?', options: ['Yüzü yıkamak', 'Misvak kullanmak', 'Suyu üç kez çekmek', 'Sıraya uymak (Hanefi mezhebinde sünnet)'], correct_index: 0, hint_text: 'Yüzü yıkamak, kolları dirseklerle yıkamak, başı mesh etmek ve ayakları yıkamak farzdır.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Abdestte el ve ayak parmaklarının aralarını nasıl temizleriz?', options: ['Parmakları birbirine geçirerek (hilalleme)', 'Sadece üstten bakarak', 'Kurulayarak', 'Hiç dokunmadan'], correct_index: 0, hint_text: 'Parmak aralarının ıslanması için parmaklar hilallenir.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Göz pınarları ve çene altında neye dikkat edilir?', options: ['Kuru yer kalmamasına', 'Gözleri kapatmamaya', 'Su sıçratmamaya', 'Hızlı geçmeye'], correct_index: 0, hint_text: 'Yüzün her köşesine suyun ulaşması gerekir.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Erkekler iftitah tekbirinde ellerini nereye kaldırır?', options: ['Başparmaklar kulak yumuşağına değecek hizaya', 'Dizlere', 'Ayak bileklerine', 'Sırtın arkasına'], correct_index: 0, hint_text: 'Başparmak kulak yumuşağı hizasına getirilir.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Kıyamda eller nerede bağlanır?', options: ['Göbek altında veya göğüs üzerinde', 'Dizlerin arkasında', 'Yanaklarda', 'Başın üstünde'], correct_index: 0, hint_text: 'Sağ el sol elin üzerine gelecek şekilde bağlanır.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazda acele etmeden, her duruşta tam durmaya ne denir?', options: ['Ta''dîl-i Erkân', 'Kıraat', 'İftitah', 'Selam'], correct_index: 0, hint_text: 'Rükûda ve secdede sakin ve tam durmaktır.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdest hangi ibadetten önce alınır?', options: ['Namazdan önce', 'Uyandıktan hemen sonra her zaman', 'Yemekten önce zorunlu olarak', 'Koşmadan önce'], correct_index: 0, hint_text: 'Namaz kılabilmek için abdestli olmak gerekir.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Abdestte kollar yıkanırken hangi koldan başlanır?', options: ['Sağ koldan', 'Sol koldan', 'İkisinden aynı anda', 'Sadece sol koldan'], correct_index: 0, hint_text: 'Sağ taraf her zaman önceliklidir.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Abdestte hangi organ mesh edilir?', options: ['Baş', 'Yüz', 'Kollar', 'Ayaklar'], correct_index: 0, hint_text: 'Baş, kulaklar ve boyun mesh edilir; diğerleri yıkanır.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Kıble yönü neresidir?', options: ['Kâbe yönü', 'Doğu yönü', 'Batı yönü', 'Kuzey yönü'], correct_index: 0, hint_text: 'Mekke''deki Kâbe''ye doğru yöneliriz.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Namazda rekat ne demektir?', options: ['Kıyam, rükû ve iki secdeden oluşan bölüm', 'Sadece selam verme', 'Sadece abdest alma', 'Ezan okuma'], correct_index: 0, hint_text: 'Her rekatta ayakta duruş, eğilme ve iki secde bulunur.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namazda secde ederken dirsekler nasıl tutulmalıdır?', options: ['Yere serilmeden, hafif yukarıda', 'Sıkıca yere yapıştırılarak', 'Havaya kaldırılıp sallanarak', 'Arkaya bağlanarak'], correct_index: 0, hint_text: 'Dirsekler yere yapıştırılmadan düzgün duruş korunur.' }
+      ],
+      [
+        { module: 'abdest', piece_index: 0, question_text: 'Abdestte temiz ve berrak su kullanmanın önemi nedir?', options: ['Temizlik ve ibadet şartını sağlar', 'Sadece serinlemek içindir', 'Önemsizdir', 'Sadece görsel içindir'], correct_index: 0, hint_text: 'Abdest maddi ve manevi temizlik sağlar.' },
+        { module: 'abdest', piece_index: 1, question_text: 'Abdestte ayaklar yıkanırken hangi ayaktan başlanır?', options: ['Sağ ayaktan', 'Sol ayaktan', 'İkisinden birden', 'Topuktan önce parmak ucundan değil'], correct_index: 0, hint_text: 'Önce sağ ayak, sonra sol ayak yıkanır.' },
+        { module: 'abdest', piece_index: 2, question_text: 'Kulak ve boyun meshi hangi aşamada yapılır?', options: ['Baş mesh edildikten hemen sonra', 'Elleri yıkamadan önce', 'Yüz yıkamadan önce', 'Namazdan sonra'], correct_index: 0, hint_text: 'Başı mesh ettikten sonra kulak ve boyun mesh edilir.' },
+        { module: 'namaz', piece_index: 3, question_text: 'Namaza başlarken niyet nasıl yapılır?', options: ['Hangi namazın kılındığına niyet edilir', 'Niyetsiz başlanır', 'Sadece selamda niyet edilir', 'Sadece rükûda niyet edilir'], correct_index: 0, hint_text: 'Örneğin öğle veya ikindi namazına niyet edilir.' },
+        { module: 'namaz', piece_index: 4, question_text: 'Oturuşta okunan "Ettehiyyâtü" duası neyi ifade eder?', options: ['Selamların, duaların ve güzel sözlerin Allah''a ait olduğunu', 'Sadece selam vermeyi', 'Ezan vaktini', 'Abdest sırasını'], correct_index: 0, hint_text: 'Tahiyyat duası kulluk ve selam ifadesidir.' },
+        { module: 'namaz', piece_index: 5, question_text: 'Namaz bittikten sonra hangi duayı okumak güzeldir?', options: ['Namaz duaları ve tesbihat', 'Uyku duası', 'Yemek öncesi dua', 'Hiç dua etmemek'], correct_index: 0, hint_text: 'Namaz sonrasında tesbihat ve dua edilir.' }
+      ]
+    ];
+
     let allLessons = [];
     let allQuestions = [];
     let puzzleList = [];
     let activePuzzle = null;
+    let activePuzzleIndex = 0;
 
     let currentModule = 'abdest';
     let currentGender = 'male';
     let currentStepIndex = 0;
 
-    let moduleQuestions = [];
+    let currentQuizQueue = [];
     let currentQuizIndex = 0;
 
-    // Sorular bilindikçe açılan parça indeksleri (tepside bekleyenler)
-    let unlockedPieces = JSON.parse(localStorage.getItem('unlockedPieces') || '[]');
-    // Kullanıcının tutup tahtada doğru yerine yapıştırdığı parça indeksleri
-    let placedPieces = JSON.parse(localStorage.getItem('placedPieces') || '[]');
+    // Her yapboz için ayrı açılan ve yerleştirilen parçalar: { [puzzleId]: number[] }
+    let puzzleProgressMap = JSON.parse(localStorage.getItem('puzzleProgressMapV2') || '{}');
 
     let draggedPieceIndex = null;
     let selectedPieceIndex = null;
 
-    function normalizeIndexList(list) {
-      return [...new Set((Array.isArray(list) ? list : []).map(n => Number(n)).filter(n => Number.isInteger(n) && n >= 0 && n < 6))];
+    function getPuzzleState(puzzleId) {
+      const key = String(puzzleId || activePuzzle?.id || 'default');
+      if (!puzzleProgressMap[key]) {
+        puzzleProgressMap[key] = { unlocked: [], placed: [] };
+      }
+      return puzzleProgressMap[key];
     }
 
-    unlockedPieces = normalizeIndexList(unlockedPieces);
-    placedPieces = normalizeIndexList(placedPieces).filter(idx => unlockedPieces.includes(idx));
+    function savePuzzleProgressMap() {
+      localStorage.setItem('puzzleProgressMapV2', JSON.stringify(puzzleProgressMap));
+    }
 
-    function savePuzzleState() {
-      localStorage.setItem('unlockedPieces', JSON.stringify(unlockedPieces));
-      localStorage.setItem('placedPieces', JSON.stringify(placedPieces));
+    function getTotalPieces() {
+      if (!activePuzzle) return 6;
+      return (activePuzzle.grid_cols || 3) * (activePuzzle.grid_rows || 2);
+    }
+
+    // 3x2 (6 parça) için birbirine kenetlenen gerçek girintili-çıkıntılı SVG yolları (0..1000 normalize koordinat)
+    function getJigsawClipPathAndSvg(index, cols, rows) {
+      // 3 sütun x 2 satır için komşulara uyumlu çıkıntı/girinti yönleri
+      // +1 dışa çıkıntı, -1 içe girinti, 0 düz kenar
+      const hTabs = [
+        [0, 1, -1],
+        [-1, 1, 0]
+      ];
+      const vTabs = [
+        [1, -1, 1, 0],
+        [0, 0, 0, 0]
+      ];
+
+      const col = index % cols;
+      const row = Math.floor(index / cols);
+
+      // Üst kenar: row === 0 ise düz, değilse üstteki parçanın alt kenarının tersi
+      const topDir = row === 0 ? 0 : -(hTabs[row - 1]?.[col] ?? 0);
+      // Sağ kenar: col < cols - 1 ise sağa çıkıntı/girinti, sağdaki parçanın solu bunun tersi
+      const rightDir = col < cols - 1 ? (vTabs[row]?.[col + 1] ?? 1) : 0;
+      // Alt kenar: row < rows - 1 ise aşağı çıkıntı/girinti
+      const bottomDir = row < rows - 1 ? (hTabs[row]?.[col] ?? 1) : 0;
+      // Sol kenar: col === 0 ise düz, değilse soldaki parçanın sağ kenarının tersi
+      const leftDir = col === 0 ? 0 : -((col === 1 ? (vTabs[row]?.[1] ?? 1) : (vTabs[row]?.[2] ?? -1)));
+
+      // Girinti/çıkıntı taşma payı (görünüm kutusu %18 taşma ile çizilir)
+      const pad = 18;
+      const x0 = pad;
+      const y0 = pad;
+      const w = 100;
+      const h = 100;
+      const tab = 15;
+
+      const knob = (p1x, p1y, p2x, p2y, dir) => {
+        if (!dir) return `L ${p2x.toFixed(2)} ${p2y.toFixed(2)} `;
+        const dx = p2x - p1x;
+        const dy = p2y - p1y;
+        const len = Math.hypot(dx, dy) || 1;
+        // Normal vektör (saat yönünde kenar ilerlerken dışa doğru)
+        const nx = (dy / len) * dir * tab;
+        const ny = (-dx / len) * dir * tab;
+
+        const a1x = p1x + dx * 0.34;
+        const a1y = p1y + dy * 0.34;
+        const a2x = p1x + dx * 0.66;
+        const a2y = p1y + dy * 0.66;
+
+        const c1x = a1x + nx * 0.25;
+        const c1y = a1y + ny * 0.25;
+        const c2x = a1x + dx * 0.12 + nx * 1.05;
+        const c2y = a1y + dy * 0.12 + ny * 1.05;
+        const midX = p1x + dx * 0.5 + nx * 1.15;
+        const midY = p1y + dy * 0.5 + ny * 1.15;
+        const c3x = a2x - dx * 0.12 + nx * 1.05;
+        const c3y = a2y - dy * 0.12 + ny * 1.05;
+        const c4x = a2x + nx * 0.25;
+        const c4y = a2y + ny * 0.25;
+
+        return (
+          `L ${a1x.toFixed(2)} ${a1y.toFixed(2)} ` +
+          `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${midX.toFixed(2)} ${midY.toFixed(2)} ` +
+          `C ${c3x.toFixed(2)} ${c3y.toFixed(2)}, ${c4x.toFixed(2)} ${c4y.toFixed(2)}, ${a2x.toFixed(2)} ${a2y.toFixed(2)} ` +
+          `L ${p2x.toFixed(2)} ${p2y.toFixed(2)} `
+        );
+      };
+
+      const d =
+        `M ${x0} ${y0} ` +
+        knob(x0, y0, x0 + w, y0, topDir) +
+        knob(x0 + w, y0, x0 + w, y0 + h, rightDir) +
+        knob(x0 + w, y0 + h, x0, y0 + h, bottomDir) +
+        knob(x0, y0 + h, x0, y0, leftDir) +
+        'Z';
+
+      return { d, viewBox: `0 0 ${w + pad * 2} ${h + pad * 2}`, pad };
+    }
+
+    function ensureNinePuzzles(dbPuzzles) {
+      const list = Array.isArray(dbPuzzles) ? [...dbPuzzles] : [];
+      for (const fallback of FALLBACK_NINE_PUZZLES) {
+        if (list.length >= 9) break;
+        const exists = list.some(
+          item => item.title && item.title.toLowerCase().includes(fallback.title.split(' ')[0].toLowerCase())
+        );
+        if (!exists) {
+          list.push(fallback);
+        }
+      }
+      return list.slice(0, 9);
     }
 
     async function initApp() {
@@ -848,7 +1159,8 @@
         if (questionsRes.error) throw questionsRes.error;
 
         allLessons = lessonsRes.data || [];
-        puzzleList = puzzlesRes.data || [];
+        puzzleList = ensureNinePuzzles(puzzlesRes.data || []);
+        activePuzzleIndex = 0;
         activePuzzle = puzzleList[0] || null;
         allQuestions = questionsRes.data || [];
 
@@ -866,21 +1178,23 @@
     function renderPuzzleSelector() {
       const sel = document.getElementById('puzzleSelector');
       sel.innerHTML = '';
-      puzzleList.forEach(p => {
+      puzzleList.forEach((p, idx) => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = `🕌 ${p.title}`;
-        if (activePuzzle && p.id === activePuzzle.id) opt.selected = true;
+        opt.textContent = `${idx + 1}. 🕌 ${p.title}`;
+        if (activePuzzle && String(p.id) === String(activePuzzle.id)) opt.selected = true;
         sel.appendChild(opt);
       });
     }
 
     function selectPuzzle(puzzleId) {
-      const found = puzzleList.find(p => String(p.id) === String(puzzleId));
-      if (found) {
-        activePuzzle = found;
+      const idx = puzzleList.findIndex(p => String(p.id) === String(puzzleId));
+      if (idx !== -1) {
+        activePuzzleIndex = idx;
+        activePuzzle = puzzleList[idx];
         selectedPieceIndex = null;
         setPuzzleToast('');
+        updatePuzzleCounters();
         renderPuzzleBoardContent();
       }
     }
@@ -958,7 +1272,7 @@
       document.getElementById('btnPrevStep').disabled = currentStepIndex === 0;
       const nextBtn = document.getElementById('btnNextStep');
       if (currentStepIndex === total - 1) {
-        nextBtn.textContent = '🎯 Sorulara Geç!';
+        nextBtn.textContent = '🎯 Bu Yapının Sorularına Geç!';
         nextBtn.style.background = '#d97706';
       } else {
         nextBtn.textContent = 'Sonraki Adım ➡️';
@@ -979,29 +1293,67 @@
         currentStepIndex++;
         renderLesson();
       } else {
-        startQuizForModule(currentModule);
+        startQuizForActivePuzzle(currentModule);
       }
+    }
+
+    function buildSixQuestionsForActivePuzzle(preferredMod = null) {
+      const bank = PUZZLE_QUESTION_BANKS[activePuzzleIndex % PUZZLE_QUESTION_BANKS.length];
+      // Her yapı için 3 abdest + 3 namaz sorusu üret
+      const abdestSet = bank.filter(q => q.module === 'abdest').slice(0, 3);
+      const namazSet = bank.filter(q => q.module === 'namaz').slice(0, 3);
+
+      // Veritabanında o yapboza ait özel sorular varsa ve 6 tane ise kullan
+      const pTitleLower = (activePuzzle?.title || '').toLowerCase();
+      const dbMatched = allQuestions.filter(
+        q => q.question_text && (
+          (q.puzzle_title && q.puzzle_title.toLowerCase().includes(pTitleLower)) ||
+          (q.topic_tag && q.topic_tag.toLowerCase().includes(pTitleLower))
+        )
+      );
+
+      let combined = [...abdestSet, ...namazSet];
+      if (dbMatched.length >= 6) {
+        combined = dbMatched.slice(0, 6).map((item, idx) => ({
+          ...item,
+          piece_index: Number.isInteger(Number(item.piece_index)) ? Number(item.piece_index) : idx
+        }));
+      }
+
+      // Kullanıcı belirli bir modül butonundan girdiyse o modülün 3 sorusunu başa al
+      if (preferredMod === 'abdest' || preferredMod === 'namaz') {
+        const firstPart = combined.filter(q => q.module === preferredMod);
+        const secondPart = combined.filter(q => q.module !== preferredMod);
+        return [...firstPart, ...secondPart];
+      }
+
+      return combined;
     }
 
     function startQuizForModule(mod) {
       currentModule = mod;
-      const byMod = allQuestions.filter(q => q.module === mod);
-      moduleQuestions = byMod.length ? byMod : allQuestions;
-      currentQuizIndex = 0;
+      startQuizForActivePuzzle(mod);
+    }
 
-      document.getElementById('quizModuleBadge').textContent =
-        mod === 'abdest' ? '🎯 ABDEST SORULARI' : '🎯 NAMAZ SORULARI';
+    function startQuizForActivePuzzle(preferredMod = null) {
+      currentQuizQueue = buildSixQuestionsForActivePuzzle(preferredMod);
+      currentQuizIndex = 0;
 
       showOnlyView('quizView');
       renderQuestion();
     }
 
     function renderQuestion() {
-      if (!moduleQuestions.length) return;
-      const q = moduleQuestions[currentQuizIndex];
+      if (!currentQuizQueue.length) return;
+      const q = currentQuizQueue[currentQuizIndex];
+      const isAbdest = q.module === 'abdest';
 
+      document.getElementById('quizModuleBadge').textContent =
+        isAbdest ? '💧 ABDEST SORUSU' : '🤲 NAMAZ SORUSU';
+      document.getElementById('quizPuzzleLabel').textContent =
+        `🕌 ${activePuzzle ? activePuzzle.title : 'Yapboz'}`;
       document.getElementById('quizProgressText').textContent =
-        `Soru ${currentQuizIndex + 1} / ${moduleQuestions.length}`;
+        `Soru ${currentQuizIndex + 1} / ${currentQuizQueue.length}`;
       document.getElementById('quizQuestionText').textContent = q.question_text;
 
       const feedback = document.getElementById('quizFeedback');
@@ -1021,43 +1373,44 @@
       });
     }
 
-    function pickNextPieceToUnlock(preferredIndex) {
+    function pickNextPieceToUnlock(state, preferredIndex) {
       const totalPieces = getTotalPieces();
       const parsed = Number(preferredIndex);
-      if (Number.isInteger(parsed) && parsed >= 0 && parsed < totalPieces && !unlockedPieces.includes(parsed)) {
+      if (Number.isInteger(parsed) && parsed >= 0 && parsed < totalPieces && !state.unlocked.includes(parsed)) {
         return parsed;
       }
       for (let i = 0; i < totalPieces; i++) {
-        if (!unlockedPieces.includes(i)) return i;
+        if (!state.unlocked.includes(i)) return i;
       }
       return null;
     }
 
     function checkAnswer(selectedIndex, clickedBtn) {
-      const q = moduleQuestions[currentQuizIndex];
+      const q = currentQuizQueue[currentQuizIndex];
       const allBtns = document.querySelectorAll('.option-btn');
       const feedback = document.getElementById('quizFeedback');
+      const state = getPuzzleState(activePuzzle?.id);
 
       if (selectedIndex === q.correct_index) {
         allBtns.forEach(b => (b.disabled = true));
         clickedBtn.classList.add('correct');
 
-        const newlyUnlocked = pickNextPieceToUnlock(q.piece_index);
+        const newlyUnlocked = pickNextPieceToUnlock(state, q.piece_index);
         if (newlyUnlocked !== null) {
-          unlockedPieces.push(newlyUnlocked);
-          savePuzzleState();
+          state.unlocked.push(newlyUnlocked);
+          savePuzzleProgressMap();
           updatePuzzleCounters();
           feedback.className = 'quiz-feedback success';
           feedback.textContent = `🎉 Harika! Doğru cevap! Parça #${newlyUnlocked + 1} açıldı; yapboz ekranında tutup yerine yapıştırabilirsin!`;
         } else {
           feedback.className = 'quiz-feedback success';
-          feedback.textContent = `🎉 Harika! Doğru cevap! Tüm yapboz parçaları açıldı.`;
+          feedback.textContent = `🎉 Harika! Doğru cevap! Bu yapbozun tüm parçaları açıldı.`;
         }
         feedback.classList.remove('hidden');
 
         const nextQBtn = document.getElementById('btnNextQuestion');
         nextQBtn.textContent =
-          currentQuizIndex < moduleQuestions.length - 1 ? 'Sonraki Soru ➡️' : '🧩 Yapboza Geç ve Yerleştir!';
+          currentQuizIndex < currentQuizQueue.length - 1 ? 'Sonraki Soru ➡️' : '🧩 Yapboza Geç ve Yerleştir!';
         nextQBtn.classList.remove('hidden');
       } else {
         clickedBtn.classList.add('wrong');
@@ -1069,7 +1422,7 @@
     }
 
     function nextQuestion() {
-      if (currentQuizIndex < moduleQuestions.length - 1) {
+      if (currentQuizIndex < currentQuizQueue.length - 1) {
         currentQuizIndex++;
         renderQuestion();
       } else {
@@ -1082,15 +1435,11 @@
       renderLesson();
     }
 
-    function getTotalPieces() {
-      if (!activePuzzle) return 6;
-      return (activePuzzle.grid_cols || 3) * (activePuzzle.grid_rows || 2);
-    }
-
     function updatePuzzleCounters() {
-      document.getElementById('placedCount').textContent = placedPieces.length;
-      document.getElementById('panelPlacedCount').textContent = placedPieces.length;
-      document.getElementById('panelUnlockedCount').textContent = unlockedPieces.length;
+      const state = getPuzzleState(activePuzzle?.id);
+      document.getElementById('placedCount').textContent = state.placed.length;
+      document.getElementById('panelPlacedCount').textContent = state.placed.length;
+      document.getElementById('panelUnlockedCount').textContent = state.unlocked.length;
     }
 
     function setPuzzleToast(msg, isError = false) {
@@ -1099,29 +1448,102 @@
       el.style.color = isError ? '#dc2626' : '#0f766e';
     }
 
-    function applyPieceBackground(el, pieceIndex, cols, rows, imageUrl) {
+    function buildJigsawPieceVisual(pieceIndex, cols, rows, imageUrl, options = {}) {
+      const { isPlaced = false, isLocked = false, isDropTarget = false, indexLabel = '' } = options;
+      const { d, viewBox, pad } = getJigsawClipPathAndSvg(pieceIndex, cols, rows);
+
       const col = pieceIndex % cols;
       const row = Math.floor(pieceIndex / cols);
       const posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
       const posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
-      el.style.backgroundImage = `url('${imageUrl}')`;
-      el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
-      el.style.backgroundPosition = `${posX}% ${posY}%`;
+
+      const clipId = `clip-p-${activePuzzleIndex}-${pieceIndex}-${isPlaced ? 'placed' : (isDropTarget ? 'drop' : (isLocked ? 'lock' : 'tray'))}`;
+
+      const svgHtml = `
+        <svg class="jigsaw-outline-svg" viewBox="${viewBox}" preserveAspectRatio="none">
+          <defs>
+            <clipPath id="${clipId}">
+              <path d="${d}" />
+            </clipPath>
+          </defs>
+          <path d="${d}" fill="none" stroke="${isPlaced ? 'rgba(255,255,255,0.92)' : 'rgba(15,118,110,0.55)'}" stroke-width="1.6" />
+        </svg>
+      `;
+
+      let innerContent = '';
+      if (isPlaced && imageUrl) {
+        const totalSize = viewBox.split(' ')[2];
+        const scaleFactor = Number(totalSize) / 100;
+        const offsetPct = -(pad * scaleFactor * 100) / 100;
+        innerContent = `
+          <div class="jigsaw-shape-layer" style="clip-path: url(#${clipId}); -webkit-clip-path: url(#${clipId});">
+            <div class="jigsaw-photo-slice" style="
+              left: ${offsetPct}%;
+              top: ${offsetPct}%;
+              width: ${scaleFactor * 100}%;
+              height: ${scaleFactor * 100}%;
+              background-image: url('${imageUrl}');
+              background-size: ${cols * 100}% ${rows * 100}%;
+              background-position: ${posX}% ${posY}%;
+            "></div>
+          </div>
+          <span class="slot-badge">#${pieceIndex + 1} ✓</span>
+        `;
+      } else if (isDropTarget) {
+        const tip = pieceIndex < 3 ? '💧 Abdest' : '🤲 Namaz';
+        innerContent = `
+          <div class="jigsaw-shape-layer" style="clip-path: url(#${clipId}); -webkit-clip-path: url(#${clipId});">
+            <div class="jigsaw-fill">
+              <span>Yeri #${pieceIndex + 1}</span>
+              <small>${tip} • Bırak</small>
+            </div>
+          </div>
+        `;
+      } else if (isLocked) {
+        const tip = pieceIndex < 3 ? '💧 Abdest Sorusu' : '🤲 Namaz Sorusu';
+        innerContent = `
+          <div class="jigsaw-shape-layer" style="clip-path: url(#${clipId}); -webkit-clip-path: url(#${clipId});">
+            <div class="jigsaw-fill">
+              <span>Parça #${pieceIndex + 1}</span>
+              <small>${tip}</small>
+            </div>
+          </div>
+        `;
+      } else {
+        // Tepsideki sürüklenebilir girintili-çıkıntılı parça
+        innerContent = `
+          <div class="jigsaw-shape-layer" style="clip-path: url(#${clipId}); -webkit-clip-path: url(#${clipId});">
+            <div class="jigsaw-photo-slice" style="
+              left: -18%;
+              top: -18%;
+              width: 136%;
+              height: 136%;
+              background-image: url('${imageUrl}');
+              background-size: ${cols * 100}% ${rows * 100}%;
+              background-position: ${posX}% ${posY}%;
+            "></div>
+          </div>
+          ${indexLabel ? `<span class="piece-num-pill">${indexLabel}</span>` : ''}
+        `;
+      }
+
+      return svgHtml + innerContent;
     }
 
     function attemptPlacePiece(pieceIndex, targetSlotIndex) {
       const pIdx = Number(pieceIndex);
       const sIdx = Number(targetSlotIndex);
+      const state = getPuzzleState(activePuzzle?.id);
 
-      if (!unlockedPieces.includes(pIdx)) {
+      if (!state.unlocked.includes(pIdx)) {
         setPuzzleToast('Bu parça henüz açılmadı. Soruları bilerek parça açabilirsin!', true);
         return;
       }
 
       if (pIdx === sIdx) {
-        if (!placedPieces.includes(pIdx)) {
-          placedPieces.push(pIdx);
-          savePuzzleState();
+        if (!state.placed.includes(pIdx)) {
+          state.placed.push(pIdx);
+          savePuzzleProgressMap();
           updatePuzzleCounters();
         }
         selectedPieceIndex = null;
@@ -1143,25 +1565,23 @@
       if (!activePuzzle) return;
       const cols = activePuzzle.grid_cols || 3;
       const rows = activePuzzle.grid_rows || 2;
+      const state = getPuzzleState(activePuzzle.id);
 
-      const pendingPieces = unlockedPieces.filter(idx => !placedPieces.includes(idx));
+      const pendingPieces = state.unlocked.filter(idx => !state.placed.includes(idx));
 
       if (!pendingPieces.length) {
-        tray.innerHTML = `<div class="tray-empty">Yerleştirilmeyi bekleyen yeni parça yok. Soru çözerek parça açabilirsin!</div>`;
+        tray.innerHTML = `<div class="tray-empty">Yerleştirilmeyi bekleyen parça yok. Soru bilerek yeni girintili-çıkıntılı parça açabilirsin!</div>`;
         return;
       }
 
       pendingPieces.forEach(pieceIdx => {
         const pieceEl = document.createElement('div');
-        pieceEl.className = 'draggable-piece' + (selectedPieceIndex === pieceIdx ? ' selected-piece' : '');
+        pieceEl.className = 'jigsaw-tray-piece' + (selectedPieceIndex === pieceIdx ? ' selected-piece' : '');
         pieceEl.draggable = true;
-        pieceEl.title = `Parça #${pieceIdx + 1} — Sürükle veya tıkla`;
-        applyPieceBackground(pieceEl, pieceIdx, cols, rows, activePuzzle.image_url);
-
-        const badge = document.createElement('span');
-        badge.className = 'piece-badge';
-        badge.textContent = `#${pieceIdx + 1}`;
-        pieceEl.appendChild(badge);
+        pieceEl.title = `Parça #${pieceIdx + 1} — Sürükle veya dokun`;
+        pieceEl.innerHTML = buildJigsawPieceVisual(pieceIdx, cols, rows, activePuzzle.image_url, {
+          indexLabel: `#${pieceIdx + 1}`
+        });
 
         pieceEl.addEventListener('dragstart', e => {
           draggedPieceIndex = pieceIdx;
@@ -1176,14 +1596,14 @@
         pieceEl.addEventListener('dragend', () => {
           pieceEl.classList.remove('dragging');
           draggedPieceIndex = null;
-          document.querySelectorAll('.puzzle-slot.drag-over').forEach(slot => slot.classList.remove('drag-over'));
+          document.querySelectorAll('.jigsaw-slot.drag-over').forEach(slot => slot.classList.remove('drag-over'));
         });
 
         pieceEl.addEventListener('click', () => {
           selectedPieceIndex = selectedPieceIndex === pieceIdx ? null : pieceIdx;
           setPuzzleToast(
             selectedPieceIndex !== null
-              ? `Parça #${pieceIdx + 1} seçildi. Şimdi tahtadaki hedef yuvaya dokun.`
+              ? `Parça #${pieceIdx + 1} seçildi. Tahtadaki #${pieceIdx + 1} numaralı yuvaya dokun.`
               : ''
           );
           renderTrayPieces();
@@ -1199,6 +1619,7 @@
       document.getElementById('btnViewPuzzle').classList.add('active');
 
       showOnlyView('puzzleView');
+      updatePuzzleCounters();
       renderPuzzleBoardContent();
     }
 
@@ -1210,24 +1631,34 @@
 
       const cols = activePuzzle.grid_cols || 3;
       const rows = activePuzzle.grid_rows || 2;
-      board.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-      board.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-
       const totalPieces = cols * rows;
+      const state = getPuzzleState(activePuzzle.id);
+
+      // Taşma payı ile her parçayı gerçek grid koordinatına yerleştir
+      const padPctX = (18 / 100) * (100 / cols);
+      const padPctY = (18 / 100) * (100 / rows);
+      const cellW = 100 / cols;
+      const cellH = 100 / rows;
 
       for (let i = 0; i < totalPieces; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+
+        const isPlaced = state.placed.includes(i);
+        const isUnlocked = state.unlocked.includes(i);
+
         const slot = document.createElement('div');
-        const isPlaced = placedPieces.includes(i);
-        const isUnlocked = unlockedPieces.includes(i);
+        slot.style.left = `${col * cellW - padPctX}%`;
+        slot.style.top = `${row * cellH - padPctY}%`;
+        slot.style.width = `${cellW + padPctX * 2}%`;
+        slot.style.height = `${cellH + padPctY * 2}%`;
 
         if (isPlaced) {
-          slot.className = 'puzzle-slot placed-slot';
-          applyPieceBackground(slot, i, cols, rows, activePuzzle.image_url);
-          slot.innerHTML = `<span class="slot-tag">#${i + 1} ✓</span>`;
+          slot.className = 'jigsaw-slot board-piece placed-slot';
+          slot.innerHTML = buildJigsawPieceVisual(i, cols, rows, activePuzzle.image_url, { isPlaced: true });
         } else if (isUnlocked) {
-          slot.className = 'puzzle-slot drop-target';
-          const label = i < 3 ? '💧 Abdest' : '🤲 Namaz';
-          slot.innerHTML = `<span>Yeri #${i + 1}</span><small>${label} • Buraya Bırak</small>`;
+          slot.className = 'jigsaw-slot board-piece drop-target';
+          slot.innerHTML = buildJigsawPieceVisual(i, cols, rows, activePuzzle.image_url, { isDropTarget: true });
 
           slot.addEventListener('dragover', e => {
             e.preventDefault();
@@ -1254,9 +1685,8 @@
             }
           });
         } else {
-          slot.className = 'puzzle-slot locked-slot';
-          const label = i < 3 ? '💧 Abdest Sorusu' : '🤲 Namaz Sorusu';
-          slot.innerHTML = `<span>Parça #${i + 1}</span><small>${label}</small>`;
+          slot.className = 'jigsaw-slot board-piece locked-slot';
+          slot.innerHTML = buildJigsawPieceVisual(i, cols, rows, activePuzzle.image_url, { isLocked: true });
         }
 
         board.appendChild(slot);
@@ -1264,7 +1694,7 @@
 
       renderTrayPieces();
 
-      const allPlaced = placedPieces.length >= totalPieces;
+      const allPlaced = state.placed.length >= totalPieces;
       document.getElementById('puzzleLockedInfo').classList.toggle('hidden', allPlaced);
       document.getElementById('puzzleUnlockedInfo').classList.toggle('hidden', !allPlaced);
 
@@ -1276,13 +1706,13 @@
     }
 
     function resetPuzzleProgress() {
-      unlockedPieces = [];
-      placedPieces = [];
+      const key = String(activePuzzle?.id || 'default');
+      puzzleProgressMap[key] = { unlocked: [], placed: [] };
       selectedPieceIndex = null;
       draggedPieceIndex = null;
-      savePuzzleState();
+      savePuzzleProgressMap();
       updatePuzzleCounters();
-      setPuzzleToast('Yapboz ilerlemesi sıfırlandı.');
+      setPuzzleToast('Bu yapbozun ilerlemesi sıfırlandı.');
       renderPuzzleBoardContent();
     }
 
