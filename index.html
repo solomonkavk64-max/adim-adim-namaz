@@ -96,7 +96,7 @@
       transition: all 0.2s;
     }
 
-    .tab-btn.active, .gender-btn.active {
+    .tab-btn.active, .gender-btn.active, .icon-btn.active {
       background: #fff;
       color: var(--primary-dark);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -113,6 +113,10 @@
 
     .icon-btn:hover {
       background: rgba(255, 255, 255, 0.26);
+    }
+
+    .icon-btn.active:hover {
+      background: #f0fdf4;
     }
 
     .main-content {
@@ -276,6 +280,153 @@
       color: var(--muted);
       font-weight: 600;
       word-break: break-all;
+    }
+
+    .cloze-sentence-box {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      font-size: 1.22rem;
+      line-height: 1.65;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .cloze-blank-pill {
+      display: inline-block;
+      min-width: 128px;
+      text-align: center;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 8px;
+      border-bottom: 3px solid #d97706;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+    }
+
+    .cloze-blank-pill.filled {
+      background: #dcfce7;
+      border-bottom-color: #16a34a;
+      color: #14532d;
+    }
+
+    .cloze-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cloze-opt-btn {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cloze-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .cloze-opt-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .cloze-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .vertical-order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .vertical-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .vertical-order-row.row-correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .vertical-order-row.row-wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .vertical-order-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .vertical-rank-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .vertical-move-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .move-step-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .move-step-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    .move-step-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
     .order-chips {
@@ -561,6 +712,52 @@
 
     .nav-btn.puzzle-cta:hover {
       background: #b45309;
+    }
+
+    /* Öğretmen / Ebeveyn Tek Tuş Sunum Modu */
+    body.presentation-mode .activity-bar,
+    body.presentation-mode .class-activity-card,
+    body.presentation-mode .gender-note-box,
+    body.presentation-mode .attention-box,
+    body.presentation-mode .grade4-box {
+      display: none !important;
+    }
+
+    body.presentation-mode .main-content {
+      max-width: 1640px;
+      margin-top: 22px;
+    }
+
+    body.presentation-mode .lesson-grid {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+    }
+
+    body.presentation-mode .illustration-box {
+      min-height: 540px;
+    }
+
+    body.presentation-mode .illustration-box img {
+      max-height: 560px;
+    }
+
+    body.presentation-mode .title-row h2 {
+      font-size: 2.5rem;
+    }
+
+    body.presentation-mode .lesson-desc {
+      font-size: 1.7rem;
+      line-height: 1.75;
+    }
+
+    body.presentation-mode .speak-btn {
+      padding: 16px 26px;
+      font-size: 1.2rem;
+    }
+
+    body.presentation-mode .nav-btn {
+      padding: 20px 34px;
+      font-size: 1.3rem;
     }
 
     .quiz-container {
@@ -1003,6 +1200,7 @@
           <button class="gender-btn" id="btnGenderFemale" onclick="setGender('female')">👧 Kız</button>
         </div>
 
+        <button class="icon-btn" id="btnPresentationMode" onclick="togglePresentationMode()" title="Öğretmen / Ebeveyn Tek Tuş Sunum Modu">📺 Sunum Modu</button>
         <button class="icon-btn" onclick="toggleFullscreen()" title="Akıllı Tahta Tam Ekran">⛶ Tahta Modu</button>
       </div>
     </header>
@@ -1018,8 +1216,11 @@
           <button class="activity-toggle-btn" id="btnToggleConcepts" onclick="toggleActivityPanel('concepts')">
             🔊 Dua, Sure ve Kavram Kartları
           </button>
+          <button class="activity-toggle-btn" id="btnToggleCloze" onclick="toggleActivityPanel('cloze')">
+            ✏️ Eksik Kelime Kartları
+          </button>
           <button class="activity-toggle-btn" id="btnToggleMatching" onclick="toggleActivityPanel('matching')">
-            🧩 Adım Adım "Ne Gelir?" Eşleştirme
+            🧩 "Adımı Sırala" Bulmacası
           </button>
         </div>
       </div>
@@ -1039,15 +1240,35 @@
         </div>
       </section>
 
+      <section class="class-activity-card hidden" id="clozeCard">
+        <h3>✏️ Eksik Kelime / Boşluk Tamamlama Kartları</h3>
+        <p class="tray-desc">Cümledeki eksik kilit kavramı aşağıdaki seçeneklerden bularak kartı tamamla.</p>
+        <div class="cloze-sentence-box" id="clozeSentenceBox"></div>
+        <div class="cloze-options-grid" id="clozeOptionsGrid"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="puzzle-status-toast" id="clozeFeedback"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="nav-btn secondary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="nextClozeCard()">
+              ➡️ Yeni Kart
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section class="class-activity-card hidden" id="matchingCard">
-        <h3>🧩 Adım Adım "Ne Gelir?" Mini Eşleştirme</h3>
-        <p class="tray-desc" id="matchingPrompt">Karışık verilen adımları sırasıyla seçerek sıralamayı tamamla.</p>
-        <div class="order-chips" id="matchingChips"></div>
+        <h3>🧩 "Adımı Sırala" Görsel / Kart Bulmacası</h3>
+        <p class="tray-desc" id="matchingPrompt">Karışık gelen adımları yukarı ve aşağı butonlarıyla yukarıdan aşağıya sıraya diz.</p>
+        <div class="vertical-order-list" id="verticalOrderList"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div class="puzzle-status-toast" id="matchingFeedback"></div>
-          <button class="nav-btn secondary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="resetMatchingGame()">
-            🔄 Yeni Sıralama
-          </button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="nav-btn primary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="checkVerticalOrder()">
+              ✅ Sıralamayı Kontrol Et
+            </button>
+            <button class="nav-btn secondary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="resetMatchingGame()">
+              🔄 Yeni Sıralama
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1475,25 +1696,106 @@
       }
     ];
 
+    const CLOZE_CARDS = [
+      {
+        module: "namaz",
+        before: "Namaza başlarken Mekke'deki Kâbe yönüne dönmeye ",
+        after: " yönelmek denir.",
+        answer: "Kıble",
+        options: ["Kıble", "Rükû", "Mazmaza", "Selam"],
+        tip: "Dünyanın neresinde olursak olalım yüzümüzü Kâbe'ye, yani Kıble'ye çeviririz."
+      },
+      {
+        module: "namaz",
+        before: "Kıraatten sonra 'Allahu Ekber' diyerek eğilip elleri dizlere koyduğumuz duruşa ",
+        after: " denir.",
+        answer: "Rükû",
+        options: ["Secde", "Rükû", "İstinşak", "Celse"],
+        tip: "Eğilme duruşunun adı Rükû'dur; burada 'Sübhâne rabbiyel'azîm' deriz."
+      },
+      {
+        module: "namaz",
+        before: "Alın, burun, eller, dizler ve ayak parmaklarıyla yere kapanarak yaptığımız en derin saygı duruşuna ",
+        after: " denir.",
+        answer: "Secde",
+        options: ["Kıyam", "Secde", "Selam", "Kavme"],
+        tip: "Yere kapanarak yaptığımız kulluk duruşu Secde'dir."
+      },
+      {
+        module: "abdest",
+        before: "Abdest alırken ağza üç kez su alıp çalkalama işlemine ",
+        after: " denir.",
+        answer: "Mazmaza",
+        options: ["Mazmaza", "İftitah", "Rükû", "Secde"],
+        tip: "Ağza su vermek Mazmaza, burna su çekmek ise İstinşak'tır."
+      },
+      {
+        module: "abdest",
+        before: "Abdest alırken burna nazikçe su çekme işlemine ",
+        after: " denir.",
+        answer: "İstinşak",
+        options: ["Selam", "İstinşak", "Kıraat", "Celse"],
+        tip: "Burna sağ elle su çekip sol elle sümkürmeye İstinşak denir."
+      },
+      {
+        module: "namaz",
+        before: "Namazın ilk rekatında iftitah tekbirinden sonra ayakta ",
+        after: " duası okunur.",
+        answer: "Sübhaneke",
+        options: ["Sübhaneke", "Mazmaza", "İstinşak", "Selam"],
+        tip: "Namazın başında okunan dua Sübhaneke'dir."
+      },
+      {
+        module: "namaz",
+        before: "Namazın sonunda sağa ve sola dönerek 'Esselâmü aleyküm ve rahmetüllâh' diyerek ",
+        after: " veririz.",
+        answer: "Selam",
+        options: ["Selam", "Rükû", "Mazmaza", "Kıble"],
+        tip: "Namaz bitiminde sağa ve sola dönerek Selam veririz."
+      }
+    ];
+
     const MATCHING_SEQUENCES = {
       abdest: [
         {
-          prompt: "4. Sınıf Müfredatı — Abdest adımlarını baştan sona sırayla seç:",
-          steps: ["Niyet ve Eller", "Ağız ve Burun (Mazmaza - İstinşak)", "Yüz ve Kollar", "Baş Meshi ve Ayaklar"]
+          prompt: "4. Sınıf Müfredatı — Abdest adımlarını yukarıdan aşağıya doğru sıraya diz:",
+          steps: [
+            "Niyet ve Elleri Bileklere Kadar Yıkamak",
+            "Ağıza ve Burna Su Vermek (Mazmaza - İstinşak)",
+            "Yüzü ve Dirseklerle Birlikte Kolları Yıkamak",
+            "Başı, Kulakları ve Boynu Mesh Etmek",
+            "Topuklarla Birlikte Ayakları Yıkamak"
+          ]
         },
         {
-          prompt: "Abdestte mesh sırasını baştan sona seç:",
-          steps: ["Islak ellerle başın dörtte biri", "İşaret parmağıyla kulak içi", "Başparmakla kulak arkası", "Ellerin tersiyle boyun"]
+          prompt: "Abdestte mesh adımlarını yukarıdan aşağıya doğru sıraya diz:",
+          steps: [
+            "Islak ellerle başın en az dörtte birini mesh etmek",
+            "İşaret parmaklarıyla kulak içlerini temizlemek",
+            "Başparmaklarla kulak arkalarını mesh etmek",
+            "Ellerin tersiyle boynu/enseyi mesh etmek"
+          ]
         }
       ],
       namaz: [
         {
-          prompt: "4. Sınıf Müfredatı — Namaz rekatındaki duruşları sırayla seç:",
-          steps: ["İftitah Tekbiri", "Kıyam ve Kıraat", "Rükû ve Kavme", "Secde, Celse ve Selam"]
+          prompt: "4. Sınıf Müfredatı — Namaz adımlarını yukarıdan aşağıya doğru sıraya diz:",
+          steps: [
+            "Kıbleye Yönelmek ve Niyet Etmek",
+            "İftitah Tekbiri Alıp Kıyamda Durmak",
+            "Rükûya Eğilmek ve Rükûdan Doğrulmak (Kavme)",
+            "Secdeye Kapanmak ve Celsede Oturmak",
+            "Son Oturuşta Duaları Okuyup Selam Vermek"
+          ]
         },
         {
-          prompt: "Rükûdan kalkış ve secde sırasını seç:",
-          steps: ["Rükûdan doğrulma (Kavme)", "Birinci Secde", "İki secde arası oturuş (Celse)", "İkinci Secde"]
+          prompt: "Rükûdan kalkış ve secde adımlarını yukarıdan aşağıya sıraya diz:",
+          steps: [
+            "Rükûdan 'Semiallahu limen hamideh' diyerek doğrulmak (Kavme)",
+            "Birinci secdeye kapanmak",
+            "İki secde arasında kısa süre oturmak (Celse)",
+            "İkinci secdeye kapanmak"
+          ]
         }
       ]
     };
@@ -1647,8 +1949,16 @@
     let currentQuizIndex = 0;
 
     let selectedConceptId = CONCEPT_CARDS[0].id;
+    let clozeCardIndex = 0;
+    let clozeSolved = false;
+    let clozeSelectedOption = null;
+
     let activeMatchingSetIndex = 0;
-    let pickedMatchingSteps = [];
+    let currentTargetOrder = [];
+    let currentOrderedSteps = [];
+    let orderRowStatus = [];
+
+    let isPresentationMode = false;
 
     let currentAudioPlayer = null;
     let playlistTimerActive = false;
@@ -1700,12 +2010,20 @@
       playlistTimerActive = false;
       speechSequenceActive = false;
       if (currentAudioPlayer) {
-        currentAudioPlayer.pause();
-        currentAudioPlayer.currentTime = 0;
+        try {
+          currentAudioPlayer.oncanplaythrough = null;
+          currentAudioPlayer.onended = null;
+          currentAudioPlayer.onerror = null;
+          currentAudioPlayer.pause();
+          currentAudioPlayer.currentTime = 0;
+          currentAudioPlayer.src = "";
+        } catch (_) {}
         currentAudioPlayer = null;
       }
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {}
       }
       const statusEl = document.getElementById("conceptAudioStatus");
       if (statusEl) {
@@ -1721,7 +2039,10 @@
 
       if (!cleanSegments.length) return;
 
-      window.speechSynthesis.cancel();
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {}
+
       speechSequenceActive = true;
       const voice = pickBestTurkishVoice();
       let idx = 0;
@@ -1742,20 +2063,20 @@
 
         const utterance = new SpeechSynthesisUtterance(chunk);
         utterance.lang = "tr-TR";
-        utterance.rate = 0.80;
+        utterance.rate = 0.82;
         utterance.pitch = 0.98;
         if (voice) utterance.voice = voice;
 
         utterance.onend = () => {
           idx++;
           if (!speechSequenceActive) return;
-          setTimeout(speakNextSegment, 320);
+          setTimeout(speakNextSegment, 260);
         };
 
         utterance.onerror = () => {
           idx++;
           if (!speechSequenceActive) return;
-          setTimeout(speakNextSegment, 220);
+          setTimeout(speakNextSegment, 180);
         };
 
         window.speechSynthesis.speak(utterance);
@@ -1795,8 +2116,11 @@
         };
 
         player.play().catch(() => {
-          if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
-          speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
+          if (currentAudioPlayer === player) {
+            currentAudioPlayer = null;
+            if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
+            speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
+          }
         });
       } else {
         if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma hazırlanıyor...");
@@ -1835,16 +2159,21 @@
         currentAudioPlayer = player;
 
         player.onended = () => {
+          if (!playlistTimerActive) return;
           index++;
           playNext();
         };
 
         player.onerror = () => {
+          if (!playlistTimerActive) return;
           index++;
           playNext();
         };
 
         player.play().catch(() => {
+          if (!playlistTimerActive) return;
+          currentAudioPlayer = null;
+          playlistTimerActive = false;
           if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
           speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
         });
@@ -1853,26 +2182,52 @@
       playNext();
     }
 
-    function toggleActivityPanel(panelName) {
-      const conceptsCard = document.getElementById("conceptsCard");
-      const matchingCard = document.getElementById("matchingCard");
-      const btnConcepts = document.getElementById("btnToggleConcepts");
-      const btnMatching = document.getElementById("btnToggleMatching");
+    function togglePresentationMode() {
+      stopAllAudio();
+      isPresentationMode = !isPresentationMode;
+      document.body.classList.toggle("presentation-mode", isPresentationMode);
+      const btn = document.getElementById("btnPresentationMode");
+      if (btn) {
+        btn.classList.toggle("active", isPresentationMode);
+      }
+      if (isPresentationMode) {
+        ["conceptsCard", "clozeCard", "matchingCard"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+        ["btnToggleConcepts", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) b.classList.remove("active");
+        });
+      }
+    }
 
-      if (panelName === "concepts") {
-        const willOpen = conceptsCard.classList.contains("hidden");
-        conceptsCard.classList.toggle("hidden", !willOpen);
-        matchingCard.classList.add("hidden");
-        btnConcepts.classList.toggle("active", willOpen);
-        btnMatching.classList.remove("active");
-        if (willOpen) renderConceptCards();
-      } else {
-        const willOpen = matchingCard.classList.contains("hidden");
-        matchingCard.classList.toggle("hidden", !willOpen);
-        conceptsCard.classList.add("hidden");
-        btnMatching.classList.toggle("active", willOpen);
-        btnConcepts.classList.remove("active");
-        if (willOpen) resetMatchingGame();
+    function toggleActivityPanel(panelName) {
+      stopAllAudio();
+      if (isPresentationMode) {
+        togglePresentationMode();
+      }
+
+      const panels = {
+        concepts: { card: "conceptsCard", btn: "btnToggleConcepts", onOpen: renderConceptCards },
+        cloze: { card: "clozeCard", btn: "btnToggleCloze", onOpen: () => renderClozeCard(false) },
+        matching: { card: "matchingCard", btn: "btnToggleMatching", onOpen: resetMatchingGame }
+      };
+
+      const target = panels[panelName];
+      if (!target) return;
+
+      const cardEl = document.getElementById(target.card);
+      const willOpen = cardEl.classList.contains("hidden");
+
+      Object.keys(panels).forEach(key => {
+        const p = panels[key];
+        document.getElementById(p.card).classList.toggle("hidden", key === panelName ? !willOpen : true);
+        document.getElementById(p.btn).classList.toggle("active", key === panelName ? willOpen : false);
+      });
+
+      if (willOpen && typeof target.onOpen === "function") {
+        target.onOpen();
       }
     }
 
@@ -1889,6 +2244,7 @@
         btn.className = "concept-chip" + (item.id === selectedConceptId ? " selected" : "");
         btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : " • 🗣️ Sesli Oku"}</span>`;
         btn.onclick = () => {
+          stopAllAudio();
           selectedConceptId = item.id;
           renderConceptCards();
         };
@@ -1938,48 +2294,165 @@
       }
     }
 
+    function renderClozeCard(advanceFirst = false) {
+      if (advanceFirst) {
+        clozeCardIndex = (clozeCardIndex + 1) % CLOZE_CARDS.length;
+      }
+      clozeSolved = false;
+      clozeSelectedOption = null;
+
+      const card = CLOZE_CARDS[clozeCardIndex % CLOZE_CARDS.length];
+      const sentenceBox = document.getElementById("clozeSentenceBox");
+      const optionsGrid = document.getElementById("clozeOptionsGrid");
+      const feedback = document.getElementById("clozeFeedback");
+
+      const modLabel = card.module === "abdest" ? "💧 Abdest" : "🤲 Namaz";
+      sentenceBox.innerHTML =
+        `<span class="badge" style="margin-right:10px;">${modLabel} • Kart ${clozeCardIndex + 1}/${CLOZE_CARDS.length}</span>` +
+        `${card.before}<span class="cloze-blank-pill" id="clozeBlankPill">......</span>${card.after}`;
+
+      feedback.textContent = "";
+      feedback.style.color = "#0f766e";
+      optionsGrid.innerHTML = "";
+
+      const shuffledOptions = [...card.options].sort(() => Math.random() - 0.5);
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "cloze-opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkClozeOption(opt, btn, card);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function checkClozeOption(chosenOpt, btn, card) {
+      if (clozeSolved) return;
+      const feedback = document.getElementById("clozeFeedback");
+      const pill = document.getElementById("clozeBlankPill");
+
+      if (chosenOpt === card.answer) {
+        clozeSolved = true;
+        clozeSelectedOption = chosenOpt;
+        if (pill) {
+          pill.textContent = card.answer;
+          pill.classList.add("filled");
+        }
+        document.querySelectorAll(".cloze-opt-btn").forEach(b => {
+          b.disabled = true;
+          if (b.textContent === card.answer) {
+            b.classList.add("correct");
+          }
+        });
+        feedback.style.color = "#15803d";
+        feedback.textContent = `🎉 Harika! "${card.answer}" ile cümle doğru tamamlandı. ${card.tip}`;
+      } else {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedback.style.color = "#b45309";
+        feedback.textContent = `💡 İpucu: ${card.tip}`;
+      }
+    }
+
+    function nextClozeCard() {
+      renderClozeCard(true);
+    }
+
+    function shuffleArrayDistinct(arr) {
+      const copy = [...arr];
+      if (copy.length <= 1) return copy;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        copy.sort(() => Math.random() - 0.5);
+        const sameAsOriginal = copy.every((val, idx) => val === arr[idx]);
+        if (!sameAsOriginal) break;
+      }
+      return copy;
+    }
+
     function resetMatchingGame() {
-      pickedMatchingSteps = [];
       const list = MATCHING_SEQUENCES[currentModule] || MATCHING_SEQUENCES.abdest;
       const currentSet = list[activeMatchingSetIndex % list.length];
       activeMatchingSetIndex++;
 
+      currentTargetOrder = [...currentSet.steps];
+      currentOrderedSteps = shuffleArrayDistinct(currentSet.steps);
+      orderRowStatus = new Array(currentOrderedSteps.length).fill(null);
+
       document.getElementById("matchingPrompt").textContent = currentSet.prompt;
       document.getElementById("matchingFeedback").textContent = "";
       document.getElementById("matchingFeedback").style.color = "#0f766e";
+      renderVerticalOrderList();
+    }
 
-      const shuffled = [...currentSet.steps].sort(() => Math.random() - 0.5);
-      const chipsEl = document.getElementById("matchingChips");
-      chipsEl.innerHTML = "";
+    function moveVerticalStep(idx, delta) {
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= currentOrderedSteps.length) return;
 
-      shuffled.forEach(stepLabel => {
-        const btn = document.createElement("button");
-        btn.className = "order-chip";
-        btn.textContent = stepLabel;
-        btn.onclick = () => handleMatchingPick(stepLabel, btn, currentSet.steps);
-        chipsEl.appendChild(btn);
+      const temp = currentOrderedSteps[idx];
+      currentOrderedSteps[idx] = currentOrderedSteps[targetIdx];
+      currentOrderedSteps[targetIdx] = temp;
+      orderRowStatus = new Array(currentOrderedSteps.length).fill(null);
+      document.getElementById("matchingFeedback").textContent = "";
+      renderVerticalOrderList();
+    }
+
+    function renderVerticalOrderList() {
+      const listEl = document.getElementById("verticalOrderList");
+      listEl.innerHTML = "";
+
+      currentOrderedSteps.forEach((stepText, idx) => {
+        const row = document.createElement("div");
+        row.className = "vertical-order-row";
+        if (orderRowStatus[idx] === "ok") row.classList.add("row-correct");
+        if (orderRowStatus[idx] === "bad") row.classList.add("row-wrong");
+
+        const left = document.createElement("div");
+        left.className = "vertical-order-left";
+        left.innerHTML = `<span class="vertical-rank-badge">${idx + 1}</span><span>${stepText}</span>`;
+
+        const btns = document.createElement("div");
+        btns.className = "vertical-move-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.className = "move-step-btn";
+        upBtn.textContent = "⬆️";
+        upBtn.title = "Yukarı taşı";
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => moveVerticalStep(idx, -1);
+
+        const downBtn = document.createElement("button");
+        downBtn.className = "move-step-btn";
+        downBtn.textContent = "⬇️";
+        downBtn.title = "Aşağı taşı";
+        downBtn.disabled = idx === currentOrderedSteps.length - 1;
+        downBtn.onclick = () => moveVerticalStep(idx, 1);
+
+        btns.appendChild(upBtn);
+        btns.appendChild(downBtn);
+
+        row.appendChild(left);
+        row.appendChild(btns);
+        listEl.appendChild(row);
       });
     }
 
-    function handleMatchingPick(stepLabel, btn, expectedSequence) {
-      if (btn.classList.contains("picked")) return;
-      const expected = expectedSequence[pickedMatchingSteps.length];
+    function checkVerticalOrder() {
       const fb = document.getElementById("matchingFeedback");
+      let correctCount = 0;
 
-      if (stepLabel === expected) {
-        pickedMatchingSteps.push(stepLabel);
-        btn.classList.add("picked");
-        btn.textContent = `${pickedMatchingSteps.length}. ${stepLabel}`;
-        if (pickedMatchingSteps.length === expectedSequence.length) {
-          fb.style.color = "#15803d";
-          fb.textContent = "🎉 Sıralama tamamlandı! Adımların sırasını güzel bir şekilde pekiştirdik.";
-        } else {
-          fb.style.color = "#0f766e";
-          fb.textContent = `✅ Doğru (${pickedMatchingSteps.length}/${expectedSequence.length}) — sıradaki adımı seç.`;
-        }
+      orderRowStatus = currentOrderedSteps.map((stepText, idx) => {
+        const isOk = stepText === currentTargetOrder[idx];
+        if (isOk) correctCount++;
+        return isOk ? "ok" : "bad";
+      });
+
+      renderVerticalOrderList();
+
+      if (correctCount === currentTargetOrder.length) {
+        fb.style.color = "#15803d";
+        fb.textContent = `🎉 Tebrikler! Tüm ${currentTargetOrder.length} adım doğru sıraya dizildi.`;
       } else {
         fb.style.color = "#b45309";
-        fb.textContent = `💡 Nazik ipucu: Bu adım şu an ${pickedMatchingSteps.length + 1}. sırada yer almıyor; kalan adımlardan sıradakini bulalım.`;
+        fb.textContent = `💡 ${correctCount} / ${currentTargetOrder.length} adım doğru sırada. Kırmızı satırları ⬆️ / ⬇️ butonlarıyla düzenleyebilirsin.`;
       }
     }
 
@@ -2057,6 +2530,7 @@
 
       renderPuzzleSelector();
       renderConceptCards();
+      renderClozeCard(false);
       document.getElementById("loadingState").classList.add("hidden");
       showOnlyView("lessonView");
       updatePuzzleCounters();
@@ -2076,6 +2550,7 @@
     }
 
     function selectPuzzle(puzzleId) {
+      stopAllAudio();
       const idx = puzzleList.findIndex(p => String(p.id) === String(puzzleId));
       if (idx !== -1) {
         activePuzzleIndex = idx;
@@ -2104,6 +2579,7 @@
     }
 
     function setGender(gender) {
+      stopAllAudio();
       currentGender = gender;
       document.getElementById("btnGenderMale").classList.toggle("active", gender === "male");
       document.getElementById("btnGenderFemale").classList.toggle("active", gender === "female");
@@ -2111,6 +2587,7 @@
     }
 
     function showOnlyView(viewId) {
+      stopAllAudio();
       ["lessonView", "quizView", "puzzleView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
@@ -2187,6 +2664,7 @@
     }
 
     function prevStep() {
+      stopAllAudio();
       if (currentStepIndex > 0) {
         currentStepIndex--;
         renderLesson();
@@ -2194,6 +2672,7 @@
     }
 
     function nextStep() {
+      stopAllAudio();
       const steps = allLessons.filter(l => l.module === currentModule);
       if (currentStepIndex < steps.length - 1) {
         currentStepIndex++;
@@ -2642,6 +3121,7 @@
     }
 
     function resetPuzzleProgress() {
+      stopAllAudio();
       const key = String((activePuzzle && activePuzzle.id) || "default");
       puzzleProgressMap[key] = { unlocked: [], placed: [], answered: [] };
       selectedPieceIndex = null;
@@ -2672,12 +3152,17 @@
     }
 
     function toggleFullscreen() {
+      stopAllAudio();
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
         document.exitFullscreen().catch(() => {});
       }
     }
+
+    window.addEventListener("beforeunload", () => {
+      stopAllAudio();
+    });
 
     document.addEventListener("keydown", e => {
       if (document.getElementById("lessonView").classList.contains("hidden")) return;
