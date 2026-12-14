@@ -263,10 +263,10 @@
       background: #fef3c7;
       border: 1px solid #fde68a;
       display: block;
-      padding: 12px 15px;
+      padding: 14px 16px;
       border-radius: 12px;
-      font-size: 1.04rem;
-      line-height: 1.65;
+      font-size: 1.06rem;
+      line-height: 1.7;
       white-space: pre-line;
     }
 
@@ -276,35 +276,6 @@
       color: var(--muted);
       font-weight: 600;
       word-break: break-all;
-    }
-
-    .audio-controls-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .rate-select {
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 2px solid #99f6e4;
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .stop-audio-btn {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .order-chips {
@@ -396,38 +367,20 @@
       flex-direction: column;
     }
 
-    .visual-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
     .gender-ribbon {
+      align-self: flex-start;
       background: #e0f2fe;
       color: #0369a1;
       padding: 8px 18px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 1.05rem;
+      margin-bottom: 18px;
     }
 
     .gender-ribbon.female {
       background: #fce7f3;
       color: #be185d;
-    }
-
-    .anim-toggle-chip {
-      background: #f0fdfa;
-      color: var(--primary-dark);
-      border: 1.5px solid #99f6e4;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .illustration-box {
@@ -448,26 +401,26 @@
     @keyframes stepFadeIn {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.985);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    @keyframes gentleFloat {
+    @keyframes slowGentleFloat {
       0%, 100% {
-        transform: translateY(0px) scale(1);
+        transform: translateY(0px);
       }
       50% {
-        transform: translateY(-7px) scale(1.012);
+        transform: translateY(-4px);
       }
     }
 
-    .illustration-box.animated-media img,
-    .illustration-box.animated-media .placeholder-emoji {
-      animation: stepFadeIn 0.45s ease-out, gentleFloat 3.6s ease-in-out 0.45s infinite;
+    .illustration-box img,
+    .illustration-box .placeholder-emoji {
+      animation: stepFadeIn 0.75s ease-out, slowGentleFloat 6.5s ease-in-out 0.75s infinite;
     }
 
     .illustration-box img {
@@ -475,7 +428,7 @@
       max-height: 480px;
       object-fit: contain;
       border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.1);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
     }
 
     .placeholder-emoji {
@@ -1082,15 +1035,7 @@
             <div class="concept-phrase" id="conceptDetailPhrase">Okunuş / İfade</div>
             <div class="audio-source-note" id="conceptAudioStatus">Ses durumu: Hazır</div>
           </div>
-          <div class="audio-controls-row">
-            <select id="speechRateSelect" class="rate-select" title="Yapay ses okuma hızı">
-              <option value="0.78">🐢 Ağır ve Net (0.78x)</option>
-              <option value="0.86" selected>🎯 Sınıf Hızı (0.86x)</option>
-              <option value="0.96">⚡ Akıcı (0.96x)</option>
-            </select>
-            <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
-            <button class="stop-audio-btn" onclick="stopAllAudio()">⏹ Durdur</button>
-          </div>
+          <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
         </div>
       </section>
 
@@ -1118,11 +1063,8 @@
 
       <div class="lesson-grid">
         <div class="visual-card">
-          <div class="visual-top-row">
-            <div class="gender-ribbon" id="genderRibbon">👦 Erkek Çocuk Duruşu</div>
-            <button class="anim-toggle-chip" id="btnToggleMediaAnim" onclick="toggleMediaAnimation()">✨ Hareket: Açık</button>
-          </div>
-          <div class="illustration-box animated-media" id="illustrationBox"></div>
+          <div class="gender-ribbon" id="genderRibbon">👦 Erkek Çocuk Duruşu</div>
+          <div class="illustration-box" id="illustrationBox"></div>
         </div>
 
         <div class="info-card">
@@ -1278,13 +1220,19 @@
       ]
     };
 
-    // Tam okunuş metinlerini 'phrase' alanlarına kendi elindeki hatasız metinlerle doldurabilirsin.
     const CONCEPT_CARDS = [
       {
         id: "fatiha",
         title: "Fâtiha Sûresi",
         tag: "Namaz Suresi",
-        phrase: "",
+        phrase:
+          "Bismillâhirrahmânirrahîm.\n" +
+          "Elhamdü lillâhi rabbil'âlemîn.\n" +
+          "Errahmânirrahîm.\n" +
+          "Mâliki yevmiddîn.\n" +
+          "İyyâke na'büdü ve iyyâke neste'în.\n" +
+          "İhdinassırâtal müstakîm.\n" +
+          "Sırâtallezîne en'amte aleyhim, ğayrilmağdûbi aleyhim ve leddâllîn.",
         description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
         audio_url: "",
         audio_urls: [
@@ -1301,7 +1249,11 @@
         id: "subhaneke",
         title: "Sübhaneke Duası",
         tag: "Namaz Duası",
-        phrase: "",
+        phrase:
+          "Sübhanekellâhümme ve bihamdik,\n" +
+          "ve tebârakesmük,\n" +
+          "ve te'âlâ ceddük,\n" +
+          "ve lâ ilâhe ğayrük.",
         description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/subhaneke.mp3"
       },
@@ -1309,7 +1261,11 @@
         id: "ettehiyyatu",
         title: "Ettehiyyâtü Duası",
         tag: "Oturuş Duası",
-        phrase: "",
+        phrase:
+          "Ettehiyyâtü lillâhi vessalevâtü vettayyibât.\n" +
+          "Esselâmü aleyke eyyühennebiyyü ve rahmetüllâhi ve berekâtüh.\n" +
+          "Esselâmü aleynâ ve alâ ibâdillâhissâlihîn.\n" +
+          "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh.",
         description: "Namazın oturuşlarında okunan, güzel sözlerin ve duaların Allah'a ait olduğunu ifade eden duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/ettehiyyatu.mp3"
       },
@@ -1317,7 +1273,9 @@
         id: "salli-barik",
         title: "Salli - Bârik Duaları",
         tag: "Son Oturuş Duası",
-        phrase: "",
+        phrase:
+          "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.\n\n" +
+          "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.",
         description: "Son oturuşta Hz. Muhammed'e (s.a.v.) ve ailesine rahmet ve bereket dilemek için okunan dualardır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/salli_barik.mp3"
       },
@@ -1325,7 +1283,8 @@
         id: "rabbena",
         title: "Rabbenâ Duaları",
         tag: "Son Oturuş Duası",
-        phrase: "",
+        phrase:
+          "Rabbenâ âtinâ fiddünyâ haseneten ve fil'âhirati haseneten ve kınâ azâbennâr.",
         description: "Son oturuşta dünyada ve ahirette güzellik dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbena.mp3"
       },
@@ -1333,7 +1292,8 @@
         id: "rabbenagfirli",
         title: "Rabbenâğfirli Duası",
         tag: "Son Oturuş Duası",
-        phrase: "",
+        phrase:
+          "Rabbenâğfirlî ve li vâlideyye ve lilmü'minîne yevme yekûmul hisâb.",
         description: "Kendimiz, anne-babamız ve müminler için bağışlanma dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbenagfirli.mp3"
       },
@@ -1341,7 +1301,11 @@
         id: "kunut1",
         title: "Kunut Duası 1",
         tag: "Vitir Namazı Duası",
-        phrase: "",
+        phrase:
+          "Allâhümme innâ neste'înüke ve nestağfirük ve nestehdîk.\n" +
+          "Ve nü'minü bike ve netûbü ileyk ve netevekkelü aleyk.\n" +
+          "Ve nüsnî aleykel hayra küllehû neşküruk ve lâ nekfürük.\n" +
+          "Ve nahle'u ve netrukü men yefcüruk.",
         description: "Vitir namazının üçüncü rekatında okunan kunut dualarının ilkidir.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut1.mp3"
       },
@@ -1349,7 +1313,11 @@
         id: "kunut2",
         title: "Kunut Duası 2",
         tag: "Vitir Namazı Duası",
-        phrase: "",
+        phrase:
+          "Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd,\n" +
+          "ve ileyke nes'â ve nahfid.\n" +
+          "Ve nercû rahmetek ve nahşâ azâbek,\n" +
+          "inne azâbeke bilküffâri mülhık.",
         description: "Vitir namazında Kunut 1'den sonra okunan ikinci duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut2.mp3"
       },
@@ -1357,7 +1325,11 @@
         id: "kevser",
         title: "Kevser Sûresi",
         tag: "Namaz Suresi",
-        phrase: "",
+        phrase:
+          "Bismillâhirrahmânirrahîm.\n" +
+          "İnnâ a'taynâkel kevser.\n" +
+          "Fesalli lirabbike venhar.\n" +
+          "İnne şânieke hüvel ebter.",
         description: "Namazlarda Fâtiha'dan sonra okunan kısa ve akıcı surelerden biridir.",
         audio_url: "",
         audio_urls: [
@@ -1371,7 +1343,12 @@
         id: "ihlas",
         title: "İhlâs Sûresi",
         tag: "Namaz Suresi",
-        phrase: "",
+        phrase:
+          "Bismillâhirrahmânirrahîm.\n" +
+          "Kul hüvallâhü ehad.\n" +
+          "Allâhüssamed.\n" +
+          "Lem yelid ve lem yûled.\n" +
+          "Ve lem yekün lehû küfüven ehad.",
         description: "Allah'ın birliğini ve eşsizliğini anlatan, namazlarda sıkça okunan kısa suredir.",
         audio_url: "",
         audio_urls: [
@@ -1386,7 +1363,7 @@
         id: "iftitah",
         title: "İftitah Tekbiri",
         tag: "Namaz Kavramı",
-        phrase: "Allahu Ekber",
+        phrase: "Allâhü ekber.",
         speech_phrase: "Allahü ekber.",
         description: "Namaza başlarken kıbleye dönüp elleri kaldırarak tekbir getirmektir.",
         audio_url: ""
@@ -1395,7 +1372,8 @@
         id: "ruku",
         title: "Rükû",
         tag: "Namaz Duruşu",
-        phrase: "",
+        phrase: "Sübhâne rabbiyel'azîm. (3 defa)",
+        speech_phrase: "Sübhâne rabbiyel'azîm.",
         description: "Namazda eğilip elleri dizlere koyarak saygı ile durmaktır.",
         audio_url: ""
       },
@@ -1403,7 +1381,8 @@
         id: "secde",
         title: "Secde",
         tag: "Namaz Duruşu",
-        phrase: "",
+        phrase: "Sübhâne rabbiyel'a'lâ. (3 defa)",
+        speech_phrase: "Sübhâne rabbiyel'a'lâ.",
         description: "Alın, burun, eller, dizler ve ayakların yere değdiği kulluk duruşudur.",
         audio_url: ""
       },
@@ -1411,7 +1390,9 @@
         id: "selam",
         title: "Selam",
         tag: "Namaz Sonu",
-        phrase: "",
+        phrase:
+          "Sağa dönerken: Esselâmü aleyküm ve rahmetüllâh.\n" +
+          "Sola dönerken: Esselâmü aleyküm ve rahmetüllâh.",
         description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
         audio_url: ""
       },
@@ -1419,7 +1400,9 @@
         id: "mazmaza-istinsak",
         title: "Mazmaza ve İstinşak",
         tag: "Abdest Kavramı",
-        phrase: "Ağza ve burna su vermek",
+        phrase:
+          "Mazmaza: Ağza sağ elle su verip çalkalamak.\n" +
+          "İstinşak: Burna sağ elle su çekip sol elle sümkürmek.",
         speech_phrase: "Mazmaza, ağza su vermek. İstinşak, burna su çekmektir.",
         description: "Abdestte ağza sağ elle su verip çalkalamak (mazmaza) ve burna su çekmektir (istinşak).",
         audio_url: ""
@@ -1593,7 +1576,6 @@
     let currentModule = "abdest";
     let currentGender = "male";
     let currentStepIndex = 0;
-    let mediaAnimationEnabled = true;
 
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
@@ -1620,20 +1602,6 @@
       return `${q.module || "genel"}::${q.question_text || idx}`;
     }
 
-    function toggleMediaAnimation() {
-      mediaAnimationEnabled = !mediaAnimationEnabled;
-      const box = document.getElementById("illustrationBox");
-      const btn = document.getElementById("btnToggleMediaAnim");
-      if (box) box.classList.toggle("animated-media", mediaAnimationEnabled);
-      if (btn) btn.textContent = mediaAnimationEnabled ? "✨ Hareket: Açık" : "⏸ Hareket: Kapalı";
-    }
-
-    function getSelectedSpeechRate() {
-      const rateEl = document.getElementById("speechRateSelect");
-      const parsed = rateEl ? parseFloat(rateEl.value) : 0.86;
-      return Number.isFinite(parsed) ? parsed : 0.86;
-    }
-
     function pickBestTurkishVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -1643,11 +1611,13 @@
       return preferred || trVoices[0];
     }
 
-    function normalizeSpeechText(text) {
+    function prepareNaturalSpeechChunk(text) {
       return (text || "")
         .replace(/\s*•\s*/g, ". ")
         .replace(/\s*\/\s*/g, ", ")
+        .replace(/([,;:])\s*/g, "$1 ")
         .replace(/([.!?])\s*/g, "$1 ")
+        .replace(/\s+/g, " ")
         .trim();
     }
 
@@ -1664,28 +1634,27 @@
       }
       const statusEl = document.getElementById("conceptAudioStatus");
       if (statusEl) {
-        statusEl.textContent = "Ses durumu: Durduruldu";
+        statusEl.textContent = "Ses durumu: Hazır";
       }
     }
 
     function speakSegmentsWithSpeechSynthesis(segments, onStatusUpdate) {
       if (!("speechSynthesis" in window)) return;
       const cleanSegments = (Array.isArray(segments) ? segments : [segments])
-        .map(s => normalizeSpeechText(s))
+        .map(s => prepareNaturalSpeechChunk(s))
         .filter(Boolean);
 
       if (!cleanSegments.length) return;
 
       window.speechSynthesis.cancel();
       speechSequenceActive = true;
-      const rate = getSelectedSpeechRate();
       const voice = pickBestTurkishVoice();
       let idx = 0;
 
       function speakNextSegment() {
         if (!speechSequenceActive || idx >= cleanSegments.length) {
           if (speechSequenceActive && onStatusUpdate) {
-            onStatusUpdate("Ses durumu: Yapay sesli okuma tamamlandı");
+            onStatusUpdate("Ses durumu: Okuma tamamlandı");
           }
           speechSequenceActive = false;
           return;
@@ -1693,25 +1662,25 @@
 
         const chunk = cleanSegments[idx];
         if (onStatusUpdate) {
-          onStatusUpdate(`Ses durumu: Yapay ses okuyor (${idx + 1}/${cleanSegments.length} • ${rate.toFixed(2)}x)`);
+          onStatusUpdate(`Ses durumu: Net ses okuyor (${idx + 1}/${cleanSegments.length})`);
         }
 
         const utterance = new SpeechSynthesisUtterance(chunk);
         utterance.lang = "tr-TR";
-        utterance.rate = rate;
-        utterance.pitch = 1.0;
+        utterance.rate = 0.80;
+        utterance.pitch = 0.98;
         if (voice) utterance.voice = voice;
 
         utterance.onend = () => {
           idx++;
           if (!speechSequenceActive) return;
-          setTimeout(speakNextSegment, 220);
+          setTimeout(speakNextSegment, 320);
         };
 
         utterance.onerror = () => {
           idx++;
           if (!speechSequenceActive) return;
-          setTimeout(speakNextSegment, 180);
+          setTimeout(speakNextSegment, 220);
         };
 
         window.speechSynthesis.speak(utterance);
@@ -1725,13 +1694,13 @@
       const trimmedUrl = (audioUrl || "").trim();
 
       if (trimmedUrl) {
-        if (onStatusUpdate) onStatusUpdate("Ses durumu: Harici ses dosyası yükleniyor...");
+        if (onStatusUpdate) onStatusUpdate("Ses durumu: Ses dosyası yükleniyor...");
         const player = new Audio(trimmedUrl);
         currentAudioPlayer = player;
 
         player.oncanplaythrough = () => {
           if (currentAudioPlayer === player && onStatusUpdate) {
-            onStatusUpdate("Ses durumu: Harici ses dosyası çalınıyor");
+            onStatusUpdate("Ses durumu: Ses dosyası çalınıyor");
           }
         };
 
@@ -1745,17 +1714,17 @@
         player.onerror = () => {
           if (currentAudioPlayer === player) {
             currentAudioPlayer = null;
-            if (onStatusUpdate) onStatusUpdate("Ses durumu: Dosya açılamadı, yapay ses kullanılıyor");
+            if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
             speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
           }
         };
 
         player.play().catch(() => {
-          if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses kullanılıyor");
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
           speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
         });
       } else {
-        if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses okuma hazırlanıyor...");
+        if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma hazırlanıyor...");
         speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
       }
     }
@@ -1801,7 +1770,7 @@
         };
 
         player.play().catch(() => {
-          if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses kullanılıyor");
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Net sesli okuma aktif");
           speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
         });
       }
@@ -1843,7 +1812,7 @@
 
         const btn = document.createElement("button");
         btn.className = "concept-chip" + (item.id === selectedConceptId ? " selected" : "");
-        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : " • 🗣️ Yapay Ses"}</span>`;
+        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : " • 🗣️ Sesli Oku"}</span>`;
         btn.onclick = () => {
           selectedConceptId = item.id;
           renderConceptCards();
@@ -1852,7 +1821,7 @@
       });
 
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
-      const phraseDisplay = (active.phrase || "").trim() || "Tam okunuş metni bu kartın 'phrase' alanına eklenecek.";
+      const phraseDisplay = (active.phrase || "").trim();
       document.getElementById("conceptDetailTitle").textContent = active.title;
       document.getElementById("conceptDetailDesc").textContent = active.description;
       document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade:\n${phraseDisplay}`;
@@ -1867,10 +1836,10 @@
           `Ses durumu: ${validList.length} parçalı ses listesi bağlı`;
       } else if (singleUrl) {
         document.getElementById("conceptAudioStatus").textContent =
-          `Ses durumu: Harici ses dosyası bağlı (${singleUrl})`;
+          `Ses durumu: Ses kaydı bağlı (${singleUrl})`;
       } else {
         document.getElementById("conceptAudioStatus").textContent =
-          "Ses durumu: Yapay sesli okuma aktif (hız ve duraklama ayarlı)";
+          "Ses durumu: Net sesli okuma hazır";
       }
     }
 
@@ -2100,7 +2069,6 @@
       const ribbon = document.getElementById("genderRibbon");
       const noteText = document.getElementById("genderNoteText");
       const illBox = document.getElementById("illustrationBox");
-      illBox.classList.toggle("animated-media", mediaAnimationEnabled);
 
       const imgUrl = currentGender === "male" ? step.male_image_url : step.female_image_url;
       const genderNote = currentGender === "male" ? step.male_note : step.female_note;
