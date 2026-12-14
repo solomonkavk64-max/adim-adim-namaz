@@ -418,6 +418,24 @@
       gap: 12px;
     }
 
+    .puzzle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .puzzle-select {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
     .puzzle-layout {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -616,7 +634,10 @@
           <h2>🧩 Gizemli Yapıyı Keşfet!</h2>
           <p>Abdest ve Namaz sorularını doğru bildikçe parçalar açılır.</p>
         </div>
-        <button class="nav-btn secondary" onclick="resetPuzzleProgress()">🔄 Yapbozu Sıfırla</button>
+        <div class="puzzle-actions">
+          <select id="puzzleSelector" class="puzzle-select" onchange="selectPuzzle(this.value)"></select>
+          <button class="nav-btn secondary" onclick="resetPuzzleProgress()">🔄 Yapbozu Sıfırla</button>
+        </div>
       </div>
 
       <div class="puzzle-layout">
@@ -651,6 +672,7 @@
 
     let allLessons = [];
     let allQuestions = [];
+    let puzzleList = [];
     let activePuzzle = null;
 
     let currentModule = 'abdest';
@@ -665,7 +687,7 @@
       try {
         const [lessonsRes, puzzlesRes, questionsRes] = await Promise.all([
           supabaseClient.from('lessons').select('*').order('step_order', { ascending: true }),
-          supabaseClient.from('puzzles').select('*').eq('is_active', true).limit(1).single(),
+          supabaseClient.from('puzzles').select('*').eq('is_active', true).order('created_at', { ascending: true }),
           supabaseClient.from('questions').select('*').order('piece_index', { ascending: true })
         ]);
 
@@ -674,9 +696,11 @@
         if (questionsRes.error) throw questionsRes.error;
 
         allLessons = lessonsRes.data || [];
-        activePuzzle = puzzlesRes.data;
-        allQuestions = (questionsRes.data || []).filter(q => q.puzzle_id === activePuzzle.id);
+        puzzleList = puzzlesRes.data || [];
+        activePuzzle = puzzleList[0] || null;
+        allQuestions = questionsRes.data || [];
 
+        renderPuzzleSelector();
         document.getElementById('loadingState').classList.add('hidden');
         updateUnlockedCounter();
         renderLesson();
@@ -684,6 +708,26 @@
         console.error('Veri yükleme hatası:', err);
         document.getElementById('loadingState').innerHTML =
           `<p style="color:#dc2626;">Veriler yüklenirken bir sorun oluştu: ${err.message}</p>`;
+      }
+    }
+
+    function renderPuzzleSelector() {
+      const sel = document.getElementById('puzzleSelector');
+      sel.innerHTML = '';
+      puzzleList.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `🕌 ${p.title}`;
+        if (activePuzzle && p.id === activePuzzle.id) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function selectPuzzle(puzzleId) {
+      const found = puzzleList.find(p => p.id === puzzleId);
+      if (found) {
+        activePuzzle = found;
+        renderPuzzleBoardContent();
       }
     }
 
@@ -787,7 +831,8 @@
 
     function startQuizForModule(mod) {
       currentModule = mod;
-      moduleQuestions = allQuestions.filter(q => q.module === mod);
+      const byMod = allQuestions.filter(q => q.module === mod);
+      moduleQuestions = byMod.length ? byMod : allQuestions;
       currentQuizIndex = 0;
 
       document.getElementById('quizModuleBadge').textContent =
@@ -879,7 +924,10 @@
       document.getElementById('btnViewPuzzle').classList.add('active');
 
       showOnlyView('puzzleView');
+      renderPuzzleBoardContent();
+    }
 
+    function renderPuzzleBoardContent() {
       if (!activePuzzle) return;
 
       const board = document.getElementById('puzzleBoard');
@@ -912,7 +960,7 @@
       unlockedPieces = [];
       localStorage.removeItem('unlockedPieces');
       updateUnlockedCounter();
-      showPuzzleBoard();
+      renderPuzzleBoardContent();
     }
 
     function speakCurrentStep() {
