@@ -272,6 +272,7 @@
       font-size: 0.9rem;
       color: var(--muted);
       font-weight: 600;
+      word-break: break-all;
     }
 
     .audio-controls-row {
@@ -1211,23 +1212,30 @@
       ]
     };
 
-    // Dışarıdan bulduğun ses dosyalarının URL'lerini ilgili kartın `audio_url` alanına ekleyebilirsin.
-    // Örnek: audio_url: "https://.../subhaneke.mp3" veya "./sesler/fatiha.mp3"
     const CONCEPT_CARDS = [
+      {
+        id: "fatiha",
+        title: "Fâtiha Sûresi",
+        tag: "Namaz Suresi",
+        phrase: "Bismillâhirrahmânirrahîm • Elhamdülillahi rabbil'âlemîn...",
+        description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
+        audio_url: "",
+        audio_urls: [
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/BESMELE.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-01.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-02.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-03.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-04.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-05.mp3",
+          "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/fatiha-06.mp3"
+        ]
+      },
       {
         id: "subhaneke",
         title: "Sübhaneke Duası",
         tag: "Namaz Duası",
         phrase: "Sübhânekellâhümme ve bi hamdik...",
         description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
-        audio_url: ""
-      },
-      {
-        id: "fatiha",
-        title: "Fâtiha Sûresi",
-        tag: "Namaz Suresi",
-        phrase: "Elhamdülillahi rabbil'âlemîn...",
-        description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
         audio_url: ""
       },
       {
@@ -1488,6 +1496,7 @@
     let pickedMatchingSteps = [];
 
     let currentAudioPlayer = null;
+    let playlistTimerActive = false;
 
     let puzzleProgressMap = {};
     try {
@@ -1504,6 +1513,7 @@
     }
 
     function stopAllAudio() {
+      playlistTimerActive = false;
       if (currentAudioPlayer) {
         currentAudioPlayer.pause();
         currentAudioPlayer.currentTime = 0;
@@ -1516,6 +1526,14 @@
       if (statusEl) {
         statusEl.textContent = "Ses durumu: Durduruldu";
       }
+    }
+
+    function speakTextWithSpeechSynthesis(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "tr-TR";
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
     }
 
     function playExternalOrSpeech(audioUrl, fallbackText, onStatusUpdate) {
@@ -1558,12 +1576,53 @@
       }
     }
 
-    function speakTextWithSpeechSynthesis(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "tr-TR";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
+    function playAudioPlaylist(urls, fallbackText, onStatusUpdate) {
+      stopAllAudio();
+      const validUrls = (Array.isArray(urls) ? urls : []).map(u => (u || "").trim()).filter(Boolean);
+
+      if (!validUrls.length) {
+        playExternalOrSpeech("", fallbackText, onStatusUpdate);
+        return;
+      }
+
+      playlistTimerActive = true;
+      let index = 0;
+
+      function playNext() {
+        if (!playlistTimerActive || index >= validUrls.length) {
+          currentAudioPlayer = null;
+          if (playlistTimerActive && onStatusUpdate) {
+            onStatusUpdate("Ses durumu: Tüm kayıtlar tamamlandı");
+          }
+          playlistTimerActive = false;
+          return;
+        }
+
+        const currentUrl = validUrls[index];
+        if (onStatusUpdate) {
+          onStatusUpdate(`Ses durumu: Parça ${index + 1} / ${validUrls.length} çalınıyor`);
+        }
+
+        const player = new Audio(currentUrl);
+        currentAudioPlayer = player;
+
+        player.onended = () => {
+          index++;
+          playNext();
+        };
+
+        player.onerror = () => {
+          index++;
+          playNext();
+        };
+
+        player.play().catch(() => {
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Sesli okuma kullanılıyor");
+          speakTextWithSpeechSynthesis(fallbackText);
+        });
+      }
+
+      playNext();
     }
 
     function toggleActivityPanel(panelName) {
@@ -1594,7 +1653,10 @@
       grid.innerHTML = "";
 
       CONCEPT_CARDS.forEach(item => {
-        const hasAudio = Boolean((item.audio_url || "").trim());
+        const hasPlaylist = Array.isArray(item.audio_urls) && item.audio_urls.some(u => (u || "").trim());
+        const hasSingle = Boolean((item.audio_url || "").trim());
+        const hasAudio = hasPlaylist || hasSingle;
+
         const btn = document.createElement("button");
         btn.className = "concept-chip" + (item.id === selectedConceptId ? " selected" : "");
         btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : ""}</span>`;
@@ -1610,19 +1672,36 @@
       document.getElementById("conceptDetailDesc").textContent = active.description;
       document.getElementById("conceptDetailPhrase").textContent = `Okunuş / İfade: ${active.phrase}`;
 
-      const hasAudio = Boolean((active.audio_url || "").trim());
-      document.getElementById("conceptAudioStatus").textContent = hasAudio
-        ? `Ses durumu: Harici ses dosyası bağlı (${active.audio_url})`
-        : "Ses durumu: Harici ses dosyası tanımlanmadı (sesli okuma yedeği hazır)";
+      const validList = Array.isArray(active.audio_urls)
+        ? active.audio_urls.map(u => (u || "").trim()).filter(Boolean)
+        : [];
+      const singleUrl = (active.audio_url || "").trim();
+
+      if (validList.length) {
+        document.getElementById("conceptAudioStatus").textContent =
+          `Ses durumu: ${validList.length} parçalı ses listesi bağlı`;
+      } else if (singleUrl) {
+        document.getElementById("conceptAudioStatus").textContent =
+          `Ses durumu: Harici ses dosyası bağlı (${singleUrl})`;
+      } else {
+        document.getElementById("conceptAudioStatus").textContent =
+          "Ses durumu: Harici ses dosyası tanımlanmadı (sesli okuma yedeği hazır)";
+      }
     }
 
     function speakSelectedConcept() {
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
       const fallbackText = `${active.title}. ${active.phrase}. ${active.description}`;
-      playExternalOrSpeech(active.audio_url, fallbackText, msg => {
+      const onStatus = msg => {
         const el = document.getElementById("conceptAudioStatus");
         if (el) el.textContent = msg;
-      });
+      };
+
+      if (Array.isArray(active.audio_urls) && active.audio_urls.some(u => (u || "").trim())) {
+        playAudioPlaylist(active.audio_urls, fallbackText, onStatus);
+      } else {
+        playExternalOrSpeech(active.audio_url, fallbackText, onStatus);
+      }
     }
 
     function resetMatchingGame() {
