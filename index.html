@@ -13,10 +13,24 @@
       --accent: #d97706;
       --bg: #f0fdf4;
       --card: #ffffff;
+      --surface-soft: #f8fafc;
+      --border-soft: #e2e8f0;
       --text: #1e293b;
       --muted: #64748b;
       --success: #16a34a;
       --danger: #dc2626;
+    }
+
+    body.theme-paper {
+      --primary: #854d0e;
+      --primary-dark: #713f12;
+      --accent: #b45309;
+      --bg: #faf5eb;
+      --card: #fffdf9;
+      --surface-soft: #f5efe2;
+      --border-soft: #e5dac3;
+      --text: #292524;
+      --muted: #57534e;
     }
 
     * {
@@ -31,6 +45,7 @@
       color: var(--text);
       min-height: 100vh;
       font-size: 17px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .hidden {
@@ -116,7 +131,7 @@
     }
 
     .icon-btn.active:hover {
-      background: #f0fdf4;
+      background: #fffdf9;
     }
 
     .main-content {
@@ -134,8 +149,8 @@
     }
 
     .activity-bar {
-      background: #ffffff;
-      border: 1px solid #d1fae5;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 16px 24px;
       margin-bottom: 22px;
@@ -157,12 +172,16 @@
       padding: 11px 18px;
       border-radius: 12px;
       border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
+      background: var(--surface-soft);
+      color: var(--text);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
+    }
+
+    body.theme-paper .activity-toggle-btn {
+      border-color: #d6c7a9;
     }
 
     .activity-toggle-btn:hover,
@@ -172,12 +191,18 @@
       color: var(--primary-dark);
     }
 
+    body.theme-paper .activity-toggle-btn:hover,
+    body.theme-paper .activity-toggle-btn.active {
+      background: #fef3c7;
+      color: var(--primary-dark);
+    }
+
     .class-activity-card {
-      background: #fff;
+      background: var(--card);
       padding: 26px;
       border-radius: 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-soft);
       margin-bottom: 24px;
     }
 
@@ -194,6 +219,140 @@
       line-height: 1.5;
     }
 
+    .vakit-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .vakit-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    body.theme-paper .vakit-card {
+      border-color: #d6c7a9;
+    }
+
+    .vakit-card:hover,
+    .vakit-card.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    body.theme-paper .vakit-card:hover,
+    body.theme-paper .vakit-card.selected {
+      background: #fef3c7;
+    }
+
+    .vakit-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .vakit-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .vakit-total-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .rekat-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rekat-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .rekat-pill.sunnet {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .rekat-pill.farz {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .rekat-pill.vitir {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .vakit-check-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .vakit-check-box h4 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .vakit-parts-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .vakit-part-btn {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vakit-part-btn.picked {
+      border-color: var(--primary);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    body.theme-paper .vakit-part-btn.picked {
+      background: #fef3c7;
+      color: var(--primary-dark);
+    }
+
+    .vakit-part-btn.wrong-pick {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
     .concept-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -206,9 +365,13 @@
       padding: 14px 16px;
       border-radius: 14px;
       border: 2px solid #cbd5e1;
-      background: #f8fafc;
+      background: var(--surface-soft);
       cursor: pointer;
       transition: all 0.2s;
+    }
+
+    body.theme-paper .concept-chip {
+      border-color: #d6c7a9;
     }
 
     .concept-chip:hover,
@@ -216,6 +379,11 @@
       border-color: var(--primary);
       background: #f0fdfa;
       transform: translateY(-1px);
+    }
+
+    body.theme-paper .concept-chip:hover,
+    body.theme-paper .concept-chip.selected {
+      background: #fef3c7;
     }
 
     .concept-chip strong {
@@ -232,8 +400,8 @@
     }
 
     .concept-detail-box {
-      background: #f0fdf4;
-      border: 2px solid #99f6e4;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
@@ -257,7 +425,7 @@
     .concept-detail-text p {
       font-size: 1.08rem;
       line-height: 1.55;
-      color: #1e293b;
+      color: var(--text);
     }
 
     .concept-phrase {
@@ -324,8 +492,8 @@
       padding: 14px 18px;
       border-radius: 14px;
       border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
+      background: var(--surface-soft);
+      color: var(--text);
       font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
@@ -364,7 +532,7 @@
       padding: 14px 18px;
       border-radius: 14px;
       border: 2px solid #cbd5e1;
-      background: #f8fafc;
+      background: var(--surface-soft);
       transition: border-color 0.2s, background 0.2s;
     }
 
@@ -384,7 +552,7 @@
       gap: 12px;
       font-size: 1.1rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--text);
     }
 
     .vertical-rank-badge {
@@ -411,8 +579,8 @@
       padding: 9px 14px;
       border-radius: 10px;
       border: 2px solid #cbd5e1;
-      background: #fff;
-      color: #1e293b;
+      background: var(--card);
+      color: var(--text);
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
@@ -427,36 +595,6 @@
     .move-step-btn:disabled {
       opacity: 0.38;
       cursor: not-allowed;
-    }
-
-    .order-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0 14px;
-    }
-
-    .order-chip {
-      background: #f1f5f9;
-      border: 2px solid #cbd5e1;
-      color: #1e293b;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .order-chip:hover:not(.picked) {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
-    .order-chip.picked {
-      background: #ccfbf1;
-      border-color: var(--primary);
-      color: var(--primary-dark);
     }
 
     .progress-bar-wrap {
@@ -481,12 +619,21 @@
       font-weight: 700;
     }
 
+    body.theme-paper .badge {
+      background: #fef3c7;
+      color: var(--primary-dark);
+    }
+
     .progress-track {
       width: 100%;
       height: 15px;
       background: #d1fae5;
       border-radius: 999px;
       overflow: hidden;
+    }
+
+    body.theme-paper .progress-track {
+      background: #e5dac3;
     }
 
     .progress-fill {
@@ -513,7 +660,7 @@
       border-radius: 24px;
       padding: 30px;
       box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
     }
@@ -537,7 +684,7 @@
     .illustration-box {
       flex: 1;
       min-height: 430px;
-      background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%);
+      background: var(--surface-soft);
       border: 2px dashed #cbd5e1;
       border-radius: 18px;
       display: flex;
@@ -619,7 +766,7 @@
     }
 
     .gender-note-box {
-      background: #f1f5f9;
+      background: var(--surface-soft);
       border-left: 5px solid #0284c7;
       padding: 16px 20px;
       border-radius: 12px;
@@ -656,6 +803,11 @@
       margin-bottom: 24px;
     }
 
+    body.theme-paper .grade4-box {
+      background: #fef9c3;
+      border-color: #eab308;
+    }
+
     .grade4-header {
       font-weight: 800;
       color: #0e7490;
@@ -663,10 +815,18 @@
       margin-bottom: 6px;
     }
 
+    body.theme-paper .grade4-header {
+      color: #854d0e;
+    }
+
     .grade4-box p {
       font-size: 1.1rem;
       color: #164e63;
       line-height: 1.55;
+    }
+
+    body.theme-paper .grade4-box p {
+      color: #422006;
     }
 
     .nav-actions {
@@ -705,6 +865,11 @@
       color: #334155;
     }
 
+    body.theme-paper .nav-btn.secondary {
+      background: #e7dec8;
+      color: #292524;
+    }
+
     .nav-btn.puzzle-cta {
       background: #d97706;
       color: #fff;
@@ -714,7 +879,6 @@
       background: #b45309;
     }
 
-    /* Öğretmen / Ebeveyn Tek Tuş Sunum Modu */
     body.presentation-mode .activity-bar,
     body.presentation-mode .class-activity-card,
     body.presentation-mode .gender-note-box,
@@ -763,10 +927,11 @@
     .quiz-container {
       max-width: 960px;
       margin: 0 auto;
-      background: #fff;
+      background: var(--card);
       padding: 38px;
       border-radius: 24px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-soft);
     }
 
     .quiz-header {
@@ -820,11 +985,12 @@
       padding: 19px 24px;
       font-size: 1.25rem;
       font-weight: 600;
-      background: #f8fafc;
+      background: var(--surface-soft);
       border: 2px solid #cbd5e1;
       border-radius: 16px;
       cursor: pointer;
       transition: all 0.2s;
+      color: var(--text);
     }
 
     .tf-btn {
@@ -832,11 +998,12 @@
       padding: 22px 24px;
       font-size: 1.35rem;
       font-weight: 800;
-      background: #f8fafc;
+      background: var(--surface-soft);
       border: 2px solid #cbd5e1;
       border-radius: 16px;
       cursor: pointer;
       transition: all 0.2s;
+      color: var(--text);
     }
 
     .option-btn:hover:not(:disabled),
@@ -912,7 +1079,7 @@
       padding: 14px 20px;
       border-radius: 12px;
       border: 2px solid var(--primary);
-      background: #fff;
+      background: var(--card);
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--primary-dark);
@@ -935,11 +1102,11 @@
     }
 
     .puzzle-board-wrapper {
-      background: #fff;
+      background: var(--card);
       padding: 22px;
       border-radius: 26px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-soft);
     }
 
     .puzzle-board {
@@ -974,7 +1141,7 @@
       justify-content: center;
       text-align: center;
       user-select: none;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, box-shadow 0.35s ease;
     }
 
     .board-cell.locked-cell {
@@ -984,6 +1151,10 @@
       font-weight: 800;
       font-size: 1.15rem;
       padding: 12px;
+    }
+
+    body.theme-paper .board-cell.locked-cell {
+      background: linear-gradient(135deg, rgba(133, 77, 14, 0.93), rgba(113, 63, 18, 0.96));
     }
 
     .board-cell.locked-cell small {
@@ -1019,6 +1190,25 @@
       border: none;
     }
 
+    @keyframes pieceRevealGlow {
+      0% {
+        box-shadow: inset 0 0 0 6px rgba(254, 240, 138, 0.98), 0 0 28px rgba(250, 204, 21, 0.9);
+        background-color: rgba(254, 249, 195, 0.45);
+      }
+      65% {
+        box-shadow: inset 0 0 0 3px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.45);
+        background-color: rgba(220, 252, 231, 0.14);
+      }
+      100% {
+        box-shadow: none;
+        background-color: transparent;
+      }
+    }
+
+    .board-cell.placed-cell.just-revealed {
+      animation: pieceRevealGlow 1.5s ease-out forwards;
+    }
+
     .placed-check-pill {
       position: absolute;
       bottom: 10px;
@@ -1048,11 +1238,18 @@
     }
 
     .tray-card, .puzzle-info-panel {
-      background: #fff;
+      background: var(--card);
       padding: 26px;
       border-radius: 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-soft);
+      transition: all 0.3s ease;
+    }
+
+    .puzzle-info-panel.completed-showcase {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 14px 32px rgba(217, 119, 6, 0.22);
     }
 
     .tray-card h3 {
@@ -1119,7 +1316,7 @@
     .tray-empty {
       grid-column: 1 / -1;
       width: 100%;
-      background: #f8fafc;
+      background: var(--surface-soft);
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
       padding: 18px;
@@ -1200,6 +1397,7 @@
           <button class="gender-btn" id="btnGenderFemale" onclick="setGender('female')">👧 Kız</button>
         </div>
 
+        <button class="icon-btn" id="btnPaperTheme" onclick="togglePaperTheme()" title="Göz Yormayan Krem / Kağıt Tema">🕯️ Krem Tema</button>
         <button class="icon-btn" id="btnPresentationMode" onclick="togglePresentationMode()" title="Öğretmen / Ebeveyn Tek Tuş Sunum Modu">📺 Sunum Modu</button>
         <button class="icon-btn" onclick="toggleFullscreen()" title="Akıllı Tahta Tam Ekran">⛶ Tahta Modu</button>
       </div>
@@ -1213,6 +1411,9 @@
       <div class="activity-bar">
         <span class="badge">✨ 4. Sınıf Keşif Etkinlikleri</span>
         <div class="activity-buttons">
+          <button class="activity-toggle-btn" id="btnToggleVakits" onclick="toggleActivityPanel('vakits')">
+            🕰️ Namaz Vakitleri & Rekatlar
+          </button>
           <button class="activity-toggle-btn" id="btnToggleConcepts" onclick="toggleActivityPanel('concepts')">
             🔊 Dua, Sure ve Kavram Kartları
           </button>
@@ -1224,6 +1425,23 @@
           </button>
         </div>
       </div>
+
+      <section class="class-activity-card hidden" id="vakitsCard">
+        <h3>🕰️ Namaz Vakitleri & Rekat Sayacı Mini Rehberi</h3>
+        <p class="tray-desc">Bir namaz vakti seç; sünnet, farz ve varsa vitir rekatlarını incele ve alttaki mini kontrolle bölümlerini bul.</p>
+        <div class="vakit-cards-grid" id="vakitCardsGrid"></div>
+        <div class="vakit-check-box">
+          <h4 id="vakitCheckTitle">Sabah Namazında Hangi Bölümler Var?</h4>
+          <p class="tray-desc" id="vakitCheckSubtitle" style="margin-bottom: 8px;">Doğru bölümleri seçip kontrol et.</p>
+          <div class="vakit-parts-buttons" id="vakitPartsButtons"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="puzzle-status-toast" id="vakitCheckFeedback" style="margin-top:0;"></div>
+            <button class="nav-btn primary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="checkVakitParts()">
+              ✅ Bölümleri Kontrol Et
+            </button>
+          </div>
+        </div>
+      </section>
 
       <section class="class-activity-card hidden" id="conceptsCard">
         <h3>🔊 Dua, Sure ve Kavram Kartları</h3>
@@ -1507,6 +1725,68 @@
       ]
     };
 
+    const NAMAZ_VAKITLERI = [
+      {
+        id: "sabah",
+        name: "Sabah",
+        icon: "🌅",
+        sunnet: 2,
+        farz: 2,
+        vitir: 0,
+        parts: ["Sabahın Sünneti (2)", "Sabahın Farzı (2)"]
+      },
+      {
+        id: "ogle",
+        name: "Öğle",
+        icon: "☀️",
+        sunnet: "4 + 2",
+        farz: 4,
+        vitir: 0,
+        parts: ["İlk Sünnet (4)", "Öğlenin Farzı (4)", "Son Sünnet (2)"]
+      },
+      {
+        id: "ikindi",
+        name: "İkindi",
+        icon: "🌤️",
+        sunnet: 4,
+        farz: 4,
+        vitir: 0,
+        parts: ["İkindinin Sünneti (4)", "İkindinin Farzı (4)"]
+      },
+      {
+        id: "aksam",
+        name: "Akşam",
+        icon: "🌇",
+        sunnet: 2,
+        farz: 3,
+        vitir: 0,
+        parts: ["Akşamın Farzı (3)", "Akşamın Sünneti (2)"]
+      },
+      {
+        id: "yatsi",
+        name: "Yatsı",
+        icon: "🌙",
+        sunnet: "4 + 2",
+        farz: 4,
+        vitir: 3,
+        parts: ["İlk Sünnet (4)", "Yatsının Farzı (4)", "Son Sünnet (2)", "Vitir Namazı (3)"]
+      }
+    ];
+
+    const ALL_VAKIT_PART_CHOICES = [
+      "Sabahın Sünneti (2)",
+      "Sabahın Farzı (2)",
+      "İlk Sünnet (4)",
+      "Öğlenin Farzı (4)",
+      "İkindinin Sünneti (4)",
+      "İkindinin Farzı (4)",
+      "Akşamın Farzı (3)",
+      "Akşamın Sünneti (2)",
+      "Yatsının Farzı (4)",
+      "Son Sünnet (2)",
+      "Vitir Namazı (3)"
+    ];
+
     const CONCEPT_CARDS = [
       {
         id: "fatiha",
@@ -1751,7 +2031,7 @@
         after: " veririz.",
         answer: "Selam",
         options: ["Selam", "Rükû", "Mazmaza", "Kıble"],
-        tip: "Namaz bitiminde sağa ve sola dönerek Selam veririz."
+        tip: "Namaz bitiminde sağa ve sola selam veririz."
       }
     ];
 
@@ -1948,6 +2228,10 @@
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
 
+    let selectedVakitId = NAMAZ_VAKITLERI[0].id;
+    let pickedVakitParts = [];
+    let vakitPartFeedbackMap = {};
+
     let selectedConceptId = CONCEPT_CARDS[0].id;
     let clozeCardIndex = 0;
     let clozeSolved = false;
@@ -1959,6 +2243,8 @@
     let orderRowStatus = [];
 
     let isPresentationMode = false;
+    let isPaperTheme = false;
+    let justRevealedPieceIndex = null;
 
     let currentAudioPlayer = null;
     let playlistTimerActive = false;
@@ -2182,6 +2468,15 @@
       playNext();
     }
 
+    function togglePaperTheme() {
+      isPaperTheme = !isPaperTheme;
+      document.body.classList.toggle("theme-paper", isPaperTheme);
+      const btn = document.getElementById("btnPaperTheme");
+      if (btn) {
+        btn.classList.toggle("active", isPaperTheme);
+      }
+    }
+
     function togglePresentationMode() {
       stopAllAudio();
       isPresentationMode = !isPresentationMode;
@@ -2191,11 +2486,11 @@
         btn.classList.toggle("active", isPresentationMode);
       }
       if (isPresentationMode) {
-        ["conceptsCard", "clozeCard", "matchingCard"].forEach(id => {
+        ["vakitsCard", "conceptsCard", "clozeCard", "matchingCard"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
-        ["btnToggleConcepts", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+        ["btnToggleVakits", "btnToggleConcepts", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
           const b = document.getElementById(id);
           if (b) b.classList.remove("active");
         });
@@ -2209,6 +2504,7 @@
       }
 
       const panels = {
+        vakits: { card: "vakitsCard", btn: "btnToggleVakits", onOpen: renderVakitsGuide },
         concepts: { card: "conceptsCard", btn: "btnToggleConcepts", onOpen: renderConceptCards },
         cloze: { card: "clozeCard", btn: "btnToggleCloze", onOpen: () => renderClozeCard(false) },
         matching: { card: "matchingCard", btn: "btnToggleMatching", onOpen: resetMatchingGame }
@@ -2228,6 +2524,102 @@
 
       if (willOpen && typeof target.onOpen === "function") {
         target.onOpen();
+      }
+    }
+
+    function sumRekatExpression(val) {
+      if (typeof val === "number") return val;
+      return String(val)
+        .split("+")
+        .map(s => Number(s.trim()) || 0)
+        .reduce((a, b) => a + b, 0);
+    }
+
+    function renderVakitsGuide() {
+      const grid = document.getElementById("vakitCardsGrid");
+      grid.innerHTML = "";
+
+      NAMAZ_VAKITLERI.forEach(v => {
+        const totalRekat =
+          sumRekatExpression(v.sunnet) +
+          sumRekatExpression(v.farz) +
+          sumRekatExpression(v.vitir);
+
+        const card = document.createElement("button");
+        card.className = "vakit-card" + (v.id === selectedVakitId ? " selected" : "");
+        card.innerHTML = `
+          <div class="vakit-card-top">
+            <span class="vakit-name">${v.icon} ${v.name}</span>
+            <span class="vakit-total-pill">${totalRekat} Rekat</span>
+          </div>
+          <div class="rekat-pills-row">
+            <span class="rekat-pill sunnet">Sünnet: ${v.sunnet}</span>
+            <span class="rekat-pill farz">Farz: ${v.farz}</span>
+            ${sumRekatExpression(v.vitir) > 0 ? `<span class="rekat-pill vitir">Vitir: ${v.vitir}</span>` : ""}
+          </div>
+        `;
+        card.onclick = () => {
+          selectedVakitId = v.id;
+          pickedVakitParts = [];
+          vakitPartFeedbackMap = {};
+          document.getElementById("vakitCheckFeedback").textContent = "";
+          renderVakitsGuide();
+        };
+        grid.appendChild(card);
+      });
+
+      const activeVakit = NAMAZ_VAKITLERI.find(v => v.id === selectedVakitId) || NAMAZ_VAKITLERI[0];
+      document.getElementById("vakitCheckTitle").textContent =
+        `${activeVakit.icon} ${activeVakit.name} Namazında Hangi Bölümler Var?`;
+      document.getElementById("vakitCheckSubtitle").textContent =
+        `${activeVakit.name} vakti için doğru bölümleri seçip "Bölümleri Kontrol Et" butonuna bas.`;
+
+      const partsContainer = document.getElementById("vakitPartsButtons");
+      partsContainer.innerHTML = "";
+
+      ALL_VAKIT_PART_CHOICES.forEach(partLabel => {
+        const btn = document.createElement("button");
+        btn.className = "vakit-part-btn";
+        if (pickedVakitParts.includes(partLabel)) btn.classList.add("picked");
+        if (vakitPartFeedbackMap[partLabel] === "wrong") btn.classList.add("wrong-pick");
+        btn.textContent = partLabel;
+        btn.onclick = () => {
+          vakitPartFeedbackMap = {};
+          if (pickedVakitParts.includes(partLabel)) {
+            pickedVakitParts = pickedVakitParts.filter(item => item !== partLabel);
+          } else {
+            pickedVakitParts.push(partLabel);
+          }
+          document.getElementById("vakitCheckFeedback").textContent = "";
+          renderVakitsGuide();
+        };
+        partsContainer.appendChild(btn);
+      });
+    }
+
+    function checkVakitParts() {
+      const activeVakit = NAMAZ_VAKITLERI.find(v => v.id === selectedVakitId) || NAMAZ_VAKITLERI[0];
+      const expected = [...activeVakit.parts];
+      const fb = document.getElementById("vakitCheckFeedback");
+
+      vakitPartFeedbackMap = {};
+      pickedVakitParts.forEach(p => {
+        if (!expected.includes(p)) {
+          vakitPartFeedbackMap[p] = "wrong";
+        }
+      });
+
+      const allExpectedPicked = expected.every(p => pickedVakitParts.includes(p));
+      const noExtraWrong = pickedVakitParts.every(p => expected.includes(p));
+
+      renderVakitsGuide();
+
+      if (allExpectedPicked && noExtraWrong) {
+        fb.style.color = "#15803d";
+        fb.textContent = `🎉 Harika! ${activeVakit.name} namazının bölümleri (${expected.join(" • ")}) tam ve doğru.`;
+      } else {
+        fb.style.color = "#b45309";
+        fb.textContent = `💡 İpucu: ${activeVakit.name} namazında ${expected.length} bölüm bulunur (${expected.join(", ")}). Seçimlerini düzenleyip tekrar deneyebilirsin.`;
       }
     }
 
@@ -2529,6 +2921,7 @@
       allQuestions = dbQuestions;
 
       renderPuzzleSelector();
+      renderVakitsGuide();
       renderConceptCards();
       renderClozeCard(false);
       document.getElementById("loadingState").classList.add("hidden");
@@ -2556,6 +2949,7 @@
         activePuzzleIndex = idx;
         activePuzzle = puzzleList[idx];
         selectedPieceIndex = null;
+        justRevealedPieceIndex = null;
         setPuzzleToast("");
         updatePuzzleCounters();
         renderPuzzleBoardContent();
@@ -2952,12 +3346,13 @@
       if (pIdx === sIdx) {
         if (!state.placed.includes(pIdx)) {
           state.placed.push(pIdx);
+          justRevealedPieceIndex = pIdx;
           savePuzzleProgressMap();
           updatePuzzleCounters();
         }
         selectedPieceIndex = null;
         draggedPieceIndex = null;
-        setPuzzleToast(`Parça #${pIdx + 1} yerine yerleştirildi; görselin bu kısmı açıldı!`);
+        setPuzzleToast(`Parça #${pIdx + 1} yerine yerleştirildi; görselin bu kısmı ışıkla açıldı!`);
         renderPuzzleBoardContent();
       } else {
         selectedPieceIndex = null;
@@ -3066,7 +3461,8 @@
         const cell = document.createElement("div");
 
         if (isPlaced) {
-          cell.className = "board-cell placed-cell";
+          const glowClass = justRevealedPieceIndex === i ? " just-revealed" : "";
+          cell.className = `board-cell placed-cell${glowClass}`;
           cell.innerHTML = `<span class="placed-check-pill">#${i + 1} ✓</span>`;
         } else if (isUnlocked) {
           cell.className = "board-cell drop-cell";
@@ -3106,10 +3502,13 @@
         overlay.appendChild(cell);
       }
 
+      justRevealedPieceIndex = null;
       drawJigsawGridLines(cols, rows);
       renderTrayPieces();
 
       const allPlaced = state.placed.length >= totalPieces;
+      const infoPanel = document.getElementById("puzzleInfoPanel");
+      infoPanel.classList.toggle("completed-showcase", allPlaced);
       document.getElementById("puzzleLockedInfo").classList.toggle("hidden", allPlaced);
       document.getElementById("puzzleUnlockedInfo").classList.toggle("hidden", !allPlaced);
 
@@ -3126,6 +3525,7 @@
       puzzleProgressMap[key] = { unlocked: [], placed: [], answered: [] };
       selectedPieceIndex = null;
       draggedPieceIndex = null;
+      justRevealedPieceIndex = null;
       savePuzzleProgressMap();
       updatePuzzleCounters();
       setPuzzleToast("Bu yapbozun ilerlemesi sıfırlandı.");
