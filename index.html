@@ -282,6 +282,17 @@
       align-items: center;
     }
 
+    .rate-select {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #99f6e4;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .stop-audio-btn {
       background: #fee2e2;
       color: #991b1b;
@@ -1015,7 +1026,7 @@
 
       <section class="class-activity-card hidden" id="conceptsCard">
         <h3>🔊 Dua, Sure ve Kavram Kartları</h3>
-        <p class="tray-desc">Bir dua, namaz suresi veya kavram seç; açıklamasını oku ve harici ses dosyasını çal.</p>
+        <p class="tray-desc">Bir dua, namaz suresi veya kavram seç; açıklamasını oku ve ses kaydını veya sesli okumayı dinle.</p>
         <div class="concept-grid" id="conceptGrid"></div>
         <div class="concept-detail-box" id="conceptDetailBox">
           <div class="concept-detail-text">
@@ -1025,6 +1036,11 @@
             <div class="audio-source-note" id="conceptAudioStatus">Ses durumu: Hazır</div>
           </div>
           <div class="audio-controls-row">
+            <select id="speechRateSelect" class="rate-select" title="Yapay ses okuma hızı">
+              <option value="0.78">🐢 Ağır ve Net (0.78x)</option>
+              <option value="0.86" selected>🎯 Sınıf Hızı (0.86x)</option>
+              <option value="0.96">⚡ Akıcı (0.96x)</option>
+            </select>
             <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
             <button class="stop-audio-btn" onclick="stopAllAudio()">⏹ Durdur</button>
           </div>
@@ -1319,7 +1335,8 @@
         id: "iftitah",
         title: "İftitah Tekbiri",
         tag: "Namaz Kavramı",
-        phrase: "Allâhü Ekber",
+        phrase: "Allahu Ekber",
+        speech_phrase: "Allahü ekber.",
         description: "Namaza başlarken kıbleye dönüp elleri kaldırarak 'Allahu Ekber' demektir.",
         audio_url: ""
       },
@@ -1328,6 +1345,7 @@
         title: "Rükû",
         tag: "Namaz Duruşu",
         phrase: "Sübhâne Rabbiye'l-Azîm",
+        speech_phrase: "Sübhane rabbiyel azim.",
         description: "Namazda eğilip elleri dizlere koyarak saygı ile durmaktır.",
         audio_url: ""
       },
@@ -1336,6 +1354,7 @@
         title: "Secde",
         tag: "Namaz Duruşu",
         phrase: "Sübhâne Rabbiye'l-A'lâ",
+        speech_phrase: "Sübhane rabbiyel ala.",
         description: "Alın, burun, eller, dizler ve ayakların yere değdiği kulluk duruşudur.",
         audio_url: ""
       },
@@ -1344,6 +1363,7 @@
         title: "Selam",
         tag: "Namaz Sonu",
         phrase: "Esselâmü aleyküm ve rahmetullah",
+        speech_phrase: "Esselamü aleyküm ve rahmetullah.",
         description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
         audio_url: ""
       },
@@ -1352,6 +1372,7 @@
         title: "Mazmaza ve İstinşak",
         tag: "Abdest Kavramı",
         phrase: "Ağza ve burna su vermek",
+        speech_phrase: "Mazmaza, ağza su vermek. İstinşak, burna su çekmektir.",
         description: "Abdestte ağza sağ elle su verip çalkalamak (mazmaza) ve burna su çekmektir (istinşak).",
         audio_url: ""
       }
@@ -1534,6 +1555,7 @@
 
     let currentAudioPlayer = null;
     let playlistTimerActive = false;
+    let speechSequenceActive = false;
 
     let puzzleProgressMap = {};
     try {
@@ -1549,8 +1571,32 @@
       return `${q.module || "genel"}::${q.question_text || idx}`;
     }
 
+    function getSelectedSpeechRate() {
+      const rateEl = document.getElementById("speechRateSelect");
+      const parsed = rateEl ? parseFloat(rateEl.value) : 0.86;
+      return Number.isFinite(parsed) ? parsed : 0.86;
+    }
+
+    function pickBestTurkishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const trVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("tr"));
+      if (!trVoices.length) return null;
+      const preferred = trVoices.find(v => /natural|neural|google|microsoft|yelda|emel|ahmet/i.test(v.name));
+      return preferred || trVoices[0];
+    }
+
+    function normalizeSpeechText(text) {
+      return (text || "")
+        .replace(/\s*•\s*/g, ". ")
+        .replace(/\s*\/\s*/g, ", ")
+        .replace(/([.!?])\s*/g, "$1 ")
+        .trim();
+    }
+
     function stopAllAudio() {
       playlistTimerActive = false;
+      speechSequenceActive = false;
       if (currentAudioPlayer) {
         currentAudioPlayer.pause();
         currentAudioPlayer.currentTime = 0;
@@ -1565,15 +1611,59 @@
       }
     }
 
-    function speakTextWithSpeechSynthesis(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "tr-TR";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
+    function speakSegmentsWithSpeechSynthesis(segments, onStatusUpdate) {
+      if (!("speechSynthesis" in window)) return;
+      const cleanSegments = (Array.isArray(segments) ? segments : [segments])
+        .map(s => normalizeSpeechText(s))
+        .filter(Boolean);
+
+      if (!cleanSegments.length) return;
+
+      window.speechSynthesis.cancel();
+      speechSequenceActive = true;
+      const rate = getSelectedSpeechRate();
+      const voice = pickBestTurkishVoice();
+      let idx = 0;
+
+      function speakNextSegment() {
+        if (!speechSequenceActive || idx >= cleanSegments.length) {
+          if (speechSequenceActive && onStatusUpdate) {
+            onStatusUpdate("Ses durumu: Yapay sesli okuma tamamlandı");
+          }
+          speechSequenceActive = false;
+          return;
+        }
+
+        const chunk = cleanSegments[idx];
+        if (onStatusUpdate) {
+          onStatusUpdate(`Ses durumu: Yapay ses okuyor (${idx + 1}/${cleanSegments.length} • ${rate.toFixed(2)}x)`);
+        }
+
+        const utterance = new SpeechSynthesisUtterance(chunk);
+        utterance.lang = "tr-TR";
+        utterance.rate = rate;
+        utterance.pitch = 1.0;
+        if (voice) utterance.voice = voice;
+
+        utterance.onend = () => {
+          idx++;
+          if (!speechSequenceActive) return;
+          setTimeout(speakNextSegment, 220);
+        };
+
+        utterance.onerror = () => {
+          idx++;
+          if (!speechSequenceActive) return;
+          setTimeout(speakNextSegment, 180);
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextSegment();
     }
 
-    function playExternalOrSpeech(audioUrl, fallbackText, onStatusUpdate) {
+    function playExternalOrSpeech(audioUrl, fallbackSegments, onStatusUpdate) {
       stopAllAudio();
       const trimmedUrl = (audioUrl || "").trim();
 
@@ -1598,27 +1688,27 @@
         player.onerror = () => {
           if (currentAudioPlayer === player) {
             currentAudioPlayer = null;
-            if (onStatusUpdate) onStatusUpdate("Ses durumu: Dosya açılamadı, sesli okuma kullanılıyor");
-            speakTextWithSpeechSynthesis(fallbackText);
+            if (onStatusUpdate) onStatusUpdate("Ses durumu: Dosya açılamadı, yapay ses kullanılıyor");
+            speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
           }
         };
 
         player.play().catch(() => {
-          if (onStatusUpdate) onStatusUpdate("Ses durumu: Sesli okuma kullanılıyor");
-          speakTextWithSpeechSynthesis(fallbackText);
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses kullanılıyor");
+          speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
         });
       } else {
-        if (onStatusUpdate) onStatusUpdate("Ses durumu: Harici ses dosyası eklenmemiş (sesli okuma aktif)");
-        speakTextWithSpeechSynthesis(fallbackText);
+        if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses okuma hazırlanıyor...");
+        speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
       }
     }
 
-    function playAudioPlaylist(urls, fallbackText, onStatusUpdate) {
+    function playAudioPlaylist(urls, fallbackSegments, onStatusUpdate) {
       stopAllAudio();
       const validUrls = (Array.isArray(urls) ? urls : []).map(u => (u || "").trim()).filter(Boolean);
 
       if (!validUrls.length) {
-        playExternalOrSpeech("", fallbackText, onStatusUpdate);
+        playExternalOrSpeech("", fallbackSegments, onStatusUpdate);
         return;
       }
 
@@ -1654,8 +1744,8 @@
         };
 
         player.play().catch(() => {
-          if (onStatusUpdate) onStatusUpdate("Ses durumu: Sesli okuma kullanılıyor");
-          speakTextWithSpeechSynthesis(fallbackText);
+          if (onStatusUpdate) onStatusUpdate("Ses durumu: Yapay ses kullanılıyor");
+          speakSegmentsWithSpeechSynthesis(fallbackSegments, onStatusUpdate);
         });
       }
 
@@ -1696,7 +1786,7 @@
 
         const btn = document.createElement("button");
         btn.className = "concept-chip" + (item.id === selectedConceptId ? " selected" : "");
-        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : ""}</span>`;
+        btn.innerHTML = `<strong>${item.title}</strong><span>${item.tag}${hasAudio ? " • 🎵 Sesli" : " • 🗣️ Yapay Ses"}</span>`;
         btn.onclick = () => {
           selectedConceptId = item.id;
           renderConceptCards();
@@ -1722,22 +1812,27 @@
           `Ses durumu: Harici ses dosyası bağlı (${singleUrl})`;
       } else {
         document.getElementById("conceptAudioStatus").textContent =
-          "Ses durumu: Harici ses dosyası tanımlanmadı (sesli okuma yedeği hazır)";
+          "Ses durumu: Yapay sesli okuma aktif (hız ve duraklama ayarlı)";
       }
     }
 
     function speakSelectedConcept() {
       const active = CONCEPT_CARDS.find(c => c.id === selectedConceptId) || CONCEPT_CARDS[0];
-      const fallbackText = `${active.title}. ${active.phrase}. ${active.description}`;
+      const spokenPhrase = active.speech_phrase || active.phrase;
+      const fallbackSegments = [
+        active.title,
+        spokenPhrase,
+        active.description
+      ];
       const onStatus = msg => {
         const el = document.getElementById("conceptAudioStatus");
         if (el) el.textContent = msg;
       };
 
       if (Array.isArray(active.audio_urls) && active.audio_urls.some(u => (u || "").trim())) {
-        playAudioPlaylist(active.audio_urls, fallbackText, onStatus);
+        playAudioPlaylist(active.audio_urls, fallbackSegments, onStatus);
       } else {
-        playExternalOrSpeech(active.audio_url, fallbackText, onStatus);
+        playExternalOrSpeech(active.audio_url, fallbackSegments, onStatus);
       }
     }
 
@@ -1839,6 +1934,13 @@
     }
 
     async function initApp() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
       const [dbLessons, dbPuzzles, dbQuestions] = await Promise.all([
         safeQuery(() => supabaseClient.from("lessons").select("*").order("step_order", { ascending: true })),
         safeQuery(() => supabaseClient.from("puzzles").select("*").eq("is_active", true)),
@@ -2454,7 +2556,12 @@
         ? (currentStep.male_audio_url || currentStep.audio_url || "")
         : (currentStep.female_audio_url || currentStep.audio_url || "");
 
-      playExternalOrSpeech(stepAudioUrl, `${title}. ${desc} ${note} Dikkat: ${attention}`);
+      playExternalOrSpeech(stepAudioUrl, [
+        title,
+        desc,
+        note,
+        `Dikkat: ${attention}`
+      ]);
     }
 
     function toggleFullscreen() {
