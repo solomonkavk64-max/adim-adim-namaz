@@ -30,6 +30,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      font-size: 17px;
     }
 
     .hidden {
@@ -39,33 +40,33 @@
     .topbar {
       background: var(--primary);
       color: #fff;
-      padding: 14px 24px;
+      padding: 16px 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-icon {
-      font-size: 2.2rem;
+      font-size: 2.5rem;
     }
 
     .brand h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 800;
     }
 
     .subtitle {
-      font-size: 0.85rem;
-      opacity: 0.9;
+      font-size: 0.95rem;
+      opacity: 0.92;
     }
 
     .controls {
@@ -87,10 +88,10 @@
       border: none;
       background: transparent;
       color: #fff;
-      padding: 10px 16px;
+      padding: 12px 19px;
       border-radius: 9px;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -102,56 +103,94 @@
     }
 
     .puzzle-tab {
-      background: rgba(217, 119, 6, 0.35);
+      background: rgba(217, 119, 6, 0.38);
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .main-content {
-      max-width: 1320px;
-      margin: 24px auto;
-      padding: 0 20px;
+      max-width: 1520px;
+      margin: 30px auto;
+      padding: 0 32px;
     }
 
     .loader {
       text-align: center;
-      font-size: 1.4rem;
-      padding: 60px;
+      font-size: 1.5rem;
+      padding: 68px;
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .student-banner {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
+    }
+
+    .student-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .stat-pill.gold {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
     }
 
     .progress-bar-wrap {
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .progress-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-weight: 700;
+      font-size: 1.1rem;
     }
 
     .badge {
       background: #ccfbf1;
       color: var(--primary-dark);
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 15px;
       background: #d1fae5;
       border-radius: 999px;
       overflow: hidden;
@@ -165,12 +204,12 @@
 
     .lesson-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 24px;
+      grid-template-columns: 1.12fr 1.2fr;
+      gap: 30px;
       align-items: stretch;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 940px) {
       .lesson-grid {
         grid-template-columns: 1fr;
       }
@@ -178,9 +217,9 @@
 
     .visual-card, .info-card {
       background: var(--card);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
       border: 1px solid #e2e8f0;
       display: flex;
       flex-direction: column;
@@ -190,10 +229,11 @@
       align-self: flex-start;
       background: #e0f2fe;
       color: #0369a1;
-      padding: 6px 14px;
-      border-radius: 10px;
+      padding: 8px 18px;
+      border-radius: 11px;
       font-weight: 700;
-      margin-bottom: 16px;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
     }
 
     .gender-ribbon.female {
@@ -203,28 +243,28 @@
 
     .illustration-box {
       flex: 1;
-      min-height: 320px;
+      min-height: 430px;
       background: #f8fafc;
       border: 2px dashed #cbd5e1;
-      border-radius: 16px;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
       overflow: hidden;
     }
 
     .illustration-box img {
       max-width: 100%;
-      max-height: 360px;
+      max-height: 480px;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
     .placeholder-emoji {
-      font-size: 5rem;
+      font-size: 5.5rem;
       margin-bottom: 12px;
     }
 
@@ -232,12 +272,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .title-row h2 {
-      font-size: 1.8rem;
+      font-size: 2.05rem;
       color: var(--primary-dark);
     }
 
@@ -245,60 +285,84 @@
       background: #fef3c7;
       color: #b45309;
       border: 1px solid #fcd34d;
-      padding: 10px 16px;
+      padding: 12px 20px;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .lesson-desc {
-      font-size: 1.25rem;
-      line-height: 1.6;
-      margin-bottom: 20px;
+      font-size: 1.35rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
     }
 
     .gender-note-box {
       background: #f1f5f9;
       border-left: 5px solid #0284c7;
-      padding: 14px 18px;
-      border-radius: 10px;
-      font-size: 1.1rem;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 1.15rem;
       margin-bottom: 16px;
     }
 
     .attention-box {
       background: #fffbeb;
       border: 2px solid #f59e0b;
-      padding: 16px 18px;
+      padding: 17px 20px;
       border-radius: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .attention-header {
       font-weight: 800;
       color: #b45309;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       margin-bottom: 6px;
     }
 
     .attention-box p {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: #78350f;
+      line-height: 1.5;
+    }
+
+    .grade4-box {
+      background: #ecfeff;
+      border: 2px solid #06b6d4;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .grade4-header {
+      font-weight: 800;
+      color: #0e7490;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .grade4-box p {
+      font-size: 1.1rem;
+      color: #164e63;
+      line-height: 1.55;
     }
 
     .nav-actions {
       margin-top: auto;
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
-      padding: 14px 24px;
+      padding: 16px 28px;
       border-radius: 14px;
       border: none;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, background 0.2s;
@@ -322,11 +386,20 @@
       color: #334155;
     }
 
+    .nav-btn.puzzle-cta {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .nav-btn.puzzle-cta:hover {
+      background: #b45309;
+    }
+
     .quiz-container {
-      max-width: 840px;
+      max-width: 960px;
       margin: 0 auto;
       background: #fff;
-      padding: 32px;
+      padding: 38px;
       border-radius: 24px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
@@ -335,10 +408,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       font-weight: 700;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .quiz-badge {
@@ -347,9 +420,9 @@
     }
 
     .quiz-question {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       margin-bottom: 24px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .options-list {
@@ -361,8 +434,8 @@
 
     .option-btn {
       text-align: left;
-      padding: 18px 22px;
-      font-size: 1.2rem;
+      padding: 19px 24px;
+      font-size: 1.25rem;
       font-weight: 600;
       background: #f8fafc;
       border: 2px solid #cbd5e1;
@@ -389,9 +462,9 @@
     }
 
     .quiz-feedback {
-      padding: 16px;
+      padding: 16px 20px;
       border-radius: 12px;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
       margin-bottom: 20px;
     }
@@ -417,9 +490,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .puzzle-header h2 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
     }
 
     .puzzle-actions {
@@ -430,11 +509,11 @@
     }
 
     .puzzle-select {
-      padding: 12px 16px;
+      padding: 14px 20px;
       border-radius: 12px;
       border: 2px solid var(--primary);
       background: #fff;
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--primary-dark);
       cursor: pointer;
@@ -442,12 +521,14 @@
 
     .puzzle-layout {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 32px;
+      align-items: center;
+      max-width: 1480px;
+      margin: 0 auto;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1080px) {
       .puzzle-layout {
         grid-template-columns: 1fr;
       }
@@ -455,17 +536,18 @@
 
     .puzzle-board-wrapper {
       background: #fff;
-      padding: 16px;
-      border-radius: 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      padding: 22px;
+      border-radius: 26px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
       border: 1px solid #e2e8f0;
     }
 
     .puzzle-board {
       position: relative;
       width: 100%;
+      min-height: 510px;
       aspect-ratio: 16 / 10;
-      border-radius: 14px;
+      border-radius: 16px;
       background-size: cover;
       background-position: center;
       background-color: #cbd5e1;
@@ -500,35 +582,35 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       font-weight: 800;
-      font-size: 1rem;
-      padding: 8px;
+      font-size: 1.15rem;
+      padding: 12px;
     }
 
     .board-cell.locked-cell small {
-      font-size: 0.75rem;
-      opacity: 0.88;
-      margin-top: 3px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 4px;
       font-weight: 600;
     }
 
     .board-cell.drop-cell {
-      background: rgba(254, 243, 199, 0.86);
+      background: rgba(254, 243, 199, 0.88);
       border: 2px dashed var(--accent);
       color: #92400e;
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 8px;
+      font-size: 1.1rem;
+      padding: 12px;
       cursor: pointer;
     }
 
     .board-cell.drop-cell small {
-      font-size: 0.72rem;
-      margin-top: 2px;
+      font-size: 0.82rem;
+      margin-top: 3px;
       color: #b45309;
     }
 
     .board-cell.drag-over {
-      background: rgba(253, 230, 138, 0.95);
+      background: rgba(253, 230, 138, 0.96);
       box-shadow: inset 0 0 0 3px #d97706;
     }
 
@@ -539,13 +621,13 @@
 
     .placed-check-pill {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(22, 163, 74, 0.88);
+      bottom: 10px;
+      right: 10px;
+      background: rgba(22, 163, 74, 0.9);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       pointer-events: none;
     }
@@ -562,35 +644,35 @@
     .puzzle-side-column {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .tray-card, .puzzle-info-panel {
+    .tray-card, .puzzle-info-panel, .class-activity-card {
       background: #fff;
-      padding: 22px;
-      border-radius: 20px;
+      padding: 26px;
+      border-radius: 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
       border: 1px solid #e2e8f0;
     }
 
-    .tray-card h3 {
-      font-size: 1.25rem;
+    .tray-card h3, .class-activity-card h3 {
+      font-size: 1.35rem;
       color: var(--primary-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .tray-desc {
-      font-size: 0.94rem;
+      font-size: 1rem;
       color: var(--muted);
       margin-bottom: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .tray-pieces {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-      gap: 12px;
-      min-height: 92px;
+      grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+      gap: 14px;
+      min-height: 112px;
       align-items: center;
       justify-items: center;
       padding: 4px;
@@ -598,8 +680,8 @@
 
     .tray-piece-card {
       position: relative;
-      width: 128px;
-      height: 86px;
+      width: 148px;
+      height: 100px;
       border-radius: 12px;
       border: 3px solid var(--accent);
       background-size: 300% 200%;
@@ -634,9 +716,9 @@
       left: 6px;
       background: rgba(180, 83, 9, 0.94);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       pointer-events: none;
     }
@@ -647,23 +729,23 @@
       background: #f8fafc;
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
     }
 
     .puzzle-status-toast {
-      margin-top: 10px;
-      font-size: 0.92rem;
+      margin-top: 12px;
+      font-size: 1rem;
       font-weight: 700;
-      min-height: 20px;
+      min-height: 22px;
       color: var(--primary-dark);
     }
 
     .puzzle-info-panel h3 {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       margin-bottom: 10px;
       color: var(--primary-dark);
     }
@@ -671,7 +753,8 @@
     .small-hint {
       color: var(--muted);
       margin: 12px 0 20px;
-      line-height: 1.5;
+      line-height: 1.55;
+      font-size: 1.02rem;
     }
 
     .quick-links {
@@ -691,11 +774,36 @@
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 12px;
+      font-size: 1.1rem;
     }
 
     .puzzle-story {
-      font-size: 1.1rem;
-      line-height: 1.6;
+      font-size: 1.18rem;
+      line-height: 1.65;
+    }
+
+    .order-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .order-chip {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      color: #1e293b;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .order-chip.picked {
+      background: #ccfbf1;
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
   </style>
 </head>
@@ -706,7 +814,7 @@
         <span class="brand-icon">🕌</span>
         <div>
           <h1>Adım Adım Namaz</h1>
-          <p class="subtitle">Sınıf İçi İnteraktif Öğrenme & Yapboz</p>
+          <p class="subtitle">4. Sınıf İnteraktif Öğrenme & Yapboz Tahtası</p>
         </div>
       </div>
 
@@ -731,6 +839,23 @@
     </main>
 
     <main class="main-content hidden" id="lessonView">
+      <div class="student-banner">
+        <div class="student-stats">
+          <span class="stat-pill gold" id="rankBadge">🏅 Rozet: Çırak Kaşif</span>
+          <span class="stat-pill" id="starCounter">⭐ Yıldız Puanı: 0</span>
+        </div>
+        <button class="nav-btn secondary" style="padding: 11px 20px; font-size: 1rem;" onclick="toggleSequenceGame()">
+          🎯 Sınıf Sıralama Oyunu
+        </button>
+      </div>
+
+      <div class="class-activity-card hidden" id="sequenceGameCard" style="margin-bottom: 24px;">
+        <h3>🎯 4. Sınıf Hızlı Sıralama Görevi</h3>
+        <p class="tray-desc" id="sequenceGamePrompt">Aşağıdaki ifadeleri doğru sırayla seçerek görevi tamamla!</p>
+        <div class="order-chips" id="sequenceChips"></div>
+        <div class="puzzle-status-toast" id="sequenceFeedback"></div>
+      </div>
+
       <div class="progress-bar-wrap">
         <div class="progress-info">
           <span id="moduleBadge" class="badge">ABDEST REHBERİ</span>
@@ -762,6 +887,11 @@
           <div class="attention-box">
             <div class="attention-header">⚠️ Nelere Dikkat Etmeliyiz?</div>
             <p id="attentionNoteText">Dikkat edilecek nokta...</p>
+          </div>
+
+          <div class="grade4-box">
+            <div class="grade4-header">💡 Bunu Biliyor Muydun? (4. Sınıf Köşesi)</div>
+            <p id="grade4FunFactText">Düşünme ve merak notu...</p>
           </div>
 
           <div class="nav-actions">
@@ -863,8 +993,43 @@
         attention_note: "Parmak aralarının ve varsa yüzük altlarının kuru kalmamasına dikkat edelim!",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-erkek.jpg.jpeg",
         female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-kiz.jpg.jpeg"
+      },
+      {
+        module: "namaz",
+        step_order: 1,
+        title: "İftitah Tekbiri ve Kıyam",
+        description: "Kıbleye dönüp 'Allahu Ekber' diyerek namaza başlarız ve ayakta kıyamda dururuz.",
+        male_note: "Başparmaklar kulak yumuşağı hizasına kaldırılır, sonra eller bağlanır.",
+        female_note: "Eller omuz/göğüs hizasında usulca kaldırılır ve bağlanır.",
+        attention_note: "Gözlerimiz secde edeceğimiz yere bakar, acele etmeden sakin dururuz.",
+        male_image_url: "",
+        female_image_url: ""
       }
     ];
+
+    const GRADE4_FUN_FACTS = {
+      abdest: [
+        "Suyu az ve özenli kullanmak, doğadaki su kaynaklarını korumamıza da katkı sağlar. Sence sınıfımızda suyu korumanın başka yolları nelerdir?",
+        "Abdest alırken sağ taraftan başlamak düzenli ve dikkatli davranmamıza yardımcı olur.",
+        "Temizlik hem bedenimizi ferahlatır hem de ibadete zihnimizi hazırlar."
+      ],
+      namaz: [
+        "Dünyanın neresinde olursak olalım Müslümanların kıblesi Mekke'deki Kâbe'dir.",
+        "Rükû ve secdede acele etmeden sakin durmak (ta'dîl-i erkân) namazın huşusunu artırır.",
+        "Namaz bitimindeki selam ve dualar, çevremize esenlik ve iyilik dilememizi hatırlatır."
+      ]
+    };
+
+    const SEQUENCE_CHALLENGES = {
+      abdest: {
+        prompt: "Abdest adımlarını baştan sona sırayla seç:",
+        items: ["Niyet ve Eller", "Ağız ve Burun", "Yüz ve Kollar", "Baş Meshi ve Ayaklar"]
+      },
+      namaz: {
+        prompt: "Namaz duruşlarını baştan sona sırayla seç:",
+        items: ["İftitah Tekbiri", "Kıyam ve Kıraat", "Rükû", "Secde ve Selam"]
+      }
+    };
 
     const FALLBACK_NINE_PUZZLES = [
       {
@@ -1038,27 +1203,113 @@
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
 
+    let starPoints = 0;
+    try {
+      starPoints = Number(localStorage.getItem("studentStarPointsV1") || "0") || 0;
+    } catch (_) {
+      starPoints = 0;
+    }
+
     let puzzleProgressMap = {};
     try {
-      puzzleProgressMap = JSON.parse(localStorage.getItem("puzzleProgressMapV3") || "{}") || {};
+      puzzleProgressMap = JSON.parse(localStorage.getItem("puzzleProgressMapV4") || "{}") || {};
     } catch (_) {
       puzzleProgressMap = {};
     }
 
     let draggedPieceIndex = null;
     let selectedPieceIndex = null;
+    let pickedOrder = [];
+
+    function getQuestionKey(q, idx) {
+      return `${q.module || "genel"}::${q.question_text || idx}`;
+    }
+
+    function addStars(pts) {
+      starPoints += pts;
+      try {
+        localStorage.setItem("studentStarPointsV1", String(starPoints));
+      } catch (_) {}
+      updateStudentBanner();
+    }
+
+    function updateStudentBanner() {
+      document.getElementById("starCounter").textContent = `⭐ Yıldız Puanı: ${starPoints}`;
+      const rankEl = document.getElementById("rankBadge");
+      if (starPoints >= 90) {
+        rankEl.textContent = "🏅 Rozet: Mimar Kaşif";
+      } else if (starPoints >= 40) {
+        rankEl.textContent = "🏅 Rozet: Bilge Öğrenci";
+      } else {
+        rankEl.textContent = "🏅 Rozet: Çırak Kaşif";
+      }
+    }
+
+    function toggleSequenceGame() {
+      const card = document.getElementById("sequenceGameCard");
+      card.classList.toggle("hidden");
+      if (!card.classList.contains("hidden")) {
+        resetSequenceGame();
+      }
+    }
+
+    function resetSequenceGame() {
+      pickedOrder = [];
+      const challenge = SEQUENCE_CHALLENGES[currentModule] || SEQUENCE_CHALLENGES.abdest;
+      document.getElementById("sequenceGamePrompt").textContent = challenge.prompt;
+      document.getElementById("sequenceFeedback").textContent = "";
+
+      const shuffled = [...challenge.items].sort(() => Math.random() - 0.5);
+      const chipsWrap = document.getElementById("sequenceChips");
+      chipsWrap.innerHTML = "";
+
+      shuffled.forEach(label => {
+        const btn = document.createElement("button");
+        btn.className = "order-chip";
+        btn.textContent = label;
+        btn.onclick = () => handleOrderPick(label, btn);
+        chipsWrap.appendChild(btn);
+      });
+    }
+
+    function handleOrderPick(label, btn) {
+      if (btn.classList.contains("picked")) return;
+      const challenge = SEQUENCE_CHALLENGES[currentModule] || SEQUENCE_CHALLENGES.abdest;
+      const expectedLabel = challenge.items[pickedOrder.length];
+      const fb = document.getElementById("sequenceFeedback");
+
+      if (label === expectedLabel) {
+        pickedOrder.push(label);
+        btn.classList.add("picked");
+        btn.textContent = `${pickedOrder.length}. ${label}`;
+        if (pickedOrder.length === challenge.items.length) {
+          addStars(15);
+          fb.style.color = "#15803d";
+          fb.textContent = "🎉 Harika sıralama! +15 Yıldız Puanı kazandınız!";
+        } else {
+          fb.style.color = "#0f766e";
+          fb.textContent = `✅ Doğru (${pickedOrder.length}/${challenge.items.length}) — sıradaki adımı seç.`;
+        }
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = "💡 Bu adım şu anki sıraya uymadı; baştan veya kalan adımlardan doğru olanı dene!";
+      }
+    }
 
     function getPuzzleState(puzzleId) {
       const key = String(puzzleId || (activePuzzle && activePuzzle.id) || "default");
       if (!puzzleProgressMap[key]) {
-        puzzleProgressMap[key] = { unlocked: [], placed: [] };
+        puzzleProgressMap[key] = { unlocked: [], placed: [], answered: [] };
+      }
+      if (!Array.isArray(puzzleProgressMap[key].answered)) {
+        puzzleProgressMap[key].answered = [];
       }
       return puzzleProgressMap[key];
     }
 
     function savePuzzleProgressMap() {
       try {
-        localStorage.setItem("puzzleProgressMapV3", JSON.stringify(puzzleProgressMap));
+        localStorage.setItem("puzzleProgressMapV4", JSON.stringify(puzzleProgressMap));
       } catch (_) {}
     }
 
@@ -1111,6 +1362,7 @@
       allQuestions = dbQuestions;
 
       renderPuzzleSelector();
+      updateStudentBanner();
       document.getElementById("loadingState").classList.add("hidden");
       showOnlyView("lessonView");
       updatePuzzleCounters();
@@ -1150,6 +1402,9 @@
       document.getElementById("btnViewPuzzle").classList.remove("active");
 
       showOnlyView("lessonView");
+      if (!document.getElementById("sequenceGameCard").classList.contains("hidden")) {
+        resetSequenceGame();
+      }
       renderLesson();
     }
 
@@ -1187,6 +1442,10 @@
       document.getElementById("lessonDesc").textContent = step.description || "";
       document.getElementById("attentionNoteText").textContent = step.attention_note || "";
 
+      const funFactList = GRADE4_FUN_FACTS[currentModule] || GRADE4_FUN_FACTS.abdest;
+      document.getElementById("grade4FunFactText").textContent =
+        funFactList[currentStepIndex % funFactList.length];
+
       const ribbon = document.getElementById("genderRibbon");
       const noteText = document.getElementById("genderNoteText");
       const illBox = document.getElementById("illustrationBox");
@@ -1219,11 +1478,11 @@
       document.getElementById("btnPrevStep").disabled = currentStepIndex === 0;
       const nextBtn = document.getElementById("btnNextStep");
       if (currentStepIndex === total - 1) {
-        nextBtn.textContent = "🎯 Bu Yapının Sorularına Geç!";
-        nextBtn.style.background = "#d97706";
+        nextBtn.textContent = "🧩 Yapboz Kısmına Geç";
+        nextBtn.className = "nav-btn puzzle-cta";
       } else {
         nextBtn.textContent = "Sonraki Adım ➡️";
-        nextBtn.style.background = "";
+        nextBtn.className = "nav-btn primary";
       }
     }
 
@@ -1240,7 +1499,7 @@
         currentStepIndex++;
         renderLesson();
       } else {
-        startQuizForActivePuzzle(currentModule);
+        showPuzzleBoard();
       }
     }
 
@@ -1280,8 +1539,21 @@
     }
 
     function startQuizForActivePuzzle(preferredMod = null) {
-      currentQuizQueue = buildSixQuestionsForActivePuzzle(preferredMod);
-      currentQuizIndex = 0;
+      const state = getPuzzleState(activePuzzle && activePuzzle.id);
+      const queue = buildSixQuestionsForActivePuzzle(preferredMod);
+
+      const firstUnsolvedIdx = queue.findIndex(
+        (q, idx) => !state.answered.includes(getQuestionKey(q, idx))
+      );
+
+      if (firstUnsolvedIdx === -1) {
+        showPuzzleBoard();
+        setPuzzleToast("🎉 Bu yapbozun tüm soruları zaten çözüldü! Açılan parçaları yerine yerleştirebilirsin.");
+        return;
+      }
+
+      currentQuizQueue = queue;
+      currentQuizIndex = firstUnsolvedIdx;
 
       showOnlyView("quizView");
       renderQuestion();
@@ -1334,27 +1606,40 @@
       const allBtns = document.querySelectorAll(".option-btn");
       const feedback = document.getElementById("quizFeedback");
       const state = getPuzzleState(activePuzzle && activePuzzle.id);
+      const qKey = getQuestionKey(q, currentQuizIndex);
 
       if (selectedIndex === Number(q.correct_index)) {
         allBtns.forEach(b => (b.disabled = true));
         clickedBtn.classList.add("correct");
 
-        const newlyUnlocked = pickNextPieceToUnlock(state, q.piece_index);
-        if (newlyUnlocked !== null) {
-          state.unlocked.push(newlyUnlocked);
-          savePuzzleProgressMap();
-          updatePuzzleCounters();
-          feedback.className = "quiz-feedback success";
-          feedback.textContent = `🎉 Harika! Doğru cevap! Parça #${newlyUnlocked + 1} açıldı; yapboz ekranında tutup yerine yapıştırabilirsin!`;
+        const alreadySolved = state.answered.includes(qKey);
+        if (!alreadySolved) {
+          state.answered.push(qKey);
+          addStars(10);
+          const newlyUnlocked = pickNextPieceToUnlock(state, q.piece_index);
+          if (newlyUnlocked !== null) {
+            state.unlocked.push(newlyUnlocked);
+            savePuzzleProgressMap();
+            updatePuzzleCounters();
+            feedback.className = "quiz-feedback success";
+            feedback.textContent = `🎉 Harika! +10 Yıldız! Parça #${newlyUnlocked + 1} açıldı; yapboz ekranında tutup yerine yapıştırabilirsin!`;
+          } else {
+            savePuzzleProgressMap();
+            updatePuzzleCounters();
+            feedback.className = "quiz-feedback success";
+            feedback.textContent = "🎉 Harika! +10 Yıldız! Bu yapbozun tüm parçaları açıldı.";
+          }
         } else {
           feedback.className = "quiz-feedback success";
-          feedback.textContent = "🎉 Harika! Doğru cevap! Bu yapbozun tüm parçaları açıldı.";
+          feedback.textContent = "✅ Bu soruyu daha önce doğru yanıtlamıştın; yeni soruya geçebilirsin.";
         }
         feedback.classList.remove("hidden");
 
+        const hasNextUnsolved = currentQuizQueue.some(
+          (item, idx) => idx > currentQuizIndex && !state.answered.includes(getQuestionKey(item, idx))
+        );
         const nextQBtn = document.getElementById("btnNextQuestion");
-        nextQBtn.textContent =
-          currentQuizIndex < currentQuizQueue.length - 1 ? "Sonraki Soru ➡️" : "🧩 Yapboza Geç ve Yerleştir!";
+        nextQBtn.textContent = hasNextUnsolved ? "Sonraki Soru ➡️" : "🧩 Yapboza Geç ve Yerleştir!";
         nextQBtn.classList.remove("hidden");
       } else {
         clickedBtn.classList.add("wrong");
@@ -1366,8 +1651,13 @@
     }
 
     function nextQuestion() {
-      if (currentQuizIndex < currentQuizQueue.length - 1) {
-        currentQuizIndex++;
+      const state = getPuzzleState(activePuzzle && activePuzzle.id);
+      const nextIdx = currentQuizQueue.findIndex(
+        (item, idx) => idx > currentQuizIndex && !state.answered.includes(getQuestionKey(item, idx))
+      );
+
+      if (nextIdx !== -1) {
+        currentQuizIndex = nextIdx;
         renderQuestion();
       } else {
         showPuzzleBoard();
@@ -1398,17 +1688,11 @@
       svg.setAttribute("viewBox", `0 0 ${cols * 100} ${rows * 100}`);
 
       const tab = 11;
-      const hDirs = [
-        [1, -1, 1]
-      ];
-      const vDirs = [
-        [-1, 1],
-        [1, -1]
-      ];
+      const hDirs = [[1, -1, 1]];
+      const vDirs = [[-1, 1], [1, -1]];
 
       let paths = "";
 
-      // Yatay iç çizgi (row = 1)
       for (let c = 0; c < cols; c++) {
         const x1 = c * 100;
         const x2 = (c + 1) * 100;
@@ -1421,7 +1705,6 @@
         paths += `<path d="M ${x1} ${y} L ${a1} ${y} C ${a1 + 6} ${y}, ${a1 + 8} ${tipY}, ${midX} ${tipY} C ${a2 - 8} ${tipY}, ${a2 - 6} ${y}, ${a2} ${y} L ${x2} ${y}" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" />`;
       }
 
-      // Dikey iç çizgiler (col = 1 ve col = 2)
       for (let c = 1; c < cols; c++) {
         const x = c * 100;
         for (let r = 0; r < rows; r++) {
@@ -1454,10 +1737,11 @@
           state.placed.push(pIdx);
           savePuzzleProgressMap();
           updatePuzzleCounters();
+          addStars(5);
         }
         selectedPieceIndex = null;
         draggedPieceIndex = null;
-        setPuzzleToast(`✅ Parça #${pIdx + 1} yerine yerleştirildi, görselin bu kısmı açıldı!`);
+        setPuzzleToast(`✅ Parça #${pIdx + 1} yerine yerleştirildi (+5 Yıldız), görselin bu kısmı açıldı!`);
         renderPuzzleBoardContent();
       } else {
         selectedPieceIndex = null;
@@ -1565,7 +1849,6 @@
         const cell = document.createElement("div");
 
         if (isPlaced) {
-          // Yerleştirildiğinde kapak tamamen kalkar ve arka plandaki cami görseli doğrudan görünür
           cell.className = "board-cell placed-cell";
           cell.innerHTML = `<span class="placed-check-pill">#${i + 1} ✓</span>`;
         } else if (isUnlocked) {
@@ -1622,7 +1905,7 @@
 
     function resetPuzzleProgress() {
       const key = String((activePuzzle && activePuzzle.id) || "default");
-      puzzleProgressMap[key] = { unlocked: [], placed: [] };
+      puzzleProgressMap[key] = { unlocked: [], placed: [], answered: [] };
       selectedPieceIndex = null;
       draggedPieceIndex = null;
       savePuzzleProgressMap();
