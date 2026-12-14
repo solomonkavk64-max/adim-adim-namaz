@@ -1664,6 +1664,15 @@
     let draggedPieceIndex = null;
     let selectedPieceIndex = null;
 
+    function getFallbackLessonForStep(step) {
+      if (!step) return null;
+      return FALLBACK_LESSONS.find(
+        f => f.module === step.module && Number(f.step_order) === Number(step.step_order)
+      ) || FALLBACK_LESSONS.find(
+        f => f.module === step.module && (f.title || "").trim() === (step.title || "").trim()
+      ) || null;
+    }
+
     function getQuestionKey(q, idx) {
       return `${q.module || "genel"}::${q.question_text || idx}`;
     }
@@ -2117,6 +2126,7 @@
 
       if (currentStepIndex >= steps.length) currentStepIndex = 0;
       const step = steps[currentStepIndex];
+      const fallbackStep = getFallbackLessonForStep(step);
       const total = steps.length;
 
       document.getElementById("moduleBadge").textContent =
@@ -2124,9 +2134,9 @@
       document.getElementById("stepCounter").textContent = `Adım ${currentStepIndex + 1} / ${total}`;
       document.getElementById("progressFill").style.width = `${((currentStepIndex + 1) / total) * 100}%`;
 
-      document.getElementById("lessonTitle").textContent = step.title || "";
-      document.getElementById("lessonDesc").textContent = step.description || "";
-      document.getElementById("attentionNoteText").textContent = step.attention_note || "";
+      document.getElementById("lessonTitle").textContent = step.title || (fallbackStep && fallbackStep.title) || "";
+      document.getElementById("lessonDesc").textContent = step.description || (fallbackStep && fallbackStep.description) || "";
+      document.getElementById("attentionNoteText").textContent = step.attention_note || (fallbackStep && fallbackStep.attention_note) || "";
 
       const funFactList = GRADE4_FUN_FACTS[currentModule] || GRADE4_FUN_FACTS.abdest;
       document.getElementById("grade4FunFactText").textContent =
@@ -2136,8 +2146,12 @@
       const noteText = document.getElementById("genderNoteText");
       const illBox = document.getElementById("illustrationBox");
 
-      const imgUrl = currentGender === "male" ? step.male_image_url : step.female_image_url;
-      const genderNote = currentGender === "male" ? step.male_note : step.female_note;
+      const imgUrl = currentGender === "male"
+        ? ((step.male_image_url || "").trim() || (fallbackStep && fallbackStep.male_image_url) || "")
+        : ((step.female_image_url || "").trim() || (fallbackStep && fallbackStep.female_image_url) || "");
+      const genderNote = currentGender === "male"
+        ? ((step.male_note || "").trim() || (fallbackStep && fallbackStep.male_note) || "")
+        : ((step.female_note || "").trim() || (fallbackStep && fallbackStep.female_note) || "");
 
       if (currentGender === "male") {
         ribbon.textContent = "👦 Erkek Çocuk Duruşu";
