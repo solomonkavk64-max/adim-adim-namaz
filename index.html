@@ -88,7 +88,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-group {
@@ -103,9 +103,9 @@
       border: none;
       background: transparent;
       color: #fff;
-      padding: 12px 19px;
+      padding: 11px 17px;
       border-radius: 9px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -148,6 +148,70 @@
       font-weight: 700;
     }
 
+    /* Çizim Katmanı */
+    .board-draw-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 900;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    .board-draw-canvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .board-draw-toolbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .draw-tool-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .draw-tool-btn.active {
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .draw-color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .draw-color-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px #facc15;
+    }
+
     .activity-bar {
       background: var(--card);
       border: 1px solid var(--border-soft);
@@ -169,12 +233,12 @@
     }
 
     .activity-toggle-btn {
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 2px solid #cbd5e1;
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -217,6 +281,183 @@
       color: var(--muted);
       margin-bottom: 14px;
       line-height: 1.5;
+    }
+
+    /* 2 Sütun Kavram Eşleştirme */
+    .two-col-match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 18px;
+      margin: 14px 0 16px;
+    }
+
+    @media (max-width: 780px) {
+      .two-col-match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-header {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .match-item-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      line-height: 1.45;
+    }
+
+    .match-item-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .match-item-btn.selected-term {
+      border-color: var(--accent);
+      background: #fef3c7;
+      color: #92400e;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .match-item-btn.matched-ok {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #14532d;
+      cursor: default;
+    }
+
+    .match-item-btn.wrong-flash {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    /* Görsel Oyunlar */
+    .game-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .game-mode-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .visual-spot-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .visual-spot-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spot-image-frame {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    .spot-image-frame img {
+      max-width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .spot-choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .memory-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .memory-card-btn {
+      height: 158px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: transform 0.18s, border-color 0.2s, background 0.2s;
+      overflow: hidden;
+    }
+
+    .memory-card-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .memory-card-btn.revealed {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .memory-card-btn.matched {
+      background: #dcfce7;
+      border-color: var(--success);
+    }
+
+    .memory-card-btn img {
+      width: 100%;
+      height: 106px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 6px;
     }
 
     .vakit-cards-grid {
@@ -1461,6 +1702,20 @@
   </style>
 </head>
 <body>
+  <canvas id="boardDrawCanvas" class="board-draw-canvas"></canvas>
+
+  <div id="boardDrawToolbar" class="board-draw-toolbar hidden">
+    <button class="draw-tool-btn active" id="toolPen" onclick="setDrawTool('pen')">✏️ Kalem</button>
+    <button class="draw-tool-btn" id="toolMarker" onclick="setDrawTool('marker')">🖍️ Fosforlu</button>
+    <button class="draw-tool-btn" id="toolEraser" onclick="setDrawTool('eraser')">🧽 Silgi</button>
+    <span class="draw-color-dot active" style="background:#dc2626;" onclick="setDrawColor('#dc2626', this)" title="Kırmızı"></span>
+    <span class="draw-color-dot" style="background:#2563eb;" onclick="setDrawColor('#2563eb', this)" title="Mavi"></span>
+    <span class="draw-color-dot" style="background:#16a34a;" onclick="setDrawColor('#16a34a', this)" title="Yeşil"></span>
+    <span class="draw-color-dot" style="background:#f59e0b;" onclick="setDrawColor('#f59e0b', this)" title="Sarı"></span>
+    <button class="draw-tool-btn" onclick="clearDrawCanvas()">🗑️ Temizle</button>
+    <button class="draw-tool-btn" onclick="toggleDrawOverlay()">✖️ Kapat</button>
+  </div>
+
   <div class="app-shell" id="appShell">
     <header class="topbar">
       <div class="brand">
@@ -1483,6 +1738,7 @@
           <button class="gender-btn" id="btnGenderFemale" onclick="setGender('female')">👧 Kız</button>
         </div>
 
+        <button class="icon-btn" id="btnDrawOverlay" onclick="toggleDrawOverlay()" title="Tahta Üzerinde Kalemle İşaretle">✏️ Çizim</button>
         <button class="icon-btn" id="btnPaperTheme" onclick="togglePaperTheme()" title="Göz Yormayan Krem / Kağıt Tema">🕯️ Krem Tema</button>
         <button class="icon-btn" id="btnPresentationMode" onclick="togglePresentationMode()" title="Öğretmen / Ebeveyn Tek Tuş Sunum Modu">📺 Sunum Modu</button>
         <button class="icon-btn" onclick="toggleFullscreen()" title="Akıllı Tahta Tam Ekran">⛶ Tahta Modu</button>
@@ -1495,13 +1751,19 @@
 
     <main class="main-content hidden" id="lessonView">
       <div class="activity-bar">
-        <span class="badge">✨ Keşif Etkinlikleri</span>
+        <span class="badge">✨ Sınıf Etkinlikleri & Oyunlar</span>
         <div class="activity-buttons">
           <button class="activity-toggle-btn" id="btnToggleVakits" onclick="toggleActivityPanel('vakits')">
             🕰️ Namaz Vakitleri & Rekatlar
           </button>
           <button class="activity-toggle-btn" id="btnToggleConcepts" onclick="toggleActivityPanel('concepts')">
             🔊 Dua, Sure ve Kavram Kartları
+          </button>
+          <button class="activity-toggle-btn" id="btnToggleMatchingPairs" onclick="toggleActivityPanel('matchingPairs')">
+            🔗 Kavram Eşleştir (2 Sütun)
+          </button>
+          <button class="activity-toggle-btn" id="btnToggleGames" onclick="toggleActivityPanel('games')">
+            🎮 Görsel Oyunlar
           </button>
           <button class="activity-toggle-btn" id="btnToggleCloze" onclick="toggleActivityPanel('cloze')">
             ✏️ Eksik Kelime Kartları
@@ -1553,6 +1815,59 @@
 
           <div class="concept-action-btns">
             <button class="speak-btn" onclick="speakSelectedConcept()">🔊 Sesli Oku</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="class-activity-card hidden" id="matchingPairsCard">
+        <h3>🔗 Kelime / Kavram Eşleştirme (2 Sütun)</h3>
+        <p class="tray-desc">Sol sütundan bir kavram seç, ardından sağ sütundan ona karşılık gelen kısa açıklamaya dokun.</p>
+        <div class="two-col-match-grid">
+          <div class="match-col-box">
+            <div class="match-col-header">1. Kavramlar</div>
+            <div id="matchTermsList" class="match-col-box"></div>
+          </div>
+          <div class="match-col-box">
+            <div class="match-col-header">2. Açıklamalar</div>
+            <div id="matchDefsList" class="match-col-box"></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="puzzle-status-toast" id="matchPairsFeedback"></div>
+          <button class="nav-btn secondary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="resetConceptPairsGame()">
+            🔄 Karıştır ve Yeniden Başla
+          </button>
+        </div>
+      </section>
+
+      <section class="class-activity-card hidden" id="gamesCard">
+        <h3>🎮 Namaz & Abdest Görsel Oyunları</h3>
+        <p class="tray-desc">Seçili karaktere (👦 Erkek / 👧 Kız) göre görsellerle iki farklı sınıf oyununu oynayabilirsin.</p>
+        <div class="game-mode-tabs">
+          <button class="game-mode-btn active" id="btnGameSpot" onclick="switchVisualGame('spot')">👁️ Görselden Adımı Bul</button>
+          <button class="game-mode-btn" id="btnGameMemory" onclick="switchVisualGame('memory')">🃏 Görsel Hafıza Kartları</button>
+        </div>
+
+        <div id="visualSpotArea">
+          <div class="visual-spot-layout">
+            <div class="spot-image-frame" id="spotImageFrame"></div>
+            <div class="spot-choices-list" id="spotChoicesList"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="puzzle-status-toast" id="spotGameFeedback"></div>
+            <button class="nav-btn primary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="nextVisualSpotRound()">
+              ➡️ Sonraki Görsel
+            </button>
+          </div>
+        </div>
+
+        <div id="visualMemoryArea" class="hidden">
+          <div class="memory-cards-grid" id="memoryCardsGrid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div class="puzzle-status-toast" id="memoryGameFeedback"></div>
+            <button class="nav-btn secondary" style="padding: 10px 18px; font-size: 0.98rem;" onclick="initMemoryGame()">
+              🔄 Kartları Yeniden Dağıt
+            </button>
           </div>
         </div>
       </section>
@@ -1741,7 +2056,7 @@
         female_note: "Başörtüsü ve namaz kıyafetiyle ayakta kıbleye dönük sakin durulur.",
         attention_note: "Ayakkabı olmadan temiz bir seccade üzerinde kıble yönüne dikkat edelim.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kibleerkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kiblekiz.jpeg"
       },
       {
         module: "namaz",
@@ -1752,7 +2067,7 @@
         female_note: "Eller omuz/göğüs hizasında usulca kaldırılır ve bağlanır.",
         attention_note: "Gözlerimiz secde edeceğimiz yere bakar, acele etmeden sakin dururuz.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirierkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirikiz.jpeg"
       },
       {
         module: "namaz",
@@ -1763,7 +2078,7 @@
         female_note: "Eller dizlere nazikçe yerleştirilir ve rükûda sakin beklenir.",
         attention_note: "Rükûda en az üç kez 'Sübhâne rabbiyel'azîm' diyerek sakin durmaya özen gösterelim.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukuerkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukukiz.jpeg"
       },
       {
         module: "namaz",
@@ -1774,7 +2089,7 @@
         female_note: "Doğrulduktan sonra kısa süre sakin ve dik durulur.",
         attention_note: "Rükûdan doğrulurken tam dik durmadan doğrudan secdeye inmeyelim.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmeerkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmekiz.jpeg"
       },
       {
         module: "namaz",
@@ -1785,7 +2100,7 @@
         female_note: "Secdede başörtüsü ve kıyafet düzenli tutulur, sakin durulur.",
         attention_note: "Alın ve burnun birlikte seccadeye temas etmesine dikkat edelim.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdeerkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdekiz.jpeg"
       },
       {
         module: "namaz",
@@ -1796,7 +2111,7 @@
         female_note: "Oturuşta sakin ve düzenli durularak namaz duaları okunur.",
         attention_note: "Son oturuşta Ettehiyyâtü, Salli-Bârik ve Rabbenâ dualarını sırasıyla okuyalım.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/celsevesonoturuserkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/celsekiz.jpeg"
       },
       {
         module: "namaz",
@@ -1807,7 +2122,40 @@
         female_note: "Sağa ve sola usulca dönerek selam verilir.",
         attention_note: "Selam verirken acele etmeyelim, her iki yönde de selamı net söyleyelim.",
         male_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamerkek.jpeg",
-        female_image_url: ""
+        female_image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamkiz.jpeg"
+      }
+    ];
+
+    const CONCEPT_MATCH_PAIRS = [
+      {
+        id: "mazmaza",
+        term: "Mazmaza",
+        definition: "Abdestte ağza sağ elle su verip çalkalama işlemidir."
+      },
+      {
+        id: "istinsak",
+        term: "İstinşak",
+        definition: "Abdestte burna sağ elle su çekip sol elle temizleme işlemidir."
+      },
+      {
+        id: "kible",
+        term: "Kıble",
+        definition: "Namaz kılarken yöneldiğimiz Mekke'deki Kâbe yönüdür."
+      },
+      {
+        id: "kavme",
+        term: "Kavme",
+        definition: "Rükûdan doğrulup ayakta sakin ve dik durduğumuz aşamadır."
+      },
+      {
+        id: "celse",
+        term: "Celse",
+        definition: "İki secde arasında kısa süre yapılan ara oturuştur."
+      },
+      {
+        id: "tadil-i-erkan",
+        term: "Ta'dîl-i Erkân",
+        definition: "Namaz duruşlarında acele etmeden, sakin ve tam durmaktır."
       }
     ];
 
@@ -1825,65 +2173,17 @@
     };
 
     const NAMAZ_VAKITLERI = [
-      {
-        id: "sabah",
-        name: "Sabah",
-        icon: "🌅",
-        sunnet: 2,
-        farz: 2,
-        vitir: 0,
-        parts: ["Sabahın Sünneti (2)", "Sabahın Farzı (2)"]
-      },
-      {
-        id: "ogle",
-        name: "Öğle",
-        icon: "☀️",
-        sunnet: "4 + 2",
-        farz: 4,
-        vitir: 0,
-        parts: ["İlk Sünnet (4)", "Öğlenin Farzı (4)", "Son Sünnet (2)"]
-      },
-      {
-        id: "ikindi",
-        name: "İkindi",
-        icon: "🌤️",
-        sunnet: 4,
-        farz: 4,
-        vitir: 0,
-        parts: ["İkindinin Sünneti (4)", "İkindinin Farzı (4)"]
-      },
-      {
-        id: "aksam",
-        name: "Akşam",
-        icon: "🌇",
-        sunnet: 2,
-        farz: 3,
-        vitir: 0,
-        parts: ["Akşamın Farzı (3)", "Akşamın Sünneti (2)"]
-      },
-      {
-        id: "yatsi",
-        name: "Yatsı",
-        icon: "🌙",
-        sunnet: "4 + 2",
-        farz: 4,
-        vitir: 3,
-        parts: ["İlk Sünnet (4)", "Yatsının Farzı (4)", "Son Sünnet (2)", "Vitir Namazı (3)"]
-      }
+      { id: "sabah", name: "Sabah", icon: "🌅", sunnet: 2, farz: 2, vitir: 0, parts: ["Sabahın Sünneti (2)", "Sabahın Farzı (2)"] },
+      { id: "ogle", name: "Öğle", icon: "☀️", sunnet: "4 + 2", farz: 4, vitir: 0, parts: ["İlk Sünnet (4)", "Öğlenin Farzı (4)", "Son Sünnet (2)"] },
+      { id: "ikindi", name: "İkindi", icon: "🌤️", sunnet: 4, farz: 4, vitir: 0, parts: ["İkindinin Sünneti (4)", "İkindinin Farzı (4)"] },
+      { id: "aksam", name: "Akşam", icon: "🌇", sunnet: 2, farz: 3, vitir: 0, parts: ["Akşamın Farzı (3)", "Akşamın Sünneti (2)"] },
+      { id: "yatsi", name: "Yatsı", icon: "🌙", sunnet: "4 + 2", farz: 4, vitir: 3, parts: ["İlk Sünnet (4)", "Yatsının Farzı (4)", "Son Sünnet (2)", "Vitir Namazı (3)"] }
     ];
 
     const ALL_VAKIT_PART_CHOICES = [
-      "Sabahın Sünneti (2)",
-      "Sabahın Farzı (2)",
-      "İlk Sünnet (4)",
-      "Öğlenin Farzı (4)",
-      "İkindinin Sünneti (4)",
-      "İkindinin Farzı (4)",
-      "Akşamın Farzı (3)",
-      "Akşamın Sünneti (2)",
-      "Yatsının Farzı (4)",
-      "Son Sünnet (2)",
-      "Vitir Namazı (3)"
+      "Sabahın Sünneti (2)", "Sabahın Farzı (2)", "İlk Sünnet (4)", "Öğlenin Farzı (4)",
+      "İkindinin Sünneti (4)", "İkindinin Farzı (4)", "Akşamın Farzı (3)", "Akşamın Sünneti (2)",
+      "Yatsının Farzı (4)", "Son Sünnet (2)", "Vitir Namazı (3)"
     ];
 
     const CONCEPT_CARDS = [
@@ -1891,22 +2191,8 @@
         id: "fatiha",
         title: "Fâtiha Sûresi",
         tag: "Namaz Suresi",
-        phrase:
-          "Bismillâhirrahmânirrahîm.\n" +
-          "Elhamdü lillâhi rabbil'âlemîn.\n" +
-          "Errahmânirrahîm.\n" +
-          "Mâliki yevmiddîn.\n" +
-          "İyyâke na'büdü ve iyyâke neste'în.\n" +
-          "İhdinassırâtal müstakîm.\n" +
-          "Sırâtallezîne en'amte aleyhim, ğayrilmağdûbi aleyhim ve leddâllîn.",
-        meaning:
-          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
-          "Hamd, âlemlerin Rabbi Allah'a mahsustur.\n" +
-          "O, Rahmân'dır ve Rahîm'dir.\n" +
-          "Ceza (din) gününün tek sahibidir.\n" +
-          "(Rabbimiz!) Yalnız sana kulluk eder ve yalnız senden yardım dileriz.\n" +
-          "Bizi doğru yola ilet.\n" +
-          "Kendilerine nimet verdiklerinin yoluna; gazaba uğrayanların ve sapmışların yoluna değil.",
+        phrase: "Bismillâhirrahmânirrahîm.\nElhamdü lillâhi rabbil'âlemîn.\nErrahmânirrahîm.\nMâliki yevmiddîn.\nİyyâke na'büdü ve iyyâke neste'în.\nİhdinassırâtal müstakîm.\nSırâtallezîne en'amte aleyhim, ğayrilmağdûbi aleyhim ve leddâllîn.",
+        meaning: "Rahmân ve Rahîm olan Allah'ın adıyla.\nHamd, âlemlerin Rabbi Allah'a mahsustur.\nO, Rahmân'dır ve Rahîm'dir.\nCeza (din) gününün tek sahibidir.\n(Rabbimiz!) Yalnız sana kulluk eder ve yalnız senden yardım dileriz.\nBizi doğru yola ilet.\nKendilerine nimet verdiklerinin yoluna; gazaba uğrayanların ve sapmışların yoluna değil.",
         description: "Namazın her rekatında kıyamda okunan, Kur'an'ın açılış suresidir.",
         audio_url: "",
         audio_urls: [
@@ -1923,16 +2209,8 @@
         id: "subhaneke",
         title: "Sübhaneke Duası",
         tag: "Namaz Duası",
-        phrase:
-          "Sübhanekellâhümme ve bihamdik,\n" +
-          "ve tebârakesmük,\n" +
-          "ve te'âlâ ceddük,\n" +
-          "ve lâ ilâhe ğayrük.",
-        meaning:
-          "Allah'ım! Seni her türlü eksiklikten tenzih eder ve sana hamd ederim.\n" +
-          "Senin adın mübarektir.\n" +
-          "Senin şanın ve yüceliğin çok yüksektir.\n" +
-          "Senden başka ilah yoktur.",
+        phrase: "Sübhanekellâhümme ve bihamdik,\nve tebârakesmük,\nve te'âlâ ceddük,\nve lâ ilâhe ğayrük.",
+        meaning: "Allah'ım! Seni her türlü eksiklikten tenzih eder ve sana hamd ederim.\nSenin adın mübarektir.\nSenin şanın ve yüceliğin çok yüksektir.\nSenden başka ilah yoktur.",
         description: "Namazın ilk rekatında iftitah tekbirinden sonra okunan, Allah'ı övgü ve yücelikle anan duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/subhaneke.mp3"
       },
@@ -1940,16 +2218,8 @@
         id: "ettehiyyatu",
         title: "Ettehiyyâtü Duası",
         tag: "Oturuş Duası",
-        phrase:
-          "Ettehiyyâtü lillâhi vessalevâtü vettayyibât.\n" +
-          "Esselâmü aleyke eyyühennebiyyü ve rahmetüllâhi ve berekâtüh.\n" +
-          "Esselâmü aleynâ ve alâ ibâdillâhissâlihîn.\n" +
-          "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh.",
-        meaning:
-          "Dil ile yapılan saygı ve selamlar, beden ile yapılan ibadetler ve mal ile yapılan iyiliklerin tümü Allah'a aittir.\n" +
-          "Ey Peygamber! Sana selam olsun; Allah'ın rahmeti ve bereketi senin üzerine olsun.\n" +
-          "Selam bizim üzerimize ve Allah'ın salih kullarının üzerine olsun.\n" +
-          "Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
+        phrase: "Ettehiyyâtü lillâhi vessalevâtü vettayyibât.\nEsselâmü aleyke eyyühennebiyyü ve rahmetüllâhi ve berekâtüh.\nEsselâmü aleynâ ve alâ ibâdillâhissâlihîn.\nEşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh.",
+        meaning: "Dil ile yapılan saygı ve selamlar, beden ile yapılan ibadetler ve mal ile yapılan iyiliklerin tümü Allah'a aittir.\nEy Peygamber! Sana selam olsun; Allah'ın rahmeti ve bereketi senin üzerine olsun.\nSelam bizim üzerimize ve Allah'ın salih kullarının üzerine olsun.\nŞahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
         description: "Namazın oturuşlarında okunan, güzel sözlerin ve duaların Allah'a ait olduğunu ifade eden duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/ettehiyyatu.mp3"
       },
@@ -1957,12 +2227,8 @@
         id: "salli-barik",
         title: "Salli - Bârik Duaları",
         tag: "Son Oturuş Duası",
-        phrase:
-          "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.\n\n" +
-          "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.",
-        meaning:
-          "Allah'ım! İbrâhîm'e ve âline rahmet ettiğin gibi Muhammed'e ve âline de rahmet eyle; şüphesiz sen övülmeye layık ve çok yücesin.\n\n" +
-          "Allah'ım! İbrâhîm'e ve âline bereket verdiğin gibi Muhammed'e ve âline de bereket ver; şüphesiz sen övülmeye layık ve çok yücesin.",
+        phrase: "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.\n\nAllâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.",
+        meaning: "Allah'ım! İbrâhîm'e ve âline rahmet ettiğin gibi Muhammed'e ve âline de rahmet eyle; şüphesiz sen övülmeye layık ve çok yücesin.\n\nAllah'ım! İbrâhîm'e ve âline bereket verdiğin gibi Muhammed'e ve âline de bereket ver; şüphesiz sen övülmeye layık ve çok yücesin.",
         description: "Son oturuşta Hz. Muhammed'e (s.a.v.) ve ailesine rahmet ve bereket dilemek için okunan dualardır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/salli_barik.mp3"
       },
@@ -1970,10 +2236,8 @@
         id: "rabbena",
         title: "Rabbenâ Duaları",
         tag: "Son Oturuş Duası",
-        phrase:
-          "Rabbenâ âtinâ fiddünyâ haseneten ve fil'âhirati haseneten ve kınâ azâbennâr.",
-        meaning:
-          "Rabbimiz! Bize dünyada da iyilik ve güzellik ver, ahirette de iyilik ve güzellik ver; bizi ateş azabından koru.",
+        phrase: "Rabbenâ âtinâ fiddünyâ haseneten ve fil'âhirati haseneten ve kınâ azâbennâr.",
+        meaning: "Rabbimiz! Bize dünyada da iyilik ve güzellik ver, ahirette de iyilik ve güzellik ver; bizi ateş azabından koru.",
         description: "Son oturuşta dünyada ve ahirette güzellik dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbena.mp3"
       },
@@ -1981,10 +2245,8 @@
         id: "rabbenagfirli",
         title: "Rabbenâğfirli Duası",
         tag: "Son Oturuş Duası",
-        phrase:
-          "Rabbenâğfirlî ve li vâlideyye ve lilmü'minîne yevme yekûmul hisâb.",
-        meaning:
-          "Rabbimiz! Hesap gününde beni, anne-babamı ve bütün müminleri bağışla.",
+        phrase: "Rabbenâğfirlî ve li vâlideyye ve lilmü'minîne yevme yekûmul hisâb.",
+        meaning: "Rabbimiz! Hesap gününde beni, anne-babamı ve bütün müminleri bağışla.",
         description: "Kendimiz, anne-babamız ve müminler için bağışlanma dilediğimiz duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/rabbenagfirli.mp3"
       },
@@ -1992,16 +2254,8 @@
         id: "kunut1",
         title: "Kunut Duası 1",
         tag: "Vitir Namazı Duası",
-        phrase:
-          "Allâhümme innâ neste'înüke ve nestağfirük ve nestehdîk.\n" +
-          "Ve nü'minü bike ve netûbü ileyk ve netevekkelü aleyk.\n" +
-          "Ve nüsnî aleykel hayra küllehû neşküruk ve lâ nekfürük.\n" +
-          "Ve nahle'u ve netrukü men yefcüruk.",
-        meaning:
-          "Allah'ım! Doğrusu biz senden yardım isteriz, senden bağışlanma dileriz ve senden doğru yolu göstermeni isteriz.\n" +
-          "Sana iman eder, sana tövbe eder ve sana güveniriz.\n" +
-          "Seni bütün hayırlarla över, sana şükrederiz ve nankörlük etmeyiz.\n" +
-          "Sana karşı gelip günaha dalanlardan uzaklaşır ve onları terk ederiz.",
+        phrase: "Allâhümme innâ neste'înüke ve nestağfirük ve nestehdîk.\nVe nü'minü bike ve netûbü ileyk ve netevekkelü aleyk.\nVe nüsnî aleykel hayra küllehû neşküruk ve lâ nekfürük.\nVe nahle'u ve netrukü men yefcüruk.",
+        meaning: "Allah'ım! Doğrusu biz senden yardım isteriz, senden bağışlanma dileriz ve senden doğru yolu göstermeni isteriz.\nSana iman eder, sana tövbe eder ve sana güveniriz.\nSeni bütün hayırlarla över, sana şükrederiz ve nankörlük etmeyiz.\nSana karşı gelip günaha dalanlardan uzaklaşır ve onları terk ederiz.",
         description: "Vitir namazının üçüncü rekatında okunan kunut dualarının ilkidir.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut1.mp3"
       },
@@ -2009,16 +2263,8 @@
         id: "kunut2",
         title: "Kunut Duası 2",
         tag: "Vitir Namazı Duası",
-        phrase:
-          "Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd,\n" +
-          "ve ileyke nes'â ve nahfid.\n" +
-          "Ve nercû rahmetek ve nahşâ azâbek,\n" +
-          "inne azâbeke bilküffâri mülhık.",
-        meaning:
-          "Allah'ım! Yalnız sana kulluk eder, yalnız senin için namaz kılar ve sana secde ederiz.\n" +
-          "Sana koşar ve rızana ermek için gayret gösteririz.\n" +
-          "Senin rahmetini umar, azabından çekiniriz.\n" +
-          "Şüphesiz senin azabın inkarcılara ulaşacaktır.",
+        phrase: "Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd,\nve ileyke nes'â ve nahfid.\nVe nercû rahmetek ve nahşâ azâbek,\ninne azâbeke bilküffâri mülhık.",
+        meaning: "Allah'ım! Yalnız sana kulluk eder, yalnız senin için namaz kılar ve sana secde ederiz.\nSana koşar ve rızana ermek için gayret gösteririz.\nSenin rahmetini umar, azabından çekiniriz.\nŞüphesiz senin azabın inkarcılara ulaşacaktır.",
         description: "Vitir namazında Kunut 1'den sonra okunan ikinci duadır.",
         audio_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/kunut2.mp3"
       },
@@ -2026,16 +2272,8 @@
         id: "kevser",
         title: "Kevser Sûresi",
         tag: "Namaz Suresi",
-        phrase:
-          "Bismillâhirrahmânirrahîm.\n" +
-          "İnnâ a'taynâkel kevser.\n" +
-          "Fesalli lirabbike venhar.\n" +
-          "İnne şânieke hüvel ebter.",
-        meaning:
-          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
-          "Şüphesiz biz sana Kevser'i (bol hayır, bereket ve güzellikleri) verdik.\n" +
-          "Öyleyse Rabbin için namaz kıl ve kurban kes.\n" +
-          "Asıl soyu kesik ve bereketsiz olan, sana kin besleyendir.",
+        phrase: "Bismillâhirrahmânirrahîm.\nİnnâ a'taynâkel kevser.\nFesalli lirabbike venhar.\nİnne şânieke hüvel ebter.",
+        meaning: "Rahmân ve Rahîm olan Allah'ın adıyla.\nŞüphesiz biz sana Kevser'i (bol hayır, bereket ve güzellikleri) verdik.\nÖyleyse Rabbin için namaz kıl ve kurban kes.\nAsıl soyu kesik ve bereketsiz olan, sana kin besleyendir.",
         description: "Namazlarda Fâtiha'dan sonra okunan kısa ve akıcı surelerden biridir.",
         audio_url: "",
         audio_urls: [
@@ -2049,18 +2287,8 @@
         id: "ihlas",
         title: "İhlâs Sûresi",
         tag: "Namaz Suresi",
-        phrase:
-          "Bismillâhirrahmânirrahîm.\n" +
-          "Kul hüvallâhü ehad.\n" +
-          "Allâhüssamed.\n" +
-          "Lem yelid ve lem yûled.\n" +
-          "Ve lem yekün lehû küfüven ehad.",
-        meaning:
-          "Rahmân ve Rahîm olan Allah'ın adıyla.\n" +
-          "De ki: O Allah birdir (tektir).\n" +
-          "Allah Samed'dir (hiçbir şeye muhtaç olmayan, her şeyin kendisine muhtaç olduğu tek varlıktır).\n" +
-          "O doğurmamış ve doğurulmamıştır.\n" +
-          "Hiçbir şey O'na denk değildir.",
+        phrase: "Bismillâhirrahmânirrahîm.\nKul hüvallâhü ehad.\nAllâhüssamed.\nLem yelid ve lem yûled.\nVe lem yekün lehû küfüven ehad.",
+        meaning: "Rahmân ve Rahîm olan Allah'ın adıyla.\nDe ki: O Allah birdir (tektir).\nAllah Samed'dir (hiçbir şeye muhtaç olmayan, her şeyin kendisine muhtaç olduğu tek varlıktır).\nO doğurmamış ve doğurulmamıştır.\nHiçbir şey O'na denk değildir.",
         description: "Allah'ın birliğini ve eşsizliğini anlatan, namazlarda sıkça okunan kısa suredir.",
         audio_url: "",
         audio_urls: [
@@ -2105,12 +2333,8 @@
         id: "selam",
         title: "Selam",
         tag: "Namaz Sonu",
-        phrase:
-          "Sağa dönerken: Esselâmü aleyküm ve rahmetüllâh.\n" +
-          "Sola dönerken: Esselâmü aleyküm ve rahmetüllâh.",
-        meaning:
-          "Sağa dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.\n" +
-          "Sola dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.",
+        phrase: "Sağa dönerken: Esselâmü aleyküm ve rahmetüllâh.\nSola dönerken: Esselâmü aleyküm ve rahmetüllâh.",
+        meaning: "Sağa dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.\nSola dönerken: Allah'ın selamı ve rahmeti üzerinize olsun.",
         description: "Namazın sonunda sağa ve sola dönerek selam vermek ve namazdan çıkmaktır.",
         audio_url: ""
       },
@@ -2118,75 +2342,22 @@
         id: "mazmaza-istinsak",
         title: "Mazmaza ve İstinşak",
         tag: "Abdest Kavramı",
-        phrase:
-          "Mazmaza: Ağza sağ elle su verip çalkalamak.\n" +
-          "İstinşak: Burna sağ elle su çekip sol elle sümkürmek.",
+        phrase: "Mazmaza: Ağza sağ elle su verip çalkalamak.\nİstinşak: Burna sağ elle su çekip sol elle sümkürmek.",
         speech_phrase: "Mazmaza, ağza su vermek. İstinşak, burna su çekmektir.",
-        meaning:
-          "Mazmaza: Temizlik niyetiyle ağzı su ile çalkalamak.\n" +
-          "İstinşak: Temizlik niyetiyle burna nazikçe su çekip temizlemek.",
+        meaning: "Mazmaza: Temizlik niyetiyle ağzı su ile çalkalamak.\nİstinşak: Temizlik niyetiyle burna nazikçe su çekip temizlemek.",
         description: "Abdestte ağza sağ elle su verip çalkalamak (mazmaza) ve burna su çekmektir (istinşak).",
         audio_url: ""
       }
     ];
 
     const CLOZE_CARDS = [
-      {
-        module: "namaz",
-        before: "Namaza başlarken Mekke'deki Kâbe yönüne dönmeye ",
-        after: " yönelmek denir.",
-        answer: "Kıble",
-        options: ["Kıble", "Rükû", "Mazmaza", "Selam"],
-        tip: "Dünyanın neresinde olursak olalım yüzümüzü Kâbe'ye, yani Kıble'ye çeviririz."
-      },
-      {
-        module: "namaz",
-        before: "Kıraatten sonra 'Allahu Ekber' diyerek eğilip elleri dizlere koyduğumuz duruşa ",
-        after: " denir.",
-        answer: "Rükû",
-        options: ["Secde", "Rükû", "İstinşak", "Celse"],
-        tip: "Eğilme duruşunun adı Rükû'dur; burada 'Sübhâne rabbiyel'azîm' deriz."
-      },
-      {
-        module: "namaz",
-        before: "Alın, burun, eller, dizler ve ayak parmaklarıyla yere kapanarak yaptığımız en derin saygı duruşuna ",
-        after: " denir.",
-        answer: "Secde",
-        options: ["Kıyam", "Secde", "Selam", "Kavme"],
-        tip: "Yere kapanarak yaptığımız kulluk duruşu Secde'dir."
-      },
-      {
-        module: "abdest",
-        before: "Abdest alırken ağza üç kez su alıp çalkalama işlemine ",
-        after: " denir.",
-        answer: "Mazmaza",
-        options: ["Mazmaza", "İftitah", "Rükû", "Secde"],
-        tip: "Ağza su vermek Mazmaza, burna su çekmek ise İstinşak'tır."
-      },
-      {
-        module: "abdest",
-        before: "Abdest alırken burna nazikçe su çekme işlemine ",
-        after: " denir.",
-        answer: "İstinşak",
-        options: ["Selam", "İstinşak", "Kıraat", "Celse"],
-        tip: "Burna sağ elle su çekip sol elle sümkürmeye İstinşak denir."
-      },
-      {
-        module: "namaz",
-        before: "Namazın ilk rekatında iftitah tekbirinden sonra ayakta ",
-        after: " duası okunur.",
-        answer: "Sübhaneke",
-        options: ["Sübhaneke", "Mazmaza", "İstinşak", "Selam"],
-        tip: "Namazın başında okunan dua Sübhaneke'dir."
-      },
-      {
-        module: "namaz",
-        before: "Namazın sonunda sağa ve sola dönerek 'Esselâmü aleyküm ve rahmetüllâh' diyerek ",
-        after: " veririz.",
-        answer: "Selam",
-        options: ["Selam", "Rükû", "Mazmaza", "Kıble"],
-        tip: "Namaz bitiminde sağa ve sola selam veririz."
-      }
+      { module: "namaz", before: "Namaza başlarken Mekke'deki Kâbe yönüne dönmeye ", after: " yönelmek denir.", answer: "Kıble", options: ["Kıble", "Rükû", "Mazmaza", "Selam"], tip: "Dünyanın neresinde olursak olalım yüzümüzü Kâbe'ye, yani Kıble'ye çeviririz." },
+      { module: "namaz", before: "Kıraatten sonra 'Allahu Ekber' diyerek eğilip elleri dizlere koyduğumuz duruşa ", after: " denir.", answer: "Rükû", options: ["Secde", "Rükû", "İstinşak", "Celse"], tip: "Eğilme duruşunun adı Rükû'dur; burada 'Sübhâne rabbiyel'azîm' deriz." },
+      { module: "namaz", before: "Alın, burun, eller, dizler ve ayak parmaklarıyla yere kapanarak yaptığımız en derin saygı duruşuna ", after: " denir.", answer: "Secde", options: ["Kıyam", "Secde", "Selam", "Kavme"], tip: "Yere kapanarak yaptığımız kulluk duruşu Secde'dir." },
+      { module: "abdest", before: "Abdest alırken ağza üç kez su alıp çalkalama işlemine ", after: " denir.", answer: "Mazmaza", options: ["Mazmaza", "İftitah", "Rükû", "Secde"], tip: "Ağza su vermek Mazmaza, burna su çekmek ise İstinşak'tır." },
+      { module: "abdest", before: "Abdest alırken burna nazikçe su çekme işlemine ", after: " denir.", answer: "İstinşak", options: ["Selam", "İstinşak", "Kıraat", "Celse"], tip: "Burna sağ elle su çekip sol elle sümkürmeye İstinşak denir." },
+      { module: "namaz", before: "Namazın ilk rekatında iftitah tekbirinden sonra ayakta ", after: " duası okunur.", answer: "Sübhaneke", options: ["Sübhaneke", "Mazmaza", "İstinşak", "Selam"], tip: "Namazın başında okunan dua Sübhaneke'dir." },
+      { module: "namaz", before: "Namazın sonunda sağa ve sola dönerek 'Esselâmü aleyküm ve rahmetüllâh' diyerek ", after: " veririz.", answer: "Selam", options: ["Selam", "Rükû", "Mazmaza", "Kıble"], tip: "Namaz bitiminde sağa ve sola selam veririz." }
     ];
 
     const MATCHING_SEQUENCES = {
@@ -2235,87 +2406,15 @@
     };
 
     const FALLBACK_NINE_PUZZLES = [
-      {
-        id: "p-1",
-        title: "Selimiye Camii",
-        location: "Edirne, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selimiyecami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Mimar Sinan'ın ustalık eseri olarak bilinen, tek büyük kubbesi ve dört zarif minaresiyle ünlü tarihi camidir."
-      },
-      {
-        id: "p-2",
-        title: "Ayasofya-i Kebir Camii",
-        location: "İstanbul, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/ayasofyacami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Tarihi Yarımada'da yer alan, geniş kubbesi ve ince işçiliğiyle dikkat çeken önemli bir mabettir."
-      },
-      {
-        id: "p-3",
-        title: "Sultanahmet Camii",
-        location: "İstanbul, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sultanahmetcami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Mavi İznik çinileri ve altı minaresiyle tanınan, İstanbul'un simge yapılarından biridir."
-      },
-      {
-        id: "p-4",
-        title: "Bursa Ulu Camii",
-        location: "Bursa, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaulucami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Yirmi kubbesi, şadırvanı ve duvarlarındaki hat yazılarıyla erken dönem Osmanlı mimarisinin başyapıtlarındandır."
-      },
-      {
-        id: "p-5",
-        title: "Emir Sultan Camii",
-        location: "Bursa, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaemirsultancami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Bursa'nın manevi merkezlerinden biri olan ve huzurlu atmosferiyle bilinen tarihi camidir."
-      },
-      {
-        id: "p-6",
-        title: "Fatih Camii",
-        location: "İstanbul, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/fatihcami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "İstanbul'un fethinden sonra kurulan külliyenin kalbinde yer alan köklü bir mabettir."
-      },
-      {
-        id: "p-7",
-        title: "Divriği Ulu Camii",
-        location: "Sivas, Türkiye",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sivasdivrigiulucami.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Taç kapılarındaki eşsiz taş oymacılığı ile UNESCO Dünya Mirası Listesi'nde yer alan şaheserdir."
-      },
-      {
-        id: "p-8",
-        title: "Kâbe-i Muazzama",
-        location: "Mekke, Suudi Arabistan",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kabe.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Müslümanların namazda yöneldikleri kıble olan ve Mescid-i Haram'ın ortasında bulunan kutsal yapıdır."
-      },
-      {
-        id: "p-9",
-        title: "Mescid-i Nebevî",
-        location: "Medine, Suudi Arabistan",
-        image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/mescidinebevi.jpg",
-        grid_cols: 3,
-        grid_rows: 2,
-        info_text: "Medine'de yer alan, yeşil kubbesiyle tanınan ve İslam tarihinde özel yeri bulunan mescittir."
-      }
+      { id: "p-1", title: "Selimiye Camii", location: "Edirne, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selimiyecami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Mimar Sinan'ın ustalık eseri olarak bilinen, tek büyük kubbesi ve dört zarif minaresiyle ünlü tarihi camidir." },
+      { id: "p-2", title: "Ayasofya-i Kebir Camii", location: "İstanbul, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/ayasofyacami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Tarihi Yarımada'da yer alan, geniş kubbesi ve ince işçiliğiyle dikkat çeken önemli bir mabettir." },
+      { id: "p-3", title: "Sultanahmet Camii", location: "İstanbul, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sultanahmetcami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Mavi İznik çinileri ve altı minaresiyle tanınan, İstanbul'un simge yapılarından biridir." },
+      { id: "p-4", title: "Bursa Ulu Camii", location: "Bursa, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaulucami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Yirmi kubbesi, şadırvanı ve duvarlarındaki hat yazılarıyla erken dönem Osmanlı mimarisinin başyapıtlarındandır." },
+      { id: "p-5", title: "Emir Sultan Camii", location: "Bursa, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/bursaemirsultancami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Bursa'nın manevi merkezlerinden biri olan ve huzurlu atmosferiyle bilinen tarihi camidir." },
+      { id: "p-6", title: "Fatih Camii", location: "İstanbul, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/fatihcami.jpg", grid_cols: 3, grid_rows: 2, info_text: "İstanbul'un fethinden sonra kurulan külliyenin kalbinde yer alan köklü bir mabettir." },
+      { id: "p-7", title: "Divriği Ulu Camii", location: "Sivas, Türkiye", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/sivasdivrigiulucami.jpg", grid_cols: 3, grid_rows: 2, info_text: "Taç kapılarındaki eşsiz taş oymacılığı ile UNESCO Dünya Mirası Listesi'nde yer alan şaheserdir." },
+      { id: "p-8", title: "Kâbe-i Muazzama", location: "Mekke, Suudi Arabistan", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kabe.jpg", grid_cols: 3, grid_rows: 2, info_text: "Müslümanların namazda yöneldikleri kıble olan ve Mescid-i Haram'ın ortasında bulunan kutsal yapıdır." },
+      { id: "p-9", title: "Mescid-i Nebevî", location: "Medine, Suudi Arabistan", image_url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/mescidinebevi.jpg", grid_cols: 3, grid_rows: 2, info_text: "Medine'de yer alan, yeşil kubbesiyle tanınan ve İslam tarihinde özel yeri bulunan mescittir." }
     ];
 
     const PUZZLE_QUESTION_BANKS = [
@@ -2397,6 +2496,23 @@
     let currentOrderedSteps = [];
     let orderRowStatus = [];
 
+    let selectedPairTermId = null;
+    let matchedPairIds = [];
+    let shuffledPairDefs = [];
+
+    let activeVisualGameMode = "spot";
+    let spotRoundIndex = 0;
+    let spotAnswered = false;
+    let memoryDeck = [];
+    let memoryFlipped = [];
+    let memoryMatched = [];
+    let memoryLock = false;
+
+    let drawOverlayOpen = false;
+    let drawTool = "pen";
+    let drawColor = "#dc2626";
+    let isDrawing = false;
+
     let isPresentationMode = false;
     let isPaperTheme = false;
     let justRevealedPieceIndex = null;
@@ -2426,6 +2542,355 @@
 
     function getQuestionKey(q, idx) {
       return `${q.module || "genel"}::${q.question_text || idx}`;
+    }
+
+    function resizeDrawCanvas() {
+      const canvas = document.getElementById("boardDrawCanvas");
+      if (!canvas) return;
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = canvas.width;
+      tempCanvas.height = canvas.height;
+      const tCtx = tempCanvas.getContext("2d");
+      if (canvas.width > 0 && canvas.height > 0) {
+        tCtx.drawImage(canvas, 0, 0);
+      }
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext("2d");
+      if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+        ctx.drawImage(tempCanvas, 0, 0);
+      }
+    }
+
+    function toggleDrawOverlay() {
+      drawOverlayOpen = !drawOverlayOpen;
+      const canvas = document.getElementById("boardDrawCanvas");
+      const toolbar = document.getElementById("boardDrawToolbar");
+      const btn = document.getElementById("btnDrawOverlay");
+
+      resizeDrawCanvas();
+      canvas.classList.toggle("drawing-active", drawOverlayOpen);
+      toolbar.classList.toggle("hidden", !drawOverlayOpen);
+      if (btn) btn.classList.toggle("active", drawOverlayOpen);
+    }
+
+    function setDrawTool(tool) {
+      drawTool = tool;
+      document.getElementById("toolPen").classList.toggle("active", tool === "pen");
+      document.getElementById("toolMarker").classList.toggle("active", tool === "marker");
+      document.getElementById("toolEraser").classList.toggle("active", tool === "eraser");
+    }
+
+    function setDrawColor(hex, dotEl) {
+      drawColor = hex;
+      if (drawTool === "eraser") setDrawTool("pen");
+      document.querySelectorAll(".draw-color-dot").forEach(d => d.classList.remove("active"));
+      if (dotEl) dotEl.classList.add("active");
+    }
+
+    function clearDrawCanvas() {
+      const canvas = document.getElementById("boardDrawCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function setupDrawCanvasEvents() {
+      const canvas = document.getElementById("boardDrawCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (canvas.width / rect.width),
+          y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        if (!drawOverlayOpen) return;
+        isDrawing = true;
+        const pt = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        if (!isDrawing || !drawOverlayOpen) return;
+        const pt = getCoords(e);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (drawTool === "eraser") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 28;
+        } else if (drawTool === "marker") {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = drawColor + "66";
+          ctx.lineWidth = 22;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = drawColor;
+          ctx.lineWidth = 4.5;
+        }
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (isDrawing) {
+          isDrawing = false;
+          ctx.closePath();
+          ctx.globalCompositeOperation = "source-over";
+        }
+      });
+
+      window.addEventListener("resize", resizeDrawCanvas);
+    }
+
+    function resetConceptPairsGame() {
+      selectedPairTermId = null;
+      matchedPairIds = [];
+      shuffledPairDefs = [...CONCEPT_MATCH_PAIRS].sort(() => Math.random() - 0.5);
+      const fb = document.getElementById("matchPairsFeedback");
+      if (fb) {
+        fb.style.color = "#0f766e";
+        fb.textContent = "";
+      }
+      renderConceptPairsGame();
+    }
+
+    function renderConceptPairsGame() {
+      const termsBox = document.getElementById("matchTermsList");
+      const defsBox = document.getElementById("matchDefsList");
+      if (!termsBox || !defsBox) return;
+
+      if (!shuffledPairDefs.length) {
+        shuffledPairDefs = [...CONCEPT_MATCH_PAIRS];
+      }
+
+      termsBox.innerHTML = "";
+      defsBox.innerHTML = "";
+
+      CONCEPT_MATCH_PAIRS.forEach(pair => {
+        const isMatched = matchedPairIds.includes(pair.id);
+        const isSelected = selectedPairTermId === pair.id;
+        const btn = document.createElement("button");
+        btn.className = "match-item-btn" +
+          (isMatched ? " matched-ok" : "") +
+          (isSelected && !isMatched ? " selected-term" : "");
+        btn.disabled = isMatched;
+        btn.textContent = isMatched ? `✅ ${pair.term}` : pair.term;
+        btn.onclick = () => {
+          if (isMatched) return;
+          selectedPairTermId = selectedPairTermId === pair.id ? null : pair.id;
+          renderConceptPairsGame();
+        };
+        termsBox.appendChild(btn);
+      });
+
+      shuffledPairDefs.forEach(pair => {
+        const isMatched = matchedPairIds.includes(pair.id);
+        const btn = document.createElement("button");
+        btn.className = "match-item-btn" + (isMatched ? " matched-ok" : "");
+        btn.disabled = isMatched;
+        btn.textContent = isMatched ? `✅ ${pair.term}: ${pair.definition}` : pair.definition;
+        btn.onclick = () => handlePairDefinitionClick(pair.id, btn);
+        defsBox.appendChild(btn);
+      });
+    }
+
+    function handlePairDefinitionClick(defId, btnEl) {
+      const fb = document.getElementById("matchPairsFeedback");
+      if (!selectedPairTermId) {
+        fb.style.color = "#b45309";
+        fb.textContent = "Önce sol sütundan bir kavram seç, sonra açıklamasını tıkla.";
+        return;
+      }
+
+      if (selectedPairTermId === defId) {
+        if (!matchedPairIds.includes(defId)) {
+          matchedPairIds.push(defId);
+        }
+        selectedPairTermId = null;
+        renderConceptPairsGame();
+        if (matchedPairIds.length === CONCEPT_MATCH_PAIRS.length) {
+          fb.style.color = "#15803d";
+          fb.textContent = "🎉 Tebrikler! Tüm kavramları doğru açıklamalarıyla eşleştirdin.";
+        } else {
+          fb.style.color = "#15803d";
+          fb.textContent = `Doğru eşleşme! (${matchedPairIds.length} / ${CONCEPT_MATCH_PAIRS.length})`;
+        }
+      } else {
+        btnEl.classList.add("wrong-flash");
+        setTimeout(() => btnEl.classList.remove("wrong-flash"), 450);
+        fb.style.color = "#b45309";
+        fb.textContent = "Bu açıklama seçtiğin kavrama ait değil; tekrar deneyelim.";
+      }
+    }
+
+    function switchVisualGame(mode) {
+      activeVisualGameMode = mode;
+      document.getElementById("btnGameSpot").classList.toggle("active", mode === "spot");
+      document.getElementById("btnGameMemory").classList.toggle("active", mode === "memory");
+      document.getElementById("visualSpotArea").classList.toggle("hidden", mode !== "spot");
+      document.getElementById("visualMemoryArea").classList.toggle("hidden", mode !== "memory");
+
+      if (mode === "spot") {
+        renderVisualSpotRound();
+      } else {
+        initMemoryGame();
+      }
+    }
+
+    function getVisualGamePool() {
+      const genderKey = currentGender === "female" ? "female_image_url" : "male_image_url";
+      return allLessons.filter(l => (l[genderKey] || "").trim());
+    }
+
+    function renderVisualSpotRound() {
+      const pool = getVisualGamePool();
+      const frame = document.getElementById("spotImageFrame");
+      const choicesList = document.getElementById("spotChoicesList");
+      const fb = document.getElementById("spotGameFeedback");
+      if (!pool.length || !frame || !choicesList) return;
+
+      spotAnswered = false;
+      fb.textContent = "";
+
+      const target = pool[spotRoundIndex % pool.length];
+      const genderKey = currentGender === "female" ? "female_image_url" : "male_image_url";
+      const imgUrl = target[genderKey];
+
+      frame.innerHTML = `
+        <img src="${imgUrl}" alt="Duruş görseli" />
+        <small style="margin-top:8px; color:var(--muted); font-weight:700;">Bu görsel hangi adıma ait?</small>
+      `;
+
+      const distractors = pool
+        .filter(item => item.title !== target.title)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      choicesList.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "cloze-opt-btn";
+        btn.style.textAlign = "left";
+        btn.textContent = opt.title;
+        btn.onclick = () => {
+          if (spotAnswered) return;
+          if (opt.title === target.title) {
+            spotAnswered = true;
+            btn.classList.add("correct");
+            choicesList.querySelectorAll("button").forEach(b => (b.disabled = true));
+            fb.style.color = "#15803d";
+            fb.textContent = `🎉 Doğru! Bu görsel "${target.title}" adımına ait.`;
+          } else {
+            btn.classList.add("wrong");
+            btn.disabled = true;
+            fb.style.color = "#b45309";
+            fb.textContent = "💡 Görseldeki duruşu dikkatle inceleyip diğer seçeneği dene.";
+          }
+        };
+        choicesList.appendChild(btn);
+      });
+    }
+
+    function nextVisualSpotRound() {
+      spotRoundIndex++;
+      renderVisualSpotRound();
+    }
+
+    function initMemoryGame() {
+      const pool = getVisualGamePool();
+      const genderKey = currentGender === "female" ? "female_image_url" : "male_image_url";
+      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
+
+      const deck = [];
+      picked.forEach((item, idx) => {
+        deck.push({ uid: `${idx}-a`, pairId: idx, title: item.title, img: item[genderKey] });
+        deck.push({ uid: `${idx}-b`, pairId: idx, title: item.title, img: item[genderKey] });
+      });
+
+      memoryDeck = deck.sort(() => Math.random() - 0.5);
+      memoryFlipped = [];
+      memoryMatched = [];
+      memoryLock = false;
+
+      const fb = document.getElementById("memoryGameFeedback");
+      if (fb) {
+        fb.style.color = "#0f766e";
+        fb.textContent = "";
+      }
+      renderMemoryCards();
+    }
+
+    function renderMemoryCards() {
+      const grid = document.getElementById("memoryCardsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      memoryDeck.forEach(card => {
+        const isRevealed = memoryFlipped.includes(card.uid) || memoryMatched.includes(card.pairId);
+        const isMatched = memoryMatched.includes(card.pairId);
+        const btn = document.createElement("button");
+        btn.className = "memory-card-btn" +
+          (isRevealed ? " revealed" : "") +
+          (isMatched ? " matched" : "");
+
+        if (isRevealed) {
+          btn.innerHTML = `
+            <img src="${card.img}" alt="${card.title}" />
+            <span style="font-size:0.88rem; font-weight:800; color:var(--primary-dark);">${card.title}</span>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span style="font-size:2rem;">🧩</span>
+            <span style="font-size:0.9rem; font-weight:700; color:var(--muted);">Kartı Aç</span>
+          `;
+        }
+
+        btn.onclick = () => handleMemoryCardClick(card);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleMemoryCardClick(card) {
+      if (memoryLock) return;
+      if (memoryFlipped.includes(card.uid) || memoryMatched.includes(card.pairId)) return;
+
+      memoryFlipped.push(card.uid);
+      renderMemoryCards();
+
+      if (memoryFlipped.length === 2) {
+        memoryLock = true;
+        const [firstUid, secondUid] = memoryFlipped;
+        const firstCard = memoryDeck.find(c => c.uid === firstUid);
+        const secondCard = memoryDeck.find(c => c.uid === secondUid);
+        const fb = document.getElementById("memoryGameFeedback");
+
+        if (firstCard && secondCard && firstCard.pairId === secondCard.pairId) {
+          memoryMatched.push(firstCard.pairId);
+          memoryFlipped = [];
+          memoryLock = false;
+          renderMemoryCards();
+          if (memoryMatched.length === memoryDeck.length / 2) {
+            fb.style.color = "#15803d";
+            fb.textContent = "🎉 Harika! Tüm görsel kart çiftlerini buldun.";
+          } else {
+            fb.style.color = "#15803d";
+            fb.textContent = `Eşleşti: "${firstCard.title}"`;
+          }
+        } else {
+          setTimeout(() => {
+            memoryFlipped = [];
+            memoryLock = false;
+            renderMemoryCards();
+          }, 750);
+        }
+      }
     }
 
     function pickBestTurkishVoice() {
@@ -2641,11 +3106,11 @@
         btn.classList.toggle("active", isPresentationMode);
       }
       if (isPresentationMode) {
-        ["vakitsCard", "conceptsCard", "clozeCard", "matchingCard"].forEach(id => {
+        ["vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
-        ["btnToggleVakits", "btnToggleConcepts", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+        ["btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
           const b = document.getElementById(id);
           if (b) b.classList.remove("active");
         });
@@ -2661,6 +3126,8 @@
       const panels = {
         vakits: { card: "vakitsCard", btn: "btnToggleVakits", onOpen: renderVakitsGuide },
         concepts: { card: "conceptsCard", btn: "btnToggleConcepts", onOpen: renderConceptCards },
+        matchingPairs: { card: "matchingPairsCard", btn: "btnToggleMatchingPairs", onOpen: resetConceptPairsGame },
+        games: { card: "gamesCard", btn: "btnToggleGames", onOpen: () => switchVisualGame(activeVisualGameMode) },
         cloze: { card: "clozeCard", btn: "btnToggleCloze", onOpen: () => renderClozeCard(false) },
         matching: { card: "matchingCard", btn: "btnToggleMatching", onOpen: resetMatchingGame }
       };
@@ -3087,6 +3554,9 @@
     }
 
     async function initApp() {
+      setupDrawCanvasEvents();
+      resizeDrawCanvas();
+
       if ("speechSynthesis" in window) {
         window.speechSynthesis.getVoices();
         window.speechSynthesis.onvoiceschanged = () => {
@@ -3109,6 +3579,8 @@
       renderPuzzleSelector();
       renderVakitsGuide();
       renderConceptCards();
+      resetConceptPairsGame();
+      renderVisualSpotRound();
       renderClozeCard(false);
       document.getElementById("loadingState").classList.add("hidden");
       showOnlyView("lessonView");
@@ -3164,6 +3636,10 @@
       document.getElementById("btnGenderMale").classList.toggle("active", gender === "male");
       document.getElementById("btnGenderFemale").classList.toggle("active", gender === "female");
       renderLesson();
+      if (!document.getElementById("gamesCard").classList.contains("hidden")) {
+        if (activeVisualGameMode === "spot") renderVisualSpotRound();
+        else initMemoryGame();
+      }
     }
 
     function showOnlyView(viewId) {
