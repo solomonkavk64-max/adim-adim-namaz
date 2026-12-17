@@ -3,150 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adım Adım Namaz | Sınıf Tahtası Rehberi</title>
-  <meta name="theme-color" content="#0f766e" />
+  <title>Adım Adım Namaz - İnteraktif Öğrenme & Yapboz Tahtası</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #d97706;
-      --bg: #f0fdf4;
+      --bg: #f0f9ff;
       --card: #ffffff;
       --surface-soft: #f8fafc;
       --border-soft: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
       --text: #1e293b;
       --muted: #64748b;
-      --success: #16a34a;
-      --danger: #dc2626;
     }
 
     body.theme-paper {
+      --bg: #f7f1e3;
+      --card: #fdfaf2;
+      --surface-soft: #f3ead3;
+      --border-soft: #e2d4b7;
       --primary: #854d0e;
       --primary-dark: #713f12;
       --accent: #b45309;
-      --bg: #faf5eb;
-      --card: #fffdf9;
-      --surface-soft: #f5efe2;
-      --border-soft: #e5dac3;
-      --text: #292524;
-      --muted: #57534e;
+      --text: #3f2e18;
+      --muted: #786042;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      font-size: 17px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .hidden {
-      display: none !important;
+    .app-shell {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px 24px 40px;
     }
 
-    .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 16px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-icon {
-      font-size: 2.5rem;
-    }
-
-    .brand h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      font-size: 0.95rem;
-      opacity: 0.92;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-group {
-      display: flex;
-      background: rgba(0, 0, 0, 0.18);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-
-    .tab-btn, .gender-btn, .icon-btn {
-      border: none;
-      background: transparent;
-      color: #fff;
-      padding: 11px 17px;
-      border-radius: 9px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active, .gender-btn.active, .icon-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .puzzle-tab {
-      background: rgba(217, 119, 6, 0.38);
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    .icon-btn.active:hover {
-      background: #fffdf9;
-    }
-
-    .main-content {
-      max-width: 1520px;
-      margin: 30px auto;
-      padding: 0 32px;
-    }
-
-    .loader {
-      text-align: center;
-      font-size: 1.5rem;
-      padding: 68px;
-      color: var(--primary);
-      font-weight: 700;
-    }
+    .hidden { display: none !important; }
 
     /* Çizim Katmanı */
     .board-draw-canvas {
@@ -156,1290 +56,644 @@
       height: 100vh;
       z-index: 900;
       pointer-events: none;
-      touch-action: none;
     }
-
     .board-draw-canvas.drawing-active {
       pointer-events: auto;
       cursor: crosshair;
     }
-
     .board-draw-toolbar {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 950;
-      background: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.94);
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
       flex-wrap: wrap;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      justify-content: center;
     }
-
     .draw-tool-btn {
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255,255,255,0.14);
       color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      cursor: pointer;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .draw-tool-btn.active {
-      background: #fff;
-      color: #0f172a;
-    }
-
-    .draw-color-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      border: 2px solid #fff;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-
-    .draw-color-dot.active {
-      transform: scale(1.22);
-      box-shadow: 0 0 0 3px #facc15;
-    }
-
-    .activity-bar {
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 16px 24px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
-    }
-
-    .activity-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .activity-toggle-btn {
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    body.theme-paper .activity-toggle-btn {
-      border-color: #d6c7a9;
-    }
-
-    .activity-toggle-btn:hover,
-    .activity-toggle-btn.active {
-      border-color: var(--primary);
-      background: #ccfbf1;
-      color: var(--primary-dark);
-    }
-
-    body.theme-paper .activity-toggle-btn:hover,
-    body.theme-paper .activity-toggle-btn.active {
-      background: #fef3c7;
-      color: var(--primary-dark);
-    }
-
-    .class-activity-card {
-      background: var(--card);
-      padding: 26px;
-      border-radius: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 24px;
-    }
-
-    .class-activity-card h3 {
-      font-size: 1.38rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .tray-desc {
-      font-size: 1.02rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-
-    /* 2 Sütun Kavram Eşleştirme */
-    .two-col-match-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.65fr;
-      gap: 18px;
-      margin: 14px 0 16px;
-    }
-
-    @media (max-width: 780px) {
-      .two-col-match-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .match-col-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .match-col-header {
       font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 2px;
     }
-
-    .match-item-btn {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 1.04rem;
-      font-weight: 700;
+    .draw-tool-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+    .draw-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.5);
       cursor: pointer;
-      transition: all 0.18s;
-      line-height: 1.45;
+    }
+    .draw-color-dot.active {
+      transform: scale(1.2);
+      border-color: #fff;
+      box-shadow: 0 0 0 2px #f59e0b;
     }
 
-    .match-item-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
-    .match-item-btn.selected-term {
-      border-color: var(--accent);
-      background: #fef3c7;
-      color: #92400e;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-    }
-
-    .match-item-btn.matched-ok {
-      border-color: var(--success);
-      background: #dcfce7;
-      color: #14532d;
-      cursor: default;
-    }
-
-    .match-item-btn.wrong-flash {
-      border-color: var(--danger);
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
-
-    /* Görsel Oyunlar */
-    .game-mode-tabs {
+    /* Üst Bar */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
     }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { font-size: 2.2rem; }
+    .brand h1 { font-size: 1.45rem; color: var(--primary-dark); }
+    .subtitle { font-size: 0.88rem; color: var(--muted); }
 
-    .game-mode-btn {
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-group {
+      display: inline-flex;
       background: var(--surface-soft);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      gap: 4px;
     }
-
-    .game-mode-btn.active {
+    .tab-btn, .gender-btn, .icon-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active, .gender-btn.active {
       background: var(--primary);
-      border-color: var(--primary);
       color: #fff;
     }
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .icon-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-    .visual-spot-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 22px;
+    body.presentation-mode .activity-bar,
+    body.presentation-mode .progress-bar-wrap,
+    body.presentation-mode .grade4-box,
+    body.presentation-mode .gender-note-box {
+      display: none !important;
+    }
+    body.presentation-mode .lesson-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 60px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Etkinlik Barı */
+    .activity-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      gap: 12px;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+    .activity-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .activity-toggle-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .activity-toggle-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    @media (max-width: 820px) {
-      .visual-spot-layout {
-        grid-template-columns: 1fr;
-      }
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
+    body.theme-paper .badge { background: #fef3c7; color: #92400e; }
 
-    .spot-image-frame {
+    /* Etkinlik Kartları */
+    .class-activity-card {
+      background: var(--card);
+      border: 2px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .class-activity-card h3 { color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 6px; }
+    .tray-desc { color: var(--muted); font-size: 0.98rem; margin-bottom: 14px; }
+
+    /* Ayet & Hadis Kartları */
+    .scripture-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .scripture-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .scripture-card {
       background: var(--surface-soft);
       border: 2px solid var(--border-soft);
       border-radius: 18px;
-      padding: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .scripture-card-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .scripture-type-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .scripture-type-pill.ayet { background: #dcfce7; color: #166534; }
+    .scripture-topic-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+    .scripture-quote { font-size: 1.05rem; line-height: 1.6; font-weight: 600; color: var(--text); }
+    .scripture-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .scripture-source { font-size: 0.86rem; font-weight: 700; color: var(--primary-dark); }
+    .mini-speak-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* Vakitler & Rekatlar */
+    .vakit-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .vakit-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .vakit-card.selected {
+      border-color: var(--primary);
+      background: var(--card);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.14);
+    }
+    .vakit-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .vakit-name { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .vakit-total-pill { background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .rekat-pills-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rekat-pill { font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--card); border: 1px solid var(--border-soft); }
+    .vakit-check-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .vakit-parts-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .vakit-part-btn {
+      background: var(--card);
+      border: 2px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .vakit-part-btn.picked { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .vakit-part-btn.wrong-pick { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+
+    /* Dua / Sure Kartları */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .concept-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text);
+    }
+    .concept-chip.selected { border-color: var(--primary); background: var(--card); }
+    .concept-chip span { font-size: 0.8rem; color: var(--muted); }
+    .concept-detail-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .concept-detail-text { flex: 1; min-width: 260px; }
+    .concept-detail-text h4 { font-size: 1.3rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .phrase-panel {
+      margin-top: 12px;
+      background: var(--card);
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .phrase-panel.meaning-mode { border-color: var(--accent); background: #fffbeb; }
+    .phrase-panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .phrase-mode-pill { font-size: 0.82rem; font-weight: 800; color: var(--primary-dark); }
+    .meaning-toggle-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .meaning-toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .concept-phrase { white-space: pre-line; font-size: 1.08rem; line-height: 1.65; font-weight: 600; }
+    @keyframes textSoftSwap { from { opacity: 0.3; } to { opacity: 1; } }
+    .audio-source-note { margin-top: 10px; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
+    /* Eşleştirme & Oyunlar */
+    .two-col-match-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin-bottom: 14px; }
+    @media (max-width: 780px) { .two-col-match-grid { grid-template-columns: 1fr; } }
+    .match-col-box { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-header { font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+    .match-item-btn {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .match-item-btn.selected-term { border-color: var(--primary); background: #ccfbf1; color: #0f766e; }
+    .match-item-btn.matched-ok { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .match-item-btn.wrong-flash { border-color: #ef4444; background: #fee2e2; }
+
+    .game-mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .game-mode-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .game-mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .visual-spot-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; margin-bottom: 14px; }
+    @media (max-width: 780px) { .visual-spot-layout { grid-template-columns: 1fr; } }
+    .spot-image-frame {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 280px;
     }
-
-    .spot-image-frame img {
-      max-width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .spot-choices-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .spot-image-frame img { max-height: 290px; max-width: 100%; border-radius: 12px; object-fit: contain; }
+    .spot-choices-list { display: flex; flex-direction: column; gap: 10px; }
 
     .memory-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
       margin-bottom: 14px;
     }
-
     .memory-card-btn {
-      height: 158px;
-      border-radius: 16px;
-      border: 2px solid #cbd5e1;
+      height: 170px;
       background: var(--surface-soft);
-      cursor: pointer;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      transition: transform 0.18s, border-color 0.2s, background 0.2s;
-      overflow: hidden;
-    }
-
-    .memory-card-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .memory-card-btn.revealed {
-      background: #fff;
-      border-color: var(--accent);
-    }
-
-    .memory-card-btn.matched {
-      background: #dcfce7;
-      border-color: var(--success);
-    }
-
-    .memory-card-btn img {
-      width: 100%;
-      height: 106px;
-      object-fit: contain;
-      border-radius: 10px;
-      margin-bottom: 6px;
-    }
-
-    .vakit-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .vakit-card {
-      text-align: left;
-      padding: 16px;
-      border-radius: 16px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    body.theme-paper .vakit-card {
-      border-color: #d6c7a9;
-    }
-
-    .vakit-card:hover,
-    .vakit-card.selected {
-      border-color: var(--primary);
-      background: #f0fdfa;
-      transform: translateY(-2px);
-    }
-
-    body.theme-paper .vakit-card:hover,
-    body.theme-paper .vakit-card.selected {
-      background: #fef3c7;
-    }
-
-    .vakit-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
       gap: 8px;
-    }
-
-    .vakit-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .vakit-total-pill {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .rekat-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .rekat-pill {
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-    }
-
-    .rekat-pill.sunnet {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .rekat-pill.farz {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .rekat-pill.vitir {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .vakit-check-box {
-      background: var(--surface-soft);
-      border: 2px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-
-    .vakit-check-box h4 {
-      font-size: 1.2rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .vakit-parts-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0 14px;
-    }
-
-    .vakit-part-btn {
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: var(--card);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
     }
+    .memory-card-btn.revealed { background: var(--card); border-color: var(--primary); }
+    .memory-card-btn.matched { border-color: #16a34a; background: #dcfce7; }
+    .memory-card-btn img { max-height: 112px; max-width: 100%; object-fit: contain; border-radius: 8px; }
 
-    .vakit-part-btn.picked {
-      border-color: var(--primary);
-      background: #ccfbf1;
-      color: var(--primary-dark);
-    }
-
-    body.theme-paper .vakit-part-btn.picked {
-      background: #fef3c7;
-      color: var(--primary-dark);
-    }
-
-    .vakit-part-btn.wrong-pick {
-      border-color: var(--danger);
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
-
-    .concept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .concept-chip {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    body.theme-paper .concept-chip {
-      border-color: #d6c7a9;
-    }
-
-    .concept-chip:hover,
-    .concept-chip.selected {
-      border-color: var(--primary);
-      background: #f0fdfa;
-      transform: translateY(-1px);
-    }
-
-    body.theme-paper .concept-chip:hover,
-    body.theme-paper .concept-chip.selected {
-      background: #fef3c7;
-    }
-
-    .concept-chip strong {
-      display: block;
-      font-size: 1.08rem;
-      color: var(--primary-dark);
-      margin-bottom: 3px;
-    }
-
-    .concept-chip span {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .concept-detail-box {
-      background: var(--surface-soft);
-      border: 2px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .concept-detail-text {
-      flex: 1;
-      min-width: 280px;
-    }
-
-    .concept-detail-text h4 {
-      font-size: 1.25rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .concept-detail-text p {
-      font-size: 1.08rem;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    .phrase-panel {
-      margin-top: 12px;
-      border-radius: 14px;
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      padding: 14px 16px;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .phrase-panel.meaning-mode {
-      background: #f0fdfa;
-      border-color: #99f6e4;
-    }
-
-    body.theme-paper .phrase-panel.meaning-mode {
-      background: #fef9c3;
-      border-color: #fde047;
-    }
-
-    .phrase-panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .phrase-mode-pill {
-      font-size: 0.84rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .phrase-panel.meaning-mode .phrase-mode-pill {
-      background: #ccfbf1;
-      color: #115e59;
-    }
-
-    .meaning-toggle-btn {
-      padding: 7px 13px;
-      border-radius: 10px;
-      border: 1.5px solid #d97706;
-      background: #fff;
-      color: #92400e;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .meaning-toggle-btn:hover {
-      background: #fef3c7;
-      transform: translateY(-1px);
-    }
-
-    .meaning-toggle-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .concept-phrase {
-      font-weight: 700;
-      color: #78350f;
-      font-size: 1.06rem;
-      line-height: 1.72;
-      white-space: pre-line;
-      animation: textSoftSwap 0.25s ease;
-    }
-
-    .phrase-panel.meaning-mode .concept-phrase {
-      color: #134e4a;
-      font-weight: 600;
-    }
-
-    body.theme-paper .phrase-panel.meaning-mode .concept-phrase {
-      color: #422006;
-    }
-
-    @keyframes textSoftSwap {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .concept-action-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .audio-source-note {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-      word-break: break-all;
-    }
-
+    /* Eksik Kelime & Sıralama */
     .cloze-sentence-box {
-      background: #fffbeb;
-      border: 2px solid #fcd34d;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
       border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      font-size: 1.22rem;
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: 700;
       line-height: 1.65;
-      color: #1e293b;
-      font-weight: 600;
-    }
-
-    .cloze-blank-pill {
-      display: inline-block;
-      min-width: 128px;
-      text-align: center;
-      padding: 2px 12px;
-      margin: 0 4px;
-      border-radius: 8px;
-      border-bottom: 3px solid #d97706;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 800;
-    }
-
-    .cloze-blank-pill.filled {
-      background: #dcfce7;
-      border-bottom-color: #16a34a;
-      color: #14532d;
-    }
-
-    .cloze-options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
       margin-bottom: 14px;
     }
-
+    .cloze-blank-pill {
+      display: inline-block;
+      min-width: 110px;
+      text-align: center;
+      border-bottom: 3px dashed var(--accent);
+      color: var(--accent);
+      padding: 0 8px;
+    }
+    .cloze-blank-pill.filled { border-bottom: none; background: #dcfce7; color: #166534; border-radius: 8px; }
+    .cloze-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .cloze-opt-btn {
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 1.08rem;
+      background: var(--card);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .cloze-opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
-    .cloze-opt-btn.correct {
-      background: #dcfce7;
-      border-color: var(--success);
-      color: #14532d;
-    }
-
-    .cloze-opt-btn.wrong {
-      background: #fee2e2;
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
-
-    .vertical-order-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0 16px;
-    }
-
-    .vertical-order-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: var(--surface-soft);
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .vertical-order-row.row-correct {
-      border-color: var(--success);
-      background: #f0fdf4;
-    }
-
-    .vertical-order-row.row-wrong {
-      border-color: var(--danger);
-      background: #fef2f2;
-    }
-
-    .vertical-order-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.1rem;
-      font-weight: 700;
       color: var(--text);
     }
+    .cloze-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .cloze-opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
 
+    .vertical-order-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .vertical-order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+    }
+    .vertical-order-row.row-correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .vertical-order-row.row-wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .vertical-order-left { display: flex; align-items: center; gap: 12px; }
     .vertical-rank-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       background: var(--primary);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
       font-weight: 800;
       flex-shrink: 0;
     }
-
-    .vertical-move-btns {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .vertical-move-btns { display: flex; gap: 6px; }
     .move-step-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
       background: var(--card);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 800;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
+      font-size: 1rem;
     }
 
-    .move-step-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #ccfbf1;
-      color: var(--primary-dark);
-    }
-
-    .move-step-btn:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-
-    .progress-bar-wrap {
-      margin-bottom: 24px;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .badge {
-      background: #ccfbf1;
-      color: var(--primary-dark);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    body.theme-paper .badge {
-      background: #fef3c7;
-      color: var(--primary-dark);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 15px;
-      background: #d1fae5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    body.theme-paper .progress-track {
-      background: #e5dac3;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
+    /* Ders Görünümü */
+    .progress-bar-wrap { margin-bottom: 18px; }
+    .progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; }
+    .progress-track { height: 10px; background: var(--border-soft); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
 
     .lesson-grid {
       display: grid;
-      grid-template-columns: 1.12fr 1.2fr;
-      gap: 30px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
       align-items: stretch;
     }
-
-    @media (max-width: 940px) {
-      .lesson-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 960px) { .lesson-grid { grid-template-columns: 1fr; } }
 
     .visual-card, .info-card {
       background: var(--card);
       border-radius: 24px;
-      padding: 30px;
-      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
       border: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.06);
     }
-
     .gender-ribbon {
-      align-self: flex-start;
+      display: inline-block;
       background: #e0f2fe;
       color: #0369a1;
-      padding: 8px 18px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 18px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
     }
-
-    .gender-ribbon.female {
-      background: #fce7f3;
-      color: #be185d;
-    }
-
+    .gender-ribbon.female { background: #fce7f3; color: #be185d; }
     .illustration-box {
-      flex: 1;
-      min-height: 430px;
+      width: 100%;
+      min-height: 360px;
       background: var(--surface-soft);
-      border: 2px dashed #cbd5e1;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 24px;
       overflow: hidden;
+      padding: 12px;
     }
+    .illustration-box img { max-width: 100%; max-height: 460px; border-radius: 14px; object-fit: contain; }
+    .placeholder-emoji { font-size: 4rem; margin-bottom: 10px; }
 
-    @keyframes stepFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slowGentleFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-4px);
-      }
-    }
-
-    .illustration-box img,
-    .illustration-box .placeholder-emoji {
-      animation: stepFadeIn 0.75s ease-out, slowGentleFloat 6.5s ease-in-out 0.75s infinite;
-    }
-
-    .illustration-box img {
-      max-width: 100%;
-      max-height: 480px;
-      object-fit: contain;
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
-    }
-
-    .placeholder-emoji {
-      font-size: 5.5rem;
-      margin-bottom: 12px;
-    }
-
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .title-row h2 {
-      font-size: 2.05rem;
-      color: var(--primary-dark);
-    }
-
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .title-row h2 { font-size: 1.85rem; color: var(--primary-dark); }
     .speak-btn {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .lesson-desc {
-      font-size: 1.35rem;
-      line-height: 1.65;
-      margin-bottom: 18px;
-    }
-
-    .gender-note-box {
-      background: var(--surface-soft);
-      border-left: 5px solid #0284c7;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      margin-bottom: 16px;
-    }
-
-    .attention-box {
-      background: #fffbeb;
-      border: 2px solid #f59e0b;
-      padding: 17px 20px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .attention-header {
-      font-weight: 800;
-      color: #b45309;
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .attention-box p {
-      font-size: 1.15rem;
-      color: #78350f;
-      line-height: 1.5;
-    }
-
-    .grade4-box {
-      background: #ecfeff;
-      border: 2px solid #06b6d4;
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin-bottom: 24px;
-    }
-
-    body.theme-paper .grade4-box {
-      background: #fef9c3;
-      border-color: #eab308;
-    }
-
-    .grade4-header {
-      font-weight: 800;
-      color: #0e7490;
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    body.theme-paper .grade4-header {
-      color: #854d0e;
-    }
-
-    .grade4-box p {
-      font-size: 1.1rem;
-      color: #164e63;
-      line-height: 1.55;
-    }
-
-    body.theme-paper .grade4-box p {
-      color: #422006;
-    }
-
-    .nav-actions {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      padding: 16px 28px;
-      border-radius: 14px;
-      border: none;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.98);
-    }
-
-    .nav-btn.primary {
       background: var(--primary);
       color: #fff;
-    }
-
-    .nav-btn.primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .nav-btn.secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    body.theme-paper .nav-btn.secondary {
-      background: #e7dec8;
-      color: #292524;
-    }
-
-    .nav-btn.puzzle-cta {
-      background: #d97706;
-      color: #fff;
-    }
-
-    .nav-btn.puzzle-cta:hover {
-      background: #b45309;
-    }
-
-    body.presentation-mode .activity-bar,
-    body.presentation-mode .class-activity-card,
-    body.presentation-mode .gender-note-box,
-    body.presentation-mode .attention-box,
-    body.presentation-mode .grade4-box {
-      display: none !important;
-    }
-
-    body.presentation-mode .main-content {
-      max-width: 1640px;
-      margin-top: 22px;
-    }
-
-    body.presentation-mode .lesson-grid {
-      grid-template-columns: 1.15fr 1fr;
-      gap: 36px;
-    }
-
-    body.presentation-mode .illustration-box {
-      min-height: 540px;
-    }
-
-    body.presentation-mode .illustration-box img {
-      max-height: 560px;
-    }
-
-    body.presentation-mode .title-row h2 {
-      font-size: 2.5rem;
-    }
-
-    body.presentation-mode .lesson-desc {
-      font-size: 1.7rem;
-      line-height: 1.75;
-    }
-
-    body.presentation-mode .speak-btn {
-      padding: 16px 26px;
-      font-size: 1.2rem;
-    }
-
-    body.presentation-mode .nav-btn {
-      padding: 20px 34px;
-      font-size: 1.3rem;
-    }
-
-    .quiz-container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--card);
-      padding: 38px;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid var(--border-soft);
-    }
-
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-      font-weight: 700;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .quiz-badge {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .tf-badge {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
-    .quiz-question {
-      font-size: 1.7rem;
-      margin-bottom: 24px;
-      line-height: 1.45;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .tf-options-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .tf-options-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .option-btn {
-      text-align: left;
-      padding: 19px 24px;
-      font-size: 1.25rem;
-      font-weight: 600;
-      background: var(--surface-soft);
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: var(--text);
-    }
-
-    .tf-btn {
-      text-align: center;
-      padding: 22px 24px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      background: var(--surface-soft);
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: var(--text);
-    }
-
-    .option-btn:hover:not(:disabled),
-    .tf-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
-    .option-btn.correct,
-    .tf-btn.correct {
-      background: #dcfce7;
-      border-color: var(--success);
-      color: #14532d;
-    }
-
-    .option-btn.wrong,
-    .tf-btn.wrong {
-      background: #fee2e2;
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
-
-    .quiz-feedback {
-      padding: 16px 20px;
+      border: none;
+      padding: 10px 18px;
       border-radius: 12px;
-      font-size: 1.18rem;
       font-weight: 700;
-      margin-bottom: 20px;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .lesson-desc { font-size: 1.18rem; line-height: 1.6; margin-bottom: 18px; }
+    .gender-note-box, .attention-box, .grade4-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
       line-height: 1.5;
     }
+    .gender-note-box { background: var(--surface-soft); border: 1px solid var(--border-soft); }
+    .attention-box { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; }
+    .attention-header { font-weight: 800; margin-bottom: 4px; }
+    .grade4-box { background: #e0f2fe; border: 1px solid #38bdf8; color: #0c4a6e; }
+    .grade4-header { font-weight: 800; margin-bottom: 4px; }
 
-    .quiz-feedback.success {
-      background: #dcfce7;
-      color: #15803d;
+    .nav-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .nav-btn {
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
     }
+    .nav-btn.primary { background: var(--primary); color: #fff; }
+    .nav-btn.secondary { background: var(--surface-soft); border: 2px solid var(--border-soft); color: var(--text); }
+    .nav-btn.puzzle-cta { background: var(--accent); color: #fff; }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .quiz-feedback.error {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #92400e;
+    /* Quiz Görünümü */
+    .quiz-container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 26px;
+      border: 1px solid var(--border-soft);
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     }
-
-    .quiz-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .quiz-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 22px; font-weight: 700; }
+    .quiz-question { font-size: 1.65rem; line-height: 1.4; color: var(--primary-dark); margin-bottom: 22px; }
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
     }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .tf-options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .tf-btn {
+      padding: 20px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tf-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .tf-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .quiz-feedback { margin-top: 18px; padding: 14px 18px; border-radius: 12px; font-weight: 700; font-size: 1.04rem; }
+    .quiz-feedback.success { background: #dcfce7; color: #166534; }
+    .quiz-feedback.error { background: #fef3c7; color: #92400e; }
+    .quiz-footer { display: flex; justify-content: space-between; margin-top: 24px; flex-wrap: wrap; gap: 12px; }
 
+    /* Yapboz Görünümü */
     .puzzle-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
-
-    .puzzle-header h2 {
-      font-size: 1.9rem;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .puzzle-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
+    .puzzle-header h2 { font-size: 1.9rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .puzzle-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .puzzle-select {
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-radius: 12px;
       border: 2px solid var(--primary);
       background: var(--card);
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--primary-dark);
       cursor: pointer;
     }
-
     .puzzle-layout {
       display: grid;
       grid-template-columns: 1.75fr 1fr;
-      gap: 32px;
+      gap: 28px;
       align-items: center;
       max-width: 1480px;
       margin: 0 auto;
     }
-
-    @media (max-width: 1080px) {
-      .puzzle-layout {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 1080px) { .puzzle-layout { grid-template-columns: 1fr; } }
 
     .puzzle-board-wrapper {
       background: var(--card);
-      padding: 22px;
+      padding: 20px;
       border-radius: 26px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
       border: 1px solid var(--border-soft);
     }
-
     .puzzle-board {
       position: relative;
       width: 100%;
-      min-height: 510px;
+      min-height: 480px;
       aspect-ratio: 16 / 10;
       border-radius: 16px;
       background-size: cover;
@@ -1448,7 +702,6 @@
       overflow: hidden;
       border: 3px solid #e2e8f0;
     }
-
     .board-grid-overlay {
       position: relative;
       width: 100%;
@@ -1457,7 +710,6 @@
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(2, 1fr);
     }
-
     .board-cell {
       position: relative;
       width: 100%;
@@ -1468,74 +720,28 @@
       justify-content: center;
       text-align: center;
       user-select: none;
-      transition: background-color 0.2s ease, box-shadow 0.35s ease;
     }
-
     .board-cell.locked-cell {
       background: linear-gradient(135deg, rgba(15, 118, 110, 0.94), rgba(17, 94, 89, 0.96));
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       padding: 12px;
     }
-
     body.theme-paper .board-cell.locked-cell {
       background: linear-gradient(135deg, rgba(133, 77, 14, 0.93), rgba(113, 63, 18, 0.96));
     }
-
-    .board-cell.locked-cell small {
-      font-size: 0.85rem;
-      opacity: 0.9;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
     .board-cell.drop-cell {
       background: rgba(254, 243, 199, 0.88);
       border: 2px dashed var(--accent);
       color: #92400e;
       font-weight: 800;
-      font-size: 1.1rem;
-      padding: 12px;
+      font-size: 1.08rem;
       cursor: pointer;
     }
-
-    .board-cell.drop-cell small {
-      font-size: 0.82rem;
-      margin-top: 3px;
-      color: #b45309;
-    }
-
-    .board-cell.drag-over {
-      background: rgba(253, 230, 138, 0.96);
-      box-shadow: inset 0 0 0 3px #d97706;
-    }
-
-    .board-cell.placed-cell {
-      background: transparent;
-      border: none;
-    }
-
-    @keyframes pieceRevealGlow {
-      0% {
-        box-shadow: inset 0 0 0 6px rgba(254, 240, 138, 0.98), 0 0 28px rgba(250, 204, 21, 0.9);
-        background-color: rgba(254, 249, 195, 0.45);
-      }
-      65% {
-        box-shadow: inset 0 0 0 3px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.45);
-        background-color: rgba(220, 252, 231, 0.14);
-      }
-      100% {
-        box-shadow: none;
-        background-color: transparent;
-      }
-    }
-
-    .board-cell.placed-cell.just-revealed {
-      animation: pieceRevealGlow 1.5s ease-out forwards;
-    }
-
+    .board-cell.drag-over { background: rgba(253, 230, 138, 0.96); box-shadow: inset 0 0 0 3px #d97706; }
+    .board-cell.placed-cell { background: transparent; border: none; }
     .placed-check-pill {
       position: absolute;
       bottom: 10px;
@@ -1548,85 +754,39 @@
       border-radius: 999px;
       pointer-events: none;
     }
+    .board-jigsaw-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
 
-    .board-jigsaw-lines {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .puzzle-side-column {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
+    .puzzle-side-column { display: flex; flex-direction: column; gap: 18px; }
     .tray-card, .puzzle-info-panel {
       background: var(--card);
-      padding: 26px;
+      padding: 22px;
       border-radius: 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
       border: 1px solid var(--border-soft);
-      transition: all 0.3s ease;
     }
-
     .puzzle-info-panel.completed-showcase {
       background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
       border: 2px solid #f59e0b;
-      box-shadow: 0 14px 32px rgba(217, 119, 6, 0.22);
     }
-
-    .tray-card h3 {
-      font-size: 1.35rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
     .tray-pieces {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
-      gap: 14px;
-      min-height: 112px;
+      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+      gap: 12px;
+      min-height: 108px;
       align-items: center;
       justify-items: center;
-      padding: 4px;
     }
-
     .tray-piece-card {
       position: relative;
-      width: 148px;
-      height: 100px;
+      width: 140px;
+      height: 94px;
       border-radius: 12px;
       border: 3px solid var(--accent);
-      background-size: 300% 200%;
       background-repeat: no-repeat;
       cursor: grab;
-      touch-action: none;
-      user-select: none;
-      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.24);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
       overflow: hidden;
     }
-
-    .tray-piece-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .tray-piece-card:active,
-    .tray-piece-card.dragging {
-      cursor: grabbing;
-      transform: scale(1.05);
-      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .tray-piece-card.selected-piece {
-      outline: 4px solid #0f766e;
-      transform: scale(1.04);
-    }
-
+    .tray-piece-card.selected-piece { outline: 4px solid #0f766e; }
     .piece-num-pill {
       position: absolute;
       top: 6px;
@@ -1637,68 +797,24 @@
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
-      pointer-events: none;
     }
-
     .tray-empty {
       grid-column: 1 / -1;
       width: 100%;
       background: var(--surface-soft);
       border: 2px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 1rem;
       font-weight: 600;
     }
-
-    .puzzle-status-toast {
-      margin-top: 12px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      min-height: 22px;
-      color: var(--primary-dark);
-      line-height: 1.45;
-    }
-
-    .puzzle-info-panel h3 {
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      color: var(--primary-dark);
-    }
-
-    .small-hint {
-      color: var(--muted);
-      margin: 12px 0 20px;
-      line-height: 1.55;
-      font-size: 1.02rem;
-    }
-
-    .quick-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .success-badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
-      margin-bottom: 12px;
-    }
-
-    .puzzle-location {
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
-      font-size: 1.1rem;
-    }
-
-    .puzzle-story {
-      font-size: 1.18rem;
-      line-height: 1.65;
-    }
+    .puzzle-status-toast { margin-top: 10px; font-size: 1rem; font-weight: 700; min-height: 22px; color: var(--primary-dark); }
+    .small-hint { color: var(--muted); margin: 10px 0 16px; line-height: 1.5; }
+    .quick-links { display: flex; flex-direction: column; gap: 10px; }
+    .success-badge { background: #dcfce7; color: #15803d; margin-bottom: 10px; }
+    .puzzle-location { font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .puzzle-story { font-size: 1.1rem; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -1753,6 +869,9 @@
       <div class="activity-bar">
         <span class="badge">✨ Sınıf Etkinlikleri & Oyunlar</span>
         <div class="activity-buttons">
+          <button class="activity-toggle-btn" id="btnToggleScriptures" onclick="toggleActivityPanel('scriptures')">
+            📜 Ayetler & Hadisler
+          </button>
           <button class="activity-toggle-btn" id="btnToggleVakits" onclick="toggleActivityPanel('vakits')">
             🕰️ Namaz Vakitleri & Rekatlar
           </button>
@@ -1773,6 +892,17 @@
           </button>
         </div>
       </div>
+
+      <section class="class-activity-card hidden" id="scripturesCard">
+        <h3>📜 Namaz ve Abdest ile İlgili Ayetler & Hadis-i Şerifler</h3>
+        <p class="tray-desc">Sınıf sohbeti ve değerler eğitimi için konuya göre filtreleyebilir veya kartları sesli dinleyebilirsin.</p>
+        <div class="scripture-filter-row">
+          <button class="game-mode-btn active" id="btnFilterScriptureAll" onclick="setScriptureFilter('all')">Tümü</button>
+          <button class="game-mode-btn" id="btnFilterScriptureAbdest" onclick="setScriptureFilter('abdest')">💧 Abdest</button>
+          <button class="game-mode-btn" id="btnFilterScriptureNamaz" onclick="setScriptureFilter('namaz')">🤲 Namaz</button>
+        </div>
+        <div class="scripture-cards-grid" id="scriptureCardsGrid"></div>
+      </section>
 
       <section class="class-activity-card hidden" id="vakitsCard">
         <h3>🕰️ Namaz Vakitleri & Rekat Sayacı Mini Rehberi</h3>
@@ -1948,6 +1078,17 @@
           </div>
         </div>
       </div>
+
+      <section class="class-activity-card" style="margin-top: 24px;" id="lessonScripturesShowcase">
+        <h3>📜 Namaz ve Abdest ile İlgili Ayetler & Hadis-i Şerifler</h3>
+        <p class="tray-desc">Ders ekranının altındaki bu köşeden ayet ve hadisleri kolayca okuyabilir, filtreleyebilir veya sesli dinleyebilirsin.</p>
+        <div class="scripture-filter-row">
+          <button class="game-mode-btn active" id="btnShowcaseFilterAll" onclick="setShowcaseScriptureFilter('all')">Tümü</button>
+          <button class="game-mode-btn" id="btnShowcaseFilterAbdest" onclick="setShowcaseScriptureFilter('abdest')">💧 Abdest</button>
+          <button class="game-mode-btn" id="btnShowcaseFilterNamaz" onclick="setShowcaseScriptureFilter('namaz')">🤲 Namaz</button>
+        </div>
+        <div class="scripture-cards-grid" id="showcaseScriptureGrid"></div>
+      </section>
     </main>
 
     <main class="main-content hidden" id="quizView">
@@ -2034,6 +1175,65 @@
     const supabaseClient = (window.supabase && window.supabase.createClient)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
+
+    const SCRIPTURE_CARDS = [
+      {
+        kind: "ayet",
+        kindLabel: "📖 Ayet-i Kerime",
+        topic: "abdest",
+        topicLabel: "💧 Abdest & Temizlik",
+        text: "“Ey iman edenler! Namaza kalkacağınız zaman yüzlerinizi ve dirseklerinize kadar ellerinizi yıkayın; başlarınızı mesh edin ve topuklarınıza kadar ayaklarınızı yıkayın.”",
+        source: "Mâide Sûresi, 5:6"
+      },
+      {
+        kind: "hadis",
+        kindLabel: "🌙 Hadis-i Şerif",
+        topic: "abdest",
+        topicLabel: "💧 Abdest & Temizlik",
+        text: "“Temizlik imanın yarısıdır.”",
+        source: "Müslim, Tahâret, 1"
+      },
+      {
+        kind: "hadis",
+        kindLabel: "🌙 Hadis-i Şerif",
+        topic: "abdest",
+        topicLabel: "💧 Abdest & Temizlik",
+        text: "“Kim güzelce abdest alırsa, günahları vücudundan, hatta tırnaklarının altından bile çıkıp gider.”",
+        source: "Müslim, Tahâret, 3"
+      },
+      {
+        kind: "ayet",
+        kindLabel: "📖 Ayet-i Kerime",
+        topic: "namaz",
+        topicLabel: "🤲 Namaz",
+        text: "“Namazı dosdoğru kılın, zekâtı verin ve rükû edenlerle birlikte rükû edin.”",
+        source: "Bakara Sûresi, 2:43"
+      },
+      {
+        kind: "ayet",
+        kindLabel: "📖 Ayet-i Kerime",
+        topic: "namaz",
+        topicLabel: "🤲 Namaz",
+        text: "“Muhakkak ki namaz, hayasızlıktan ve kötülükten alıkoyar.”",
+        source: "Ankebût Sûresi, 29:45"
+      },
+      {
+        kind: "hadis",
+        kindLabel: "🌙 Hadis-i Şerif",
+        topic: "namaz",
+        topicLabel: "🤲 Namaz",
+        text: "“Gözümün nuru namazda kılındı.”",
+        source: "Nesâî, İşretü'n-Nisâ, 1"
+      },
+      {
+        kind: "hadis",
+        kindLabel: "🌙 Hadis-i Şerif",
+        topic: "namaz",
+        topicLabel: "🤲 Namaz",
+        text: "“Beni namaz kılarken nasıl görüyorsanız öyle namaz kılın.”",
+        source: "Buhârî, Ezân, 18"
+      }
+    ];
 
     const FALLBACK_LESSONS = [
       {
@@ -2127,36 +1327,12 @@
     ];
 
     const CONCEPT_MATCH_PAIRS = [
-      {
-        id: "mazmaza",
-        term: "Mazmaza",
-        definition: "Abdestte ağza sağ elle su verip çalkalama işlemidir."
-      },
-      {
-        id: "istinsak",
-        term: "İstinşak",
-        definition: "Abdestte burna sağ elle su çekip sol elle temizleme işlemidir."
-      },
-      {
-        id: "kible",
-        term: "Kıble",
-        definition: "Namaz kılarken yöneldiğimiz Mekke'deki Kâbe yönüdür."
-      },
-      {
-        id: "kavme",
-        term: "Kavme",
-        definition: "Rükûdan doğrulup ayakta sakin ve dik durduğumuz aşamadır."
-      },
-      {
-        id: "celse",
-        term: "Celse",
-        definition: "İki secde arasında kısa süre yapılan ara oturuştur."
-      },
-      {
-        id: "tadil-i-erkan",
-        term: "Ta'dîl-i Erkân",
-        definition: "Namaz duruşlarında acele etmeden, sakin ve tam durmaktır."
-      }
+      { id: "mazmaza", term: "Mazmaza", definition: "Abdestte ağza sağ elle su verip çalkalama işlemidir." },
+      { id: "istinsak", term: "İstinşak", definition: "Abdestte burna sağ elle su çekip sol elle temizleme işlemidir." },
+      { id: "kible", term: "Kıble", definition: "Namaz kılarken yöneldiğimiz Mekke'deki Kâbe yönüdür." },
+      { id: "kavme", term: "Kavme", definition: "Rükûdan doğrulup ayakta sakin ve dik durduğumuz aşamadır." },
+      { id: "celse", term: "Celse", definition: "İki secde arasında kısa süre yapılan ara oturuştur." },
+      { id: "tadil-i-erkan", term: "Ta'dîl-i Erkân", definition: "Namaz duruşlarında acele etmeden, sakin ve tam durmaktır." }
     ];
 
     const GRADE4_FUN_FACTS = {
@@ -2481,6 +1657,9 @@
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
 
+    let activeScriptureFilter = "all";
+    let activeShowcaseFilter = "all";
+
     let selectedVakitId = NAMAZ_VAKITLERI[0].id;
     let pickedVakitParts = [];
     let vakitPartFeedbackMap = {};
@@ -2542,6 +1721,69 @@
 
     function getQuestionKey(q, idx) {
       return `${q.module || "genel"}::${q.question_text || idx}`;
+    }
+
+    function buildScriptureCardElement(item) {
+      const card = document.createElement("div");
+      card.className = "scripture-card";
+      card.innerHTML = `
+        <div>
+          <div class="scripture-card-top" style="margin-bottom: 10px;">
+            <span class="scripture-type-pill ${item.kind}">${item.kindLabel}</span>
+            <span class="scripture-topic-pill">${item.topicLabel}</span>
+          </div>
+          <p class="scripture-quote">${item.text}</p>
+        </div>
+        <div class="scripture-footer">
+          <span class="scripture-source">${item.source}</span>
+          <button class="mini-speak-btn" type="button">🔊 Sesli Oku</button>
+        </div>
+      `;
+      const speakBtn = card.querySelector(".mini-speak-btn");
+      speakBtn.onclick = () => {
+        playExternalOrSpeech("", [item.kindLabel, item.text, `Kaynak: ${item.source}`]);
+      };
+      return card;
+    }
+
+    function setScriptureFilter(filterVal) {
+      activeScriptureFilter = filterVal;
+      document.getElementById("btnFilterScriptureAll").classList.toggle("active", filterVal === "all");
+      document.getElementById("btnFilterScriptureAbdest").classList.toggle("active", filterVal === "abdest");
+      document.getElementById("btnFilterScriptureNamaz").classList.toggle("active", filterVal === "namaz");
+      renderScriptureCards();
+    }
+
+    function renderScriptureCards() {
+      const grid = document.getElementById("scriptureCardsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const items = activeScriptureFilter === "all"
+        ? SCRIPTURE_CARDS
+        : SCRIPTURE_CARDS.filter(item => item.topic === activeScriptureFilter);
+
+      items.forEach(item => grid.appendChild(buildScriptureCardElement(item)));
+    }
+
+    function setShowcaseScriptureFilter(filterVal) {
+      activeShowcaseFilter = filterVal;
+      document.getElementById("btnShowcaseFilterAll").classList.toggle("active", filterVal === "all");
+      document.getElementById("btnShowcaseFilterAbdest").classList.toggle("active", filterVal === "abdest");
+      document.getElementById("btnShowcaseFilterNamaz").classList.toggle("active", filterVal === "namaz");
+      renderShowcaseScriptures();
+    }
+
+    function renderShowcaseScriptures() {
+      const grid = document.getElementById("showcaseScriptureGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const items = activeShowcaseFilter === "all"
+        ? SCRIPTURE_CARDS
+        : SCRIPTURE_CARDS.filter(item => item.topic === activeShowcaseFilter);
+
+      items.forEach(item => grid.appendChild(buildScriptureCardElement(item)));
     }
 
     function resizeDrawCanvas() {
@@ -3106,11 +2348,11 @@
         btn.classList.toggle("active", isPresentationMode);
       }
       if (isPresentationMode) {
-        ["vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
+        ["scripturesCard", "vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
-        ["btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+        ["btnToggleScriptures", "btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
           const b = document.getElementById(id);
           if (b) b.classList.remove("active");
         });
@@ -3124,6 +2366,7 @@
       }
 
       const panels = {
+        scriptures: { card: "scripturesCard", btn: "btnToggleScriptures", onOpen: renderScriptureCards },
         vakits: { card: "vakitsCard", btn: "btnToggleVakits", onOpen: renderVakitsGuide },
         concepts: { card: "conceptsCard", btn: "btnToggleConcepts", onOpen: renderConceptCards },
         matchingPairs: { card: "matchingPairsCard", btn: "btnToggleMatchingPairs", onOpen: resetConceptPairsGame },
@@ -3577,6 +2820,8 @@
       allQuestions = dbQuestions;
 
       renderPuzzleSelector();
+      renderScriptureCards();
+      renderShowcaseScriptures();
       renderVakitsGuide();
       renderConceptCards();
       resetConceptPairsGame();
