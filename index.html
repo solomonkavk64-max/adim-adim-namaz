@@ -1074,6 +1074,237 @@
     .success-badge { background: #dcfce7; color: #15803d; margin-bottom: 10px; }
     .puzzle-location { font-weight: 700; color: var(--accent); margin-bottom: 10px; }
     .puzzle-story { font-size: 1.1rem; line-height: 1.6; }
+
+    /* 2 GRUPLU OYUNLAR (Bayrak Yarışı, Sıcak Patates, Yapboz Kapışması) */
+    .team-banner-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .team-banner-grid { grid-template-columns: 1fr; } }
+    .team-pill-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      transition: all 0.2s ease;
+    }
+    .team-pill-card.team-a { border-color: #38bdf8; background: #e0f2fe; color: #0369a1; }
+    .team-pill-card.team-b { border-color: #fb7185; background: #ffe4e6; color: #be123c; }
+    .team-pill-card.active-turn {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px #f59e0b;
+    }
+    .team-score-badge {
+      background: rgba(255,255,255,0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    /* Bayrak Yarışı / Halat Çekme */
+    .tug-track-wrap {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+    .tug-track-labels {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .tug-track {
+      position: relative;
+      height: 28px;
+      background: linear-gradient(90deg, #0284c7 0%, #bae6fd 35%, #f1f5f9 50%, #fecdd3 65%, #e11d48 100%);
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+    .tug-step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      z-index: 1;
+    }
+    .tug-flag-marker {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.1rem;
+      transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.28));
+    }
+    .flag-q-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .flag-q-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .flag-opts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    /* Sıcak Patates (15 Sn) */
+    .potato-arena {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .potato-timer-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #fef3c7;
+      border: 6px solid #f59e0b;
+      color: #92400e;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .potato-timer-ring.danger {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .potato-task-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 12px auto 16px;
+      max-width: 760px;
+    }
+    .potato-hint-text {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Yapboz Kapışması (2 Takımlı) */
+    .battle-boards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .battle-boards-grid { grid-template-columns: 1fr; } }
+    .battle-team-box {
+      background: var(--surface-soft);
+      border: 3px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 14px;
+    }
+    .battle-team-box.team-a-box { border-color: #0284c7; }
+    .battle-team-box.team-b-box { border-color: #e11d48; }
+    .battle-team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .battle-mini-board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      border: 2px solid #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .battle-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: all 0.25s ease;
+    }
+    .battle-cell.locked {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.92), rgba(17, 94, 89, 0.96));
+      color: #fff;
+    }
+    .battle-team-box.team-b-box .battle-cell.locked {
+      background: linear-gradient(135deg, rgba(190, 18, 60, 0.92), rgba(159, 18, 57, 0.96));
+    }
+    .battle-cell.open {
+      background: transparent;
+      color: transparent;
+    }
+    .battle-story-box {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #166534;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .battle-question-card {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    .battle-winner-banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -1133,6 +1364,15 @@
           </button>
           <button class="activity-toggle-btn new-highlight" id="btnToggleErrorHunter" onclick="toggleActivityPanel('errorHunter')">
             🕵️ Hata Avcısı (2 Sn!)
+          </button>
+          <button class="activity-toggle-btn new-highlight" id="btnToggleFlagRace" onclick="toggleActivityPanel('flagRace')">
+            🚩 Bayrak Yarışı (2 Grup)
+          </button>
+          <button class="activity-toggle-btn new-highlight" id="btnToggleHotPotato" onclick="toggleActivityPanel('hotPotato')">
+            💣 Sıcak Patates (15 Sn!)
+          </button>
+          <button class="activity-toggle-btn new-highlight" id="btnTogglePuzzleBattle" onclick="toggleActivityPanel('puzzleBattle')">
+            ⚔️ Yapboz Kapışması (2 Grup)
           </button>
           <button class="activity-toggle-btn" id="btnToggleScriptures" onclick="toggleActivityPanel('scriptures')">
             📜 Ayetler & Hadisler
@@ -1208,6 +1448,150 @@
               🔄 Karıştır ve Sıfırla
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- YENİ: 2 GRUPLU BAYRAK YARIŞI / HALAT ÇEKME -->
+      <section class="class-activity-card hidden" id="flagRaceCard">
+        <div class="class-card-head">
+          <h3>🚩 Bayrak Yarışı / Halat Çekme (A vs B Grubu)</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('flagRace')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          Sırayla A ve B gruplarına Hata Avcısı, Eksik Kelime ve Çoktan Seçmeli sorular gelir. Doğru bilen bayrağı kendi tarafına <strong>1 adım</strong> çeker; yanlış bilirse hak karşı gruba geçer. <strong>5 adım</strong> çeken kazanır!
+        </p>
+
+        <div class="team-banner-grid">
+          <div class="team-pill-card team-a active-turn" id="flagTeamAPill">
+            <span>🔵 A Grubu</span>
+            <span class="team-score-badge" id="flagPosLabelA">0 / 5</span>
+          </div>
+          <div style="text-align:center; font-weight:900; font-size:1.1rem; color:var(--primary-dark);" id="flagTurnBanner">
+            Sıra: A Grubu
+          </div>
+          <div class="team-pill-card team-b" id="flagTeamBPill">
+            <span>🔴 B Grubu</span>
+            <span class="team-score-badge" id="flagPosLabelB">0 / 5</span>
+          </div>
+        </div>
+
+        <div class="tug-track-wrap">
+          <div class="tug-track-labels">
+            <span style="color:#0369a1;">⬅️ A Grubu Kalesi (-5)</span>
+            <span>🌙 Merkez (0)</span>
+            <span style="color:#be123c;">B Grubu Kalesi (+5) ➡️</span>
+          </div>
+          <div class="tug-track">
+            <span class="tug-step-dot"></span><span class="tug-step-dot"></span><span class="tug-step-dot"></span>
+            <span class="tug-step-dot"></span><span class="tug-step-dot"></span><span class="tug-step-dot"></span>
+            <span class="tug-step-dot"></span><span class="tug-step-dot"></span><span class="tug-step-dot"></span>
+            <span class="tug-step-dot"></span><span class="tug-step-dot"></span>
+            <div class="tug-flag-marker" id="tugFlagMarker">🚩</div>
+          </div>
+        </div>
+
+        <div id="flagWinnerBanner" class="battle-winner-banner hidden"></div>
+
+        <div class="flag-q-box" id="flagQuestionBox">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span class="badge" id="flagQTypeBadge">Soru Tipi</span>
+            <span style="font-size:0.9rem; font-weight:700; color:var(--muted);" id="flagStealNotice"></span>
+          </div>
+          <div class="flag-q-text" id="flagQText"></div>
+          <div class="flag-opts-grid" id="flagQOptions"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="puzzle-status-toast" id="flagFeedback" style="margin-top:0;"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="nav-btn secondary" style="padding:10px 18px; font-size:0.98rem;" onclick="resetFlagRace()">
+              🔄 Yarışı Sıfırla
+            </button>
+            <button class="nav-btn primary" style="padding:10px 18px; font-size:0.98rem;" id="btnFlagNext" onclick="nextFlagQuestion()">
+              ➡️ Sonraki Soru
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- YENİ: 2 GRUPLU SICAK PATATES (15 SANİYE) -->
+      <section class="class-activity-card hidden" id="hotPotatoCard">
+        <div class="class-card-head">
+          <h3>💣 Sıcak Patates / 15 Saniye Yarışması (2 Grup)</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('hotPotato')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          2 grup arasında sırayla dönen <strong>15 saniyelik</strong> sayaçla hızlı mini görevler! Süre bitmeden doğru yapan grup puan alır ve sıra hızla diğer gruba geçer.
+        </p>
+
+        <div class="team-banner-grid">
+          <div class="team-pill-card team-a active-turn" id="potatoTeamAPill">
+            <span>🔵 A Grubu</span>
+            <span class="team-score-badge" id="potatoScoreA">0 Puan</span>
+          </div>
+          <div style="text-align:center; font-weight:900; font-size:1.1rem; color:var(--primary-dark);" id="potatoTurnBanner">
+            Sıra: A Grubu
+          </div>
+          <div class="team-pill-card team-b" id="potatoTeamBPill">
+            <span>🔴 B Grubu</span>
+            <span class="team-score-badge" id="potatoScoreB">0 Puan</span>
+          </div>
+        </div>
+
+        <div class="potato-arena">
+          <div class="potato-timer-ring" id="potatoTimerRing">15</div>
+          <div class="potato-task-card" id="potatoTaskText">Başlamak için "Görevi Başlat" butonuna bas!</div>
+          <p class="potato-hint-text" id="potatoHintText">Öğretmen değerlendirmeli hızlı görevler veya sınıf içi sözlü yarışma için idealdir.</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+            <button class="nav-btn primary" onclick="startPotatoRound()">⏱️ Görevi Başlat / Yeni Görev</button>
+            <button class="nav-btn" style="background:#16a34a; color:#fff;" onclick="markPotatoResult(true)">✅ Doğru! (+1 Puan & Geç)</button>
+            <button class="nav-btn" style="background:#ef4444; color:#fff;" onclick="markPotatoResult(false)">❌ Pas / Bilemedi (Geç)</button>
+            <button class="nav-btn secondary" onclick="resetHotPotato()">🔄 Sıfırla</button>
+          </div>
+        </div>
+        <div class="puzzle-status-toast" id="potatoFeedback"></div>
+      </section>
+
+      <!-- YENİ: 2 TAKIMLI YAPBOZ KAPIŞMASI -->
+      <section class="class-activity-card hidden" id="puzzleBattleCard">
+        <div class="class-card-head">
+          <h3>⚔️ Yapboz Kapışması (2 Takımlı 3x2 Tahta)</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('puzzleBattle')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          Solda <strong>A Grubu</strong>, sağda <strong>B Grubu</strong> cami yapbozu! Her grup kendi sorusunu çözdükçe 1 parça açılır. <strong>6 parçayı</strong> ilk tamamlayıp caminin hikayesini açan takım şampiyon olur!
+        </p>
+
+        <div id="battleWinnerBanner" class="battle-winner-banner hidden"></div>
+
+        <div class="battle-boards-grid">
+          <div class="battle-team-box team-a-box" id="battleBoxA">
+            <div class="battle-team-head">
+              <span style="color:#0369a1;">🔵 A Grubu — <span id="battleTitleA">Selimiye Camii</span></span>
+              <span class="badge" id="battleCountA">0 / 6</span>
+            </div>
+            <div class="battle-mini-board" id="battleBoardA"></div>
+            <div id="battleStoryA" class="battle-story-box hidden"></div>
+          </div>
+
+          <div class="battle-team-box team-b-box" id="battleBoxB">
+            <div class="battle-team-head">
+              <span style="color:#be123c;">🔴 B Grubu — <span id="battleTitleB">Sultanahmet Camii</span></span>
+              <span class="badge" id="battleCountB">0 / 6</span>
+            </div>
+            <div class="battle-mini-board" id="battleBoardB"></div>
+            <div id="battleStoryB" class="battle-story-box hidden"></div>
+          </div>
+        </div>
+
+        <div class="battle-question-card" id="battleQuestionCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span class="badge" id="battleTurnBadge">Sıra: 🔵 A Grubu</span>
+            <button class="mini-speak-btn" type="button" onclick="resetPuzzleBattle()">🔄 Yeni Kapışma Başlat</button>
+          </div>
+          <div class="flag-q-text" id="battleQText"></div>
+          <div class="flag-opts-grid" id="battleQOptions"></div>
+          <div class="puzzle-status-toast" id="battleFeedback"></div>
         </div>
       </section>
 
@@ -1586,28 +1970,30 @@
       { id: "kade", icon: "🪑", title: "Ka'de-i Ahîre", short: "Son oturuşta duaları okumak", type: "inner" }
     ];
 
-    /* HATA AVCISI (2 Saniyelik Detay Kartları) */
+    /* HATA AVCISI (2 Saniyelik Detay Kartları - Karaktere Göre Dinamik İsim & Görsel Uyumlu) */
     const ERROR_HUNTER_CASES = [
       {
         id: "h-1",
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdeerkek.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdekiz.jpeg",
         caption: "Secde Duruşu İncelemesi",
-        clue: "“Ömer secdeye gittiğinde sadece alnını seccadeye değdirdi, burnunu ise yukarıda tuttu ve dirseklerini yere serdi.”",
+        maleClue: "“Ömer secdeye gittiğinde sadece alnını seccadeye değdirdi, burnunu ise yukarıda tuttu ve dirseklerini yere serdi.”",
+        femaleClue: "“Ayşe secdeye gittiğinde sadece alnını seccadeye değdirdi, burnunu ise yukarıda tuttu ve aceleyle kalktı.”",
         options: [
-          "Burnun yere değmemesi ve dirseklerin yere serilmesi",
+          "Burnun yere değmemesi ve duruşun bozulması",
           "Ellerin omuz hizasında açılması",
           "Secdede 3 defa tesbih okunması"
         ],
         correctIndex: 0,
-        explanation: "Doğru tespit! Secdede alın ve burun birlikte seccadeye değmelidir; ayrıca erkeklerde dirsekler yere serilmeden düzgün duruş korunur."
+        explanation: "Doğru tespit! Secdede alın ve burun birlikte seccadeye değmelidir; ayrıca acele etmeden düzgün duruş korunmalıdır."
       },
       {
         id: "h-2",
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmeerkek.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmekiz.jpeg",
         caption: "Rükûdan Doğrulma (Kavme) İncelemesi",
-        clue: "“Elif rükûdan kalkarken tam doğrulmadan ve sırtını dikleştirmeden hemen secdeye indi.”",
+        maleClue: "“Enes rükûdan kalkarken tam doğrulmadan ve sırtını dikleştirmeden hemen secdeye indi.”",
+        femaleClue: "“Elif rükûdan kalkarken tam doğrulmadan ve sırtını dikleştirmeden hemen secdeye indi.”",
         options: [
           "Rükûdan sonra kıbleye dönülmemesi",
           "Kavme (tam doğrulup sakin durma) aşamasının atlanması",
@@ -1621,7 +2007,8 @@
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-erkek.jpg.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-kiz.jpg.jpeg",
         caption: "Abdestte Elleri Yıkama İncelemesi",
-        clue: "“Yusuf aceleyle abdest alırken musluğu sonuna kadar açık bıraktı ve parmak aralarını hiç ovmadan ellerini sudan çekti.”",
+        maleClue: "“Yusuf aceleyle abdest alırken musluğu sonuna kadar açık bıraktı ve parmak aralarını hiç ovmadan ellerini sudan çekti.”",
+        femaleClue: "“Merve aceleyle abdest alırken musluğu sonuna kadar açık bıraktı ve parmak aralarını hiç ovmadan ellerini sudan çekti.”",
         options: [
           "Suyu israf etmesi ve parmak aralarının kuru kalması",
           "Eûzü Besmele ile başlaması",
@@ -1635,7 +2022,8 @@
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirierkek.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirikiz.jpeg",
         caption: "Kıyam ve Bakış Yönü İncelemesi",
-        clue: "“Zeynep kıyamda dururken etrafındaki arkadaşlarına ve tavandaki lambalara bakmaya başladı.”",
+        maleClue: "“Hamza kıyamda dururken etrafındaki arkadaşlarına ve tavandaki lambalara bakmaya başladı.”",
+        femaleClue: "“Zeynep kıyamda dururken etrafındaki arkadaşlarına ve tavandaki lambalara bakmaya başladı.”",
         options: [
           "Ellerini bağlayarak durması",
           "Gözlerin secde yerine değil etrafa ve tavana bakması",
@@ -1649,7 +2037,8 @@
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukuerkek.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukukiz.jpeg",
         caption: "Rükû Duruşu İncelemesi",
-        clue: "“Kerem rükûya eğildiğinde ellerini dizlerine koymak yerine kollarını yana salladı ve sırtını dik tutmadı.”",
+        maleClue: "“Kerem rükûya eğildiğinde ellerini dizlerine koymak yerine kollarını yana salladı ve sırtını dik tutmadı.”",
+        femaleClue: "“Zehra rükûya eğildiğinde ellerini dizlerine koymak yerine kollarını yana salladı ve sırtını dik tutmadı.”",
         options: [
           "Ellerin dizlere konmaması ve duruşun aceleyle bozulması",
           "Sübhâne rabbiyel'azîm okunması",
@@ -1663,7 +2052,8 @@
         maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamerkek.jpeg",
         femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamkiz.jpeg",
         caption: "Selam Verme İncelemesi",
-        clue: "“Ali namazı bitirirken önce sola döndü, sağ tarafa ise hiç selam vermeden ayağa kalktı.”",
+        maleClue: "“Ali namazı bitirirken önce sola döndü, sağ tarafa ise hiç selam vermeden ayağa kalktı.”",
+        femaleClue: "“Betül namazı bitirirken önce sola döndü, sağ tarafa ise hiç selam vermeden ayağa kalktı.”",
         options: [
           "Önce sağa sonra sola dönerek selam verilmemesi",
           "Esselâmü aleyküm ve rahmetüllâh denmesi",
@@ -2399,7 +2789,7 @@
       const imgEl = document.getElementById("hunterSceneImg");
       imgEl.src = currentGender === "female" ? c.femaleImg : c.maleImg;
       document.getElementById("hunterSceneCaption").textContent = c.caption;
-      document.getElementById("hunterClueText").textContent = c.clue;
+      document.getElementById("hunterClueText").textContent = currentGender === "female" ? c.femaleClue : c.maleClue;
 
       const revealBox = document.getElementById("hunterRevealBox");
       revealBox.classList.add("hidden");
@@ -3113,11 +3503,11 @@
         btn.classList.toggle("active", isPresentationMode);
       }
       if (isPresentationMode) {
-        ["conditionsCard", "errorHunterCard", "scripturesCard", "vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
+        ["conditionsCard", "errorHunterCard", "flagRaceCard", "hotPotatoCard", "puzzleBattleCard", "scripturesCard", "vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
-        ["btnToggleConditions", "btnToggleErrorHunter", "btnToggleScriptures", "btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+        ["btnToggleConditions", "btnToggleErrorHunter", "btnToggleFlagRace", "btnToggleHotPotato", "btnTogglePuzzleBattle", "btnToggleScriptures", "btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
           const b = document.getElementById(id);
           if (b) b.classList.remove("active");
         });
@@ -3134,6 +3524,9 @@
       const panels = {
         conditions: { card: "conditionsCard", btn: "btnToggleConditions", onOpen: resetConditionsLab },
         errorHunter: { card: "errorHunterCard", btn: "btnToggleErrorHunter", onOpen: renderHunterCase },
+        flagRace: { card: "flagRaceCard", btn: "btnToggleFlagRace", onOpen: initFlagRaceIfNeeded },
+        hotPotato: { card: "hotPotatoCard", btn: "btnToggleHotPotato", onOpen: renderHotPotatoUI },
+        puzzleBattle: { card: "puzzleBattleCard", btn: "btnTogglePuzzleBattle", onOpen: initPuzzleBattleIfNeeded },
         scriptures: {
           card: "scripturesCard",
           btn: "btnToggleScriptures",
@@ -4259,6 +4652,372 @@
       if (e.key === "ArrowRight") nextStep();
       if (e.key === "ArrowLeft") prevStep();
     });
+
+
+    /* =======================================================
+       3) 2 GRUPLU OYUN: BAYRAK YARIŞI / HALAT ÇEKME
+       ======================================================= */
+    let flagPos = 0; // -5 = A wins, +5 = B wins
+    let flagTurn = "A"; // "A" or "B"
+    let flagPool = [];
+    let flagIdx = 0;
+    let flagAnswered = false;
+    let flagStealAttempt = false;
+    let flagInitialized = false;
+
+    function buildFlagRacePool() {
+      const pool = [];
+      // Hata Avcısı
+      ERROR_HUNTER_CASES.forEach(c => {
+        const clueText = currentGender === "female" ? c.femaleClue : c.maleClue;
+        pool.push({
+          type: "🕵️ Hata Avcısı",
+          text: `${clueText} — Buradaki hata hangisi?`,
+          options: c.options,
+          correctIndex: c.correctIndex
+        });
+      });
+      // Eksik Kelime
+      CLOZE_CARDS.forEach(c => {
+        pool.push({
+          type: "✏️ Eksik Kelime",
+          text: `${c.before} ______ ${c.after}`,
+          options: c.options,
+          correctIndex: c.options.indexOf(c.answer)
+        });
+      });
+      // Çoktan Seçmeli
+      PUZZLE_QUESTION_BANKS.flat().filter(q => q.type === "mcq").forEach(q => {
+        pool.push({
+          type: "❓ Çoktan Seçmeli",
+          text: q.question_text,
+          options: q.options,
+          correctIndex: Number(q.correct_index)
+        });
+      });
+      return pool.sort(() => Math.random() - 0.5);
+    }
+
+    function initFlagRaceIfNeeded() {
+      if (!flagInitialized) {
+        resetFlagRace();
+        flagInitialized = true;
+      }
+    }
+
+    function resetFlagRace() {
+      flagPos = 0;
+      flagTurn = "A";
+      flagPool = buildFlagRacePool();
+      flagIdx = 0;
+      flagAnswered = false;
+      flagStealAttempt = false;
+      document.getElementById("flagWinnerBanner").classList.add("hidden");
+      document.getElementById("flagFeedback").textContent = "";
+      renderFlagRaceUI();
+    }
+
+    function renderFlagRaceUI() {
+      const pct = 50 + (flagPos / 5) * 46; // -5 -> 4%, 0 -> 50%, +5 -> 96%
+      document.getElementById("tugFlagMarker").style.left = `${pct}%`;
+
+      const aSteps = flagPos < 0 ? Math.abs(flagPos) : 0;
+      const bSteps = flagPos > 0 ? flagPos : 0;
+      document.getElementById("flagPosLabelA").textContent = `${aSteps} / 5`;
+      document.getElementById("flagPosLabelB").textContent = `${bSteps} / 5`;
+
+      document.getElementById("flagTeamAPill").classList.toggle("active-turn", flagTurn === "A");
+      document.getElementById("flagTeamBPill").classList.toggle("active-turn", flagTurn === "B");
+      document.getElementById("flagTurnBanner").textContent = flagTurn === "A" ? "Sıra: 🔵 A Grubu" : "Sıra: 🔴 B Grubu";
+
+      const winnerEl = document.getElementById("flagWinnerBanner");
+      if (flagPos <= -5) {
+        winnerEl.textContent = "🏆 TEBRİKLER! 🔵 A Grubu bayrağı 5 adım çekti ve kazandı!";
+        winnerEl.classList.remove("hidden");
+        return;
+      } else if (flagPos >= 5) {
+        winnerEl.textContent = "🏆 TEBRİKLER! 🔴 B Grubu bayrağı 5 adım çekti ve kazandı!";
+        winnerEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!flagPool.length) flagPool = buildFlagRacePool();
+      const q = flagPool[flagIdx % flagPool.length];
+      document.getElementById("flagQTypeBadge").textContent = q.type;
+      document.getElementById("flagStealNotice").textContent = flagStealAttempt ? "⚡ Çalma Hakkı!" : "";
+      document.getElementById("flagQText").textContent = q.text;
+
+      const optsDiv = document.getElementById("flagQOptions");
+      optsDiv.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "hunter-opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkFlagAnswer(i, btn, q);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function checkFlagAnswer(idx, btnEl, q) {
+      if (flagAnswered || Math.abs(flagPos) >= 5) return;
+      const fb = document.getElementById("flagFeedback");
+
+      if (idx === q.correctIndex) {
+        flagAnswered = true;
+        btnEl.classList.add("correct");
+        document.querySelectorAll("#flagQOptions button").forEach(b => (b.disabled = true));
+        if (flagTurn === "A") {
+          flagPos = Math.max(-5, flagPos - 1);
+          fb.style.color = "#0369a1";
+          fb.textContent = "🎉 Doğru! 🔵 A Grubu bayrağı 1 adım kendi tarafına çekti!";
+        } else {
+          flagPos = Math.min(5, flagPos + 1);
+          fb.style.color = "#be123c";
+          fb.textContent = "🎉 Doğru! 🔴 B Grubu bayrağı 1 adım kendi tarafına çekti!";
+        }
+        flagTurn = flagTurn === "A" ? "B" : "A";
+        flagStealAttempt = false;
+        const pct = 50 + (flagPos / 5) * 46;
+        document.getElementById("tugFlagMarker").style.left = `${pct}%`;
+        document.getElementById("flagPosLabelA").textContent = `${flagPos < 0 ? Math.abs(flagPos) : 0} / 5`;
+        document.getElementById("flagPosLabelB").textContent = `${flagPos > 0 ? flagPos : 0} / 5`;
+        if (Math.abs(flagPos) >= 5) {
+          const w = document.getElementById("flagWinnerBanner");
+          w.textContent = flagPos <= -5
+            ? "🏆 TEBRİKLER! 🔵 A Grubu bayrağı 5 adım çekti ve kazandı!"
+            : "🏆 TEBRİKLER! 🔴 B Grubu bayrağı 5 adım çekti ve kazandı!";
+          w.classList.remove("hidden");
+        }
+      } else {
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
+        if (!flagStealAttempt) {
+          flagStealAttempt = true;
+          flagTurn = flagTurn === "A" ? "B" : "A";
+          document.getElementById("flagTeamAPill").classList.toggle("active-turn", flagTurn === "A");
+          document.getElementById("flagTeamBPill").classList.toggle("active-turn", flagTurn === "B");
+          document.getElementById("flagTurnBanner").textContent = flagTurn === "A" ? "Sıra: 🔵 A Grubu" : "Sıra: 🔴 B Grubu";
+          document.getElementById("flagStealNotice").textContent = "⚡ Çalma Hakkı!";
+          fb.style.color = "#b45309";
+          fb.textContent = `❌ Yanlış! Hak karşı gruba (${flagTurn === "A" ? "A Grubu" : "B Grubu"}) geçti.`;
+        } else {
+          flagAnswered = true;
+          document.querySelectorAll("#flagQOptions button").forEach(b => (b.disabled = true));
+          fb.style.color = "#991b1b";
+          fb.textContent = `İki grup da bilemedi. Doğru cevap: "${q.options[q.correctIndex]}".`;
+        }
+      }
+    }
+
+    function nextFlagQuestion() {
+      if (Math.abs(flagPos) >= 5) return;
+      flagIdx++;
+      flagAnswered = false;
+      flagStealAttempt = false;
+      document.getElementById("flagFeedback").textContent = "";
+      renderFlagRaceUI();
+    }
+
+    /* =======================================================
+       4) 2 GRUPLU OYUN: SICAK PATATES (15 SANİYE GERİ SAYIM)
+       ======================================================= */
+    const HOT_POTATO_TASKS = [
+      { task: "🌅 Sabah namazının sünnet ve farz rekatlarını say!", hint: "İpucu: 2 sünnet + 2 farz = 4 rekat" },
+      { task: "☀️ Öğle namazının bölümlerini ve toplam rekatını söyle!", hint: "İpucu: 4 ilk sünnet + 4 farz + 2 son sünnet = 10 rekat" },
+      { task: "💧 Abdestin 4 farzını hızlıca say!", hint: "İpucu: Yüzü yıkamak, kolları yıkamak, başı mesh etmek, ayakları yıkamak" },
+      { task: "🚪 Namazın dışındaki şartlarından (hazırlık) 3 tanesini say!", hint: "İpucu: Hadesten taharet, necasetten taharet, setr-i avret, kıble, vakit, niyet" },
+      { task: "🕌 Namazın içindeki şartlardan (rükünler) 3 tanesini say!", hint: "İpucu: İftitah tekbiri, kıyam, kıraat, rükû, secde, ka'de-i ahîre" },
+      { task: "📖 Fâtiha Sûresi'nin ilk 2 ayetini oku!", hint: "İpucu: Elhamdü lillâhi rabbil'âlemîn..." },
+      { task: "🙇 Rükûda okuduğumuz tesbihi 3 defa söyle!", hint: "İpucu: Sübhâne rabbiyel'azîm" },
+      { task: "🤲 Secdede okuduğumuz tesbihi 3 defa söyle!", hint: "İpucu: Sübhâne rabbiyel'a'lâ" },
+      { task: "🌇 Akşam namazında önce farz mı kılınır sünnet mi? Toplam kaç rekat?", hint: "İpucu: Önce 3 rekat farz, sonra 2 rekat sünnet = 5 rekat" },
+      { task: "🌙 Yatsı namazının sonunda kılınan 3 rekatlık namazın adı nedir?", hint: "İpucu: Vitir namazı" },
+      { task: "🔗 Mazmaza ve İstinşak ne demektir?", hint: "İpucu: Mazmaza ağza su vermek, istinşak burna su çekmektir" },
+      { task: "🧍 Kavme ve Celse kavramlarını açıkla!", hint: "İpucu: Kavme rükûdan doğrulmak, celse iki secde arası oturuştur" }
+    ];
+    let potatoScoreA = 0;
+    let potatoScoreB = 0;
+    let potatoTurn = "A";
+    let potatoTaskIdx = 0;
+    let potatoTimeLeft = 15;
+    let potatoInterval = null;
+
+    function clearPotatoTimer() {
+      if (potatoInterval) {
+        clearInterval(potatoInterval);
+        potatoInterval = null;
+      }
+    }
+
+    function renderHotPotatoUI() {
+      document.getElementById("potatoScoreA").textContent = `${potatoScoreA} Puan`;
+      document.getElementById("potatoScoreB").textContent = `${potatoScoreB} Puan`;
+      document.getElementById("potatoTeamAPill").classList.toggle("active-turn", potatoTurn === "A");
+      document.getElementById("potatoTeamBPill").classList.toggle("active-turn", potatoTurn === "B");
+      document.getElementById("potatoTurnBanner").textContent = potatoTurn === "A" ? "Sıra: 🔵 A Grubu" : "Sıra: 🔴 B Grubu";
+      const ring = document.getElementById("potatoTimerRing");
+      ring.textContent = potatoTimeLeft;
+      ring.classList.toggle("danger", potatoTimeLeft <= 5);
+    }
+
+    function startPotatoRound() {
+      clearPotatoTimer();
+      potatoTimeLeft = 15;
+      const t = HOT_POTATO_TASKS[potatoTaskIdx % HOT_POTATO_TASKS.length];
+      potatoTaskIdx++;
+      document.getElementById("potatoTaskText").textContent = t.task;
+      document.getElementById("potatoHintText").textContent = t.hint;
+      document.getElementById("potatoFeedback").textContent = "";
+      renderHotPotatoUI();
+
+      potatoInterval = setInterval(() => {
+        potatoTimeLeft--;
+        renderHotPotatoUI();
+        if (potatoTimeLeft <= 0) {
+          clearPotatoTimer();
+          document.getElementById("potatoFeedback").style.color = "#991b1b";
+          document.getElementById("potatoFeedback").textContent = "⏰ Süre doldu! Patates patladı, sıra diğer gruba geçti!";
+          potatoTurn = potatoTurn === "A" ? "B" : "A";
+          renderHotPotatoUI();
+        }
+      }, 1000);
+    }
+
+    function markPotatoResult(isCorrect) {
+      clearPotatoTimer();
+      const fb = document.getElementById("potatoFeedback");
+      if (isCorrect) {
+        if (potatoTurn === "A") potatoScoreA++;
+        else potatoScoreB++;
+        fb.style.color = "#15803d";
+        fb.textContent = `✅ Süper! ${potatoTurn === "A" ? "🔵 A Grubu" : "🔴 B Grubu"} +1 puan aldı!`;
+      } else {
+        fb.style.color = "#b45309";
+        fb.textContent = `❌ Pas geçildi. Sıra şimdi ${potatoTurn === "A" ? "🔴 B Grubu" : "🔵 A Grubu"}nda!`;
+      }
+      potatoTurn = potatoTurn === "A" ? "B" : "A";
+      potatoTimeLeft = 15;
+      renderHotPotatoUI();
+    }
+
+    function resetHotPotato() {
+      clearPotatoTimer();
+      potatoScoreA = 0;
+      potatoScoreB = 0;
+      potatoTurn = "A";
+      potatoTimeLeft = 15;
+      document.getElementById("potatoTaskText").textContent = 'Başlamak için "Görevi Başlat" butonuna bas!';
+      document.getElementById("potatoHintText").textContent = "15 saniye içinde görevi tamamlayan grup puanı kapar.";
+      document.getElementById("potatoFeedback").textContent = "";
+      renderHotPotatoUI();
+    }
+
+    /* =======================================================
+       5) 2 TAKIMLI OYUN: YAPBOZ KAPIŞMASI (3x2)
+       ======================================================= */
+    let battlePlacedA = [];
+    let battlePlacedB = [];
+    let battleTurn = "A";
+    let battlePool = [];
+    let battleQIdx = 0;
+    let battleInitialized = false;
+    let battlePuzzleA = null;
+    let battlePuzzleB = null;
+
+    function initPuzzleBattleIfNeeded() {
+      if (!battleInitialized) {
+        resetPuzzleBattle();
+        battleInitialized = true;
+      }
+    }
+
+    function resetPuzzleBattle() {
+      battlePlacedA = [];
+      battlePlacedB = [];
+      battleTurn = "A";
+      battleQIdx = 0;
+      battlePool = buildFlagRacePool();
+      const src = puzzleList.length >= 2 ? puzzleList : FALLBACK_NINE_PUZZLES;
+      battlePuzzleA = src[0];
+      battlePuzzleB = src[2] || src[1];
+      document.getElementById("battleTitleA").textContent = battlePuzzleA.title;
+      document.getElementById("battleTitleB").textContent = battlePuzzleB.title;
+      document.getElementById("battleWinnerBanner").classList.add("hidden");
+      document.getElementById("battleStoryA").classList.add("hidden");
+      document.getElementById("battleStoryB").classList.add("hidden");
+      document.getElementById("battleFeedback").textContent = "";
+      renderBattleBoards();
+      renderBattleQuestion();
+    }
+
+    function renderBattleBoards() {
+      const renderSide = (boardId, countId, storyId, puzzle, placed) => {
+        const board = document.getElementById(boardId);
+        board.style.backgroundImage = `url('${puzzle.image_url}')`;
+        board.innerHTML = "";
+        for (let i = 0; i < 6; i++) {
+          const cell = document.createElement("div");
+          const isOpen = placed.includes(i);
+          cell.className = "battle-cell " + (isOpen ? "open" : "locked");
+          cell.textContent = isOpen ? "" : `#${i + 1}`;
+          board.appendChild(cell);
+        }
+        document.getElementById(countId).textContent = `${placed.length} / 6`;
+        if (placed.length >= 6) {
+          const sEl = document.getElementById(storyId);
+          sEl.textContent = `🎉 ${puzzle.title} (${puzzle.location}): ${puzzle.info_text}`;
+          sEl.classList.remove("hidden");
+        }
+      };
+      renderSide("battleBoardA", "battleCountA", "battleStoryA", battlePuzzleA, battlePlacedA);
+      renderSide("battleBoardB", "battleCountB", "battleStoryB", battlePuzzleB, battlePlacedB);
+    }
+
+    function renderBattleQuestion() {
+      if (battlePlacedA.length >= 6 || battlePlacedB.length >= 6) {
+        const w = document.getElementById("battleWinnerBanner");
+        w.textContent = battlePlacedA.length >= 6
+          ? `🏆 ŞAMPİYON: 🔵 A Grubu (${battlePuzzleA.title} tamamlandı!)`
+          : `🏆 ŞAMPİYON: 🔴 B Grubu (${battlePuzzleB.title} tamamlandı!)`;
+        w.classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("battleTurnBadge").textContent =
+        battleTurn === "A" ? "Sıra: 🔵 A Grubu" : "Sıra: 🔴 B Grubu";
+
+      const q = battlePool[battleQIdx % battlePool.length];
+      document.getElementById("battleQText").textContent = q.text;
+      const optsDiv = document.getElementById("battleQOptions");
+      optsDiv.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "hunter-opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const fb = document.getElementById("battleFeedback");
+          if (i === q.correctIndex) {
+            if (battleTurn === "A" && battlePlacedA.length < 6) {
+              battlePlacedA.push(battlePlacedA.length);
+              fb.style.color = "#0369a1";
+              fb.textContent = "🎉 Doğru! 🔵 A Grubu 1 yapboz parçası açtı!";
+            } else if (battleTurn === "B" && battlePlacedB.length < 6) {
+              battlePlacedB.push(battlePlacedB.length);
+              fb.style.color = "#be123c";
+              fb.textContent = "🎉 Doğru! 🔴 B Grubu 1 yapboz parçası açtı!";
+            }
+            renderBattleBoards();
+          } else {
+            fb.style.color = "#b45309";
+            fb.textContent = `❌ Yanlış! Parça açılamadı, sıra diğer gruba geçti.`;
+          }
+          battleTurn = battleTurn === "A" ? "B" : "A";
+          battleQIdx++;
+          setTimeout(renderBattleQuestion, 600);
+        };
+        optsDiv.appendChild(btn);
+      });
+    }
 
     initApp();
   </script>
