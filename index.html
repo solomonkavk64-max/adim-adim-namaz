@@ -1539,9 +1539,12 @@
         </div>
 
         <div class="potato-arena">
+          <div style="display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="badge" id="potatoLevelBadge" style="font-size:0.98rem; padding:6px 14px;">Seviye: Hazır</span>
+            <span class="badge" id="potatoRoundBadge" style="font-size:0.95rem; padding:6px 14px;">Soru 0 / 24</span>
+          </div>
           <div class="potato-timer-ring" id="potatoTimerRing">15</div>
           <div class="potato-task-card" id="potatoTaskText">Başlamak için "Görevi Başlat" butonuna bas!</div>
-          <p class="potato-hint-text" id="potatoHintText">Öğretmen değerlendirmeli hızlı görevler veya sınıf içi sözlü yarışma için idealdir.</p>
           <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
             <button class="nav-btn primary" onclick="startPotatoRound()">⏱️ Görevi Başlat / Yeni Görev</button>
             <button class="nav-btn" style="background:#16a34a; color:#fff;" onclick="markPotatoResult(true)">✅ Doğru! (+1 Puan & Geç)</button>
@@ -4819,21 +4822,40 @@
     }
 
     /* =======================================================
-       4) 2 GRUPLU OYUN: SICAK PATATES (15 SANİYE GERİ SAYIM)
+       4) 2 GRUPLU OYUN: SICAK PATATES (15 SANİYE - İPUCUSUZ, ARTAN ZORLUK)
        ======================================================= */
     const HOT_POTATO_TASKS = [
-      { task: "🌅 Sabah namazının sünnet ve farz rekatlarını say!", hint: "İpucu: 2 sünnet + 2 farz = 4 rekat" },
-      { task: "☀️ Öğle namazının bölümlerini ve toplam rekatını söyle!", hint: "İpucu: 4 ilk sünnet + 4 farz + 2 son sünnet = 10 rekat" },
-      { task: "💧 Abdestin 4 farzını hızlıca say!", hint: "İpucu: Yüzü yıkamak, kolları yıkamak, başı mesh etmek, ayakları yıkamak" },
-      { task: "🚪 Namazın dışındaki şartlarından (hazırlık) 3 tanesini say!", hint: "İpucu: Hadesten taharet, necasetten taharet, setr-i avret, kıble, vakit, niyet" },
-      { task: "🕌 Namazın içindeki şartlardan (rükünler) 3 tanesini say!", hint: "İpucu: İftitah tekbiri, kıyam, kıraat, rükû, secde, ka'de-i ahîre" },
-      { task: "📖 Fâtiha Sûresi'nin ilk 2 ayetini oku!", hint: "İpucu: Elhamdü lillâhi rabbil'âlemîn..." },
-      { task: "🙇 Rükûda okuduğumuz tesbihi 3 defa söyle!", hint: "İpucu: Sübhâne rabbiyel'azîm" },
-      { task: "🤲 Secdede okuduğumuz tesbihi 3 defa söyle!", hint: "İpucu: Sübhâne rabbiyel'a'lâ" },
-      { task: "🌇 Akşam namazında önce farz mı kılınır sünnet mi? Toplam kaç rekat?", hint: "İpucu: Önce 3 rekat farz, sonra 2 rekat sünnet = 5 rekat" },
-      { task: "🌙 Yatsı namazının sonunda kılınan 3 rekatlık namazın adı nedir?", hint: "İpucu: Vitir namazı" },
-      { task: "🔗 Mazmaza ve İstinşak ne demektir?", hint: "İpucu: Mazmaza ağza su vermek, istinşak burna su çekmektir" },
-      { task: "🧍 Kavme ve Celse kavramlarını açıkla!", hint: "İpucu: Kavme rükûdan doğrulmak, celse iki secde arası oturuştur" }
+      // SEVİYE 1: KOLAY (1-6)
+      { level: "🟢 Kolay", task: "💧 Abdest alırken ilk önce hangi organlarımızı yıkarız?" },
+      { level: "🟢 Kolay", task: "🧭 Namaz kılarken hangi yöne (kıbleye) döneriz?" },
+      { level: "🟢 Kolay", task: "🌅 Sabah namazı toplam kaç rekattır? Sünnet ve farzını say!" },
+      { level: "🟢 Kolay", task: "🙌 Namaza başlarken 'Allahu Ekber' diyerek ne yapmış oluruz?" },
+      { level: "🟢 Kolay", task: "👋 Namazın sonunda önce hangi tarafa selam veririz?" },
+      { level: "🟢 Kolay", task: "💧 Abdestte başımızı yıkar mıyız yoksa ıslak elle mesh mi ederiz?" },
+
+      // SEVİYE 2: ORTA (7-12)
+      { level: "🟡 Orta", task: "💧 Abdestin 4 farzını sırayla say!" },
+      { level: "🟡 Orta", task: "☀️ Öğle namazının bölümlerini ve toplam rekat sayısını söyle!" },
+      { level: "🟡 Orta", task: "🌇 Akşam namazında önce farz mı kılınır, sünnet mi? Toplam kaç rekat?" },
+      { level: "🟡 Orta", task: "🙇 Rükûda okuduğumuz tesbihi 3 defa söyle!" },
+      { level: "🟡 Orta", task: "🤲 Secdede okuduğumuz tesbihi 3 defa söyle!" },
+      { level: "🟡 Orta", task: "🔗 Abdestte 'Mazmaza' ve 'İstinşak' ne demektir?" },
+
+      // SEVİYE 3: ZOR (13-18)
+      { level: "🟠 Zor", task: "🚪 Namazın dışındaki (hazırlık) şartlarından en az 4 tanesini say!" },
+      { level: "🟠 Zor", task: "🕌 Namazın içindeki şartlardan (rükünler) en az 4 tanesini say!" },
+      { level: "🟠 Zor", task: "🌙 Yatsı namazının sonunda kılınan 3 rekatlık vacip namazın adı nedir ve hangi dua okunur?" },
+      { level: "🟠 Zor", task: "🧍 Namazda 'Kavme' ve 'Celse' kavramlarını açıkla!" },
+      { level: "🟠 Zor", task: "📖 Namazda Fâtiha Sûresi'nden sonra başka bir sure okumaya ne ad verilir?" },
+      { level: "🟠 Zor", task: "🪑 Namazın son oturuşunda (Ka'de-i Ahîre) sırasıyla hangi dualar okunur?" },
+
+      // SEVİYE 4: USTA (19-24)
+      { level: "🔴 Usta", task: "⚖️ 'Hadesten Taharet' ile 'Necasetten Taharet' arasındaki fark nedir?" },
+      { level: "🔴 Usta", task: "⏱️ Namazda 'Ta'dîl-i Erkân' ne demektir? Bir örnek ver!" },
+      { level: "🔴 Usta", task: "🗣️ Rükûdan doğrulurken imam/biz ne deriz, doğrulunca ayakta ne deriz?" },
+      { level: "🔴 Usta", task: "💧 Abdest alırken kulaklar ve boyun nasıl mesh edilir? Hangi parmaklar kullanılır?" },
+      { level: "🔴 Usta", task: "📊 Sabah, Öğle, İkindi, Akşam ve Yatsı namazlarının farzları toplam kaç rekattır?" },
+      { level: "🔴 Usta", task: "🚫 Abdesti bozan durumlardan 3 tanesini hızlıca say!" }
     ];
     let potatoScoreA = 0;
     let potatoScoreB = 0;
@@ -4863,10 +4885,12 @@
     function startPotatoRound() {
       clearPotatoTimer();
       potatoTimeLeft = 15;
-      const t = HOT_POTATO_TASKS[potatoTaskIdx % HOT_POTATO_TASKS.length];
+      const currentIdx = potatoTaskIdx % HOT_POTATO_TASKS.length;
+      const t = HOT_POTATO_TASKS[currentIdx];
       potatoTaskIdx++;
       document.getElementById("potatoTaskText").textContent = t.task;
-      document.getElementById("potatoHintText").textContent = t.hint;
+      document.getElementById("potatoLevelBadge").textContent = `Seviye: ${t.level}`;
+      document.getElementById("potatoRoundBadge").textContent = `Soru ${currentIdx + 1} / ${HOT_POTATO_TASKS.length}`;
       document.getElementById("potatoFeedback").textContent = "";
       renderHotPotatoUI();
 
@@ -4905,9 +4929,11 @@
       potatoScoreA = 0;
       potatoScoreB = 0;
       potatoTurn = "A";
+      potatoTaskIdx = 0;
       potatoTimeLeft = 15;
       document.getElementById("potatoTaskText").textContent = 'Başlamak için "Görevi Başlat" butonuna bas!';
-      document.getElementById("potatoHintText").textContent = "15 saniye içinde görevi tamamlayan grup puanı kapar.";
+      document.getElementById("potatoLevelBadge").textContent = "Seviye: Hazır";
+      document.getElementById("potatoRoundBadge").textContent = `Soru 0 / ${HOT_POTATO_TASKS.length}`;
       document.getElementById("potatoFeedback").textContent = "";
       renderHotPotatoUI();
     }
