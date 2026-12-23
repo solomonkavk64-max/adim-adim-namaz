@@ -208,6 +208,16 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .activity-toggle-btn.new-highlight {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .activity-toggle-btn.new-highlight.active {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
 
     .badge {
       display: inline-block;
@@ -248,6 +258,235 @@
       cursor: pointer;
     }
     .tray-desc { color: var(--muted); font-size: 0.96rem; margin-bottom: 14px; }
+
+    /* NAMAZIN ŞARTLARI LABORATUVARI */
+    .conditions-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      min-height: 64px;
+      padding: 14px;
+      background: var(--surface-soft);
+      border: 2px dashed var(--border-soft);
+      border-radius: 16px;
+    }
+    .cond-chip {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 14px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 240px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .cond-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.16);
+    }
+    .cond-chip.selected-chip {
+      outline: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .cond-chip.placed-ok {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .cond-chip.placed-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .cond-chip-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .cond-chip-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cond-chip.placed-ok .cond-chip-sub { color: #166534; }
+    .cond-chip.placed-wrong .cond-chip-sub { color: #991b1b; }
+
+    .baskets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .baskets-grid { grid-template-columns: 1fr; } }
+
+    .cond-basket {
+      background: var(--surface-soft);
+      border: 3px dashed #94a3b8;
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .cond-basket.outer-basket { border-color: #0284c7; background: #f0f9ff; }
+    .cond-basket.inner-basket { border-color: #0f766e; background: #f0fdfa; }
+    body.theme-paper .cond-basket.outer-basket { background: #f5efe0; }
+    body.theme-paper .cond-basket.inner-basket { background: #efe8d5; }
+    .cond-basket.drag-over {
+      box-shadow: inset 0 0 0 3px #f59e0b;
+      transform: scale(1.01);
+    }
+    .basket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .basket-header h4 { font-size: 1.15rem; color: var(--primary-dark); }
+    .basket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 110px;
+      align-content: flex-start;
+    }
+    .basket-empty-hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-style: italic;
+      padding: 12px 4px;
+    }
+
+    /* HATA AVCISI (2 Saniyelik Detay Kartı) */
+    .hunter-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hunter-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .hunter-layout { grid-template-columns: 1fr; } }
+
+    .hunter-scene-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+    }
+    .hunter-scene-card img {
+      max-height: 290px;
+      max-width: 100%;
+      border-radius: 14px;
+      object-fit: contain;
+      transition: filter 0.25s ease;
+    }
+    .hunter-scene-card.blurred-scene img {
+      filter: blur(18px) grayscale(0.4);
+      opacity: 0.35;
+    }
+    .hunter-overlay-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.58);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-align: center;
+      padding: 18px;
+      gap: 10px;
+    }
+    .hunter-clues-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hunter-clue-quote {
+      background: #fffbeb;
+      border-left: 5px solid #f59e0b;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #78350f;
+    }
+    .hunter-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+    }
+    .hunter-timer-pill.ready {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .hunter-error-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hunter-opt-btn {
+      text-align: left;
+      background: var(--card);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .hunter-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .hunter-opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .hunter-reveal-box {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #166534;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
 
     /* Ayet & Hadis Kartları */
     .scripture-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -889,6 +1128,12 @@
       <div class="activity-bar">
         <span class="badge">✨ Sınıf Etkinlikleri & Oyunlar</span>
         <div class="activity-buttons">
+          <button class="activity-toggle-btn new-highlight" id="btnToggleConditions" onclick="toggleActivityPanel('conditions')">
+            🧪 Namazın Şartları Laboratuvarı
+          </button>
+          <button class="activity-toggle-btn new-highlight" id="btnToggleErrorHunter" onclick="toggleActivityPanel('errorHunter')">
+            🕵️ Hata Avcısı (2 Sn!)
+          </button>
           <button class="activity-toggle-btn" id="btnToggleScriptures" onclick="toggleActivityPanel('scriptures')">
             📜 Ayetler & Hadisler
           </button>
@@ -912,6 +1157,125 @@
           </button>
         </div>
       </div>
+
+      <!-- YENİ: Namazın Şartları (Dışındakiler / İçindekiler) Laboratuvarı -->
+      <section class="class-activity-card hidden" id="conditionsCard">
+        <div class="class-card-head">
+          <h3>🧪 Namazın Şartları Laboratuvarı (Dışındakiler / İçindekiler)</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('conditions')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          12 şart kartını <strong>sürükleyip bırakarak</strong> veya <strong>karta dokunup sepeti seçerek</strong> doğru sepete ayır!
+        </p>
+
+        <div class="conditions-pool" id="conditionsPool"></div>
+
+        <div class="baskets-grid">
+          <div class="cond-basket outer-basket" id="basketOuter"
+               onclick="handleBasketClick('outer')"
+               ondragover="handleBasketDragOver(event, 'outer')"
+               ondragleave="handleBasketDragLeave('outer')"
+               ondrop="handleBasketDrop(event, 'outer')">
+            <div class="basket-header">
+              <h4>🚪 Dışındaki Şartlar (Hazırlık)</h4>
+              <span class="badge" id="outerCountBadge">0 / 6</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:-6px;">Namaza başlamadan önce yerine getirilen şartlar</p>
+            <div class="basket-items" id="basketOuterItems"></div>
+          </div>
+
+          <div class="cond-basket inner-basket" id="basketInner"
+               onclick="handleBasketClick('inner')"
+               ondragover="handleBasketDragOver(event, 'inner')"
+               ondragleave="handleBasketDragLeave('inner')"
+               ondrop="handleBasketDrop(event, 'inner')">
+            <div class="basket-header">
+              <h4>🕌 İçindeki Şartlar (Rükünler)</h4>
+              <span class="badge" id="innerCountBadge">0 / 6</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:-6px;">Namaza başladıktan sonra içinde yapılan şartlar</p>
+            <div class="basket-items" id="basketInnerItems"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="puzzle-status-toast" id="conditionsFeedback" style="margin-top:0;"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="nav-btn primary" style="padding:10px 18px; font-size:0.98rem;" onclick="checkConditionsLab()">
+              ✅ Sepetleri Kontrol Et
+            </button>
+            <button class="nav-btn secondary" style="padding:10px 18px; font-size:0.98rem;" onclick="resetConditionsLab()">
+              🔄 Karıştır ve Sıfırla
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- YENİ: Hata Avcısı (2 Saniyelik Detay Kartı) -->
+      <section class="class-activity-card hidden" id="errorHunterCard">
+        <div class="class-card-head">
+          <h3>🕵️ "Hata Avcısı" — 2 Saniyelik Detay Kartı</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('errorHunter')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          Görseli ve sahne ipucunu incele! Sınıftan <strong>2 öğrenci</strong> tahtadaki <strong>✏️ Çizim</strong> kalemiyle hatayı işaretleyebilir veya aşağıdan doğru tespit kartını seçebilir.
+        </p>
+
+        <div class="hunter-top-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="badge" id="hunterProgressBadge">Vaka 1 / 6</span>
+            <span class="hunter-timer-pill ready" id="hunterTimerPill">👁️ Hazır</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="mini-speak-btn" style="background:var(--accent);" type="button" onclick="startHunterFlash()">
+              ⚡ 2 Saniye Göster (Flaş Mod)
+            </button>
+            <button class="mini-speak-btn" type="button" onclick="toggleHunterBlur()">
+              👁️ Görseli Aç / Gizle
+            </button>
+            <button class="mini-speak-btn" style="background:#0f172a;" type="button" onclick="toggleDrawOverlay()">
+              ✏️ Çizim Kalemini Aç
+            </button>
+          </div>
+        </div>
+
+        <div class="hunter-layout">
+          <div class="hunter-scene-card" id="hunterSceneCard">
+            <img id="hunterSceneImg" src="" alt="Hata Avcısı Sahnesi" />
+            <div class="hunter-overlay-badge hidden" id="hunterBlurOverlay">
+              <span>⏱️ Süre Doldu!</span>
+              <small style="font-weight:600;">Aklında kalan detayı söyle veya "Görseli Aç" butonuna bas.</small>
+            </div>
+            <small id="hunterSceneCaption" style="margin-top:8px; color:var(--muted); font-weight:700;"></small>
+          </div>
+
+          <div class="hunter-clues-box">
+            <div>
+              <span class="badge" style="margin-bottom:8px;">📋 Sahne İpucu</span>
+              <div class="hunter-clue-quote" id="hunterClueText"></div>
+            </div>
+
+            <div>
+              <p style="font-weight:800; color:var(--primary-dark); margin-bottom:8px;">Buradaki hata hangisi?</p>
+              <div class="hunter-error-options" id="hunterErrorOptions"></div>
+            </div>
+
+            <div class="hunter-reveal-box hidden" id="hunterRevealBox"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="puzzle-status-toast" id="hunterFeedback" style="margin-top:0;"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="nav-btn secondary" style="padding:10px 18px; font-size:0.98rem;" onclick="revealHunterAnswer()">
+              💡 Doğrusunu Göster
+            </button>
+            <button class="nav-btn primary" style="padding:10px 18px; font-size:0.98rem;" onclick="nextHunterCase()">
+              ➡️ Sonraki Vaka
+            </button>
+          </div>
+        </div>
+      </section>
 
       <section class="class-activity-card hidden" id="scripturesCard">
         <div class="class-card-head">
@@ -1205,6 +1569,110 @@
     const supabaseClient = (window.supabase && window.supabase.createClient)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
+
+    /* NAMAZIN ŞARTLARI (6 Dış + 6 İç) */
+    const NAMAZ_CONDITIONS = [
+      { id: "hadesten", icon: "💧", title: "Hadesten Taharet", short: "Abdest almak", type: "outer" },
+      { id: "necasetten", icon: "🧼", title: "Necasetten Taharet", short: "Beden, kıyafet ve yer temizliği", type: "outer" },
+      { id: "setr", icon: "👕", title: "Setr-i Avret", short: "Örtülmesi gereken yerleri örtmek", type: "outer" },
+      { id: "kible", icon: "🧭", title: "İstikbal-i Kıble", short: "Kâbe yönüne dönmek", type: "outer" },
+      { id: "vakit", icon: "🕰️", title: "Vakit", short: "Namazın kendi vaktinde kılınması", type: "outer" },
+      { id: "niyet", icon: "💛", title: "Niyet", short: "Kılacağı namaza kalben niyet", type: "outer" },
+      { id: "iftitah", icon: "🙌", title: "İftitah Tekbiri", short: "Allahu Ekber diyerek başlamak", type: "inner" },
+      { id: "kiyam", icon: "🧍", title: "Kıyam", short: "Namazda ayakta durmak", type: "inner" },
+      { id: "kiraat", icon: "📖", title: "Kıraat", short: "Kur'an'dan ayet/sure okumak", type: "inner" },
+      { id: "ruku", icon: "🙇", title: "Rükû", short: "Eğilip elleri dizlere koymak", type: "inner" },
+      { id: "secde", icon: "🤲", title: "Secde", short: "Alın ve burunla yere kapanmak", type: "inner" },
+      { id: "kade", icon: "🪑", title: "Ka'de-i Ahîre", short: "Son oturuşta duaları okumak", type: "inner" }
+    ];
+
+    /* HATA AVCISI (2 Saniyelik Detay Kartları) */
+    const ERROR_HUNTER_CASES = [
+      {
+        id: "h-1",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdeerkek.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/secdekiz.jpeg",
+        caption: "Secde Duruşu İncelemesi",
+        clue: "“Ömer secdeye gittiğinde sadece alnını seccadeye değdirdi, burnunu ise yukarıda tuttu ve dirseklerini yere serdi.”",
+        options: [
+          "Burnun yere değmemesi ve dirseklerin yere serilmesi",
+          "Ellerin omuz hizasında açılması",
+          "Secdede 3 defa tesbih okunması"
+        ],
+        correctIndex: 0,
+        explanation: "Doğru tespit! Secdede alın ve burun birlikte seccadeye değmelidir; ayrıca erkeklerde dirsekler yere serilmeden düzgün duruş korunur."
+      },
+      {
+        id: "h-2",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmeerkek.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/kavmekiz.jpeg",
+        caption: "Rükûdan Doğrulma (Kavme) İncelemesi",
+        clue: "“Elif rükûdan kalkarken tam doğrulmadan ve sırtını dikleştirmeden hemen secdeye indi.”",
+        options: [
+          "Rükûdan sonra kıbleye dönülmemesi",
+          "Kavme (tam doğrulup sakin durma) aşamasının atlanması",
+          "Selamın önce sola verilmesi"
+        ],
+        correctIndex: 1,
+        explanation: "Harika! Rükûdan 'Semiallahu limen hamideh' diyerek tam doğrulmak (kavme) ve kısa süre sakin durmak (ta'dîl-i erkân) gerekir."
+      },
+      {
+        id: "h-3",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-erkek.jpg.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdest-01-eller-kiz.jpg.jpeg",
+        caption: "Abdestte Elleri Yıkama İncelemesi",
+        clue: "“Yusuf aceleyle abdest alırken musluğu sonuna kadar açık bıraktı ve parmak aralarını hiç ovmadan ellerini sudan çekti.”",
+        options: [
+          "Suyu israf etmesi ve parmak aralarının kuru kalması",
+          "Eûzü Besmele ile başlaması",
+          "Kollarını dirseklerin üzerine sıvamaması"
+        ],
+        correctIndex: 0,
+        explanation: "Bravo! Hem su tasarrufu hem de parmak aralarının ve yüzük altlarının kuru kalmaması abdestte çok önemlidir."
+      },
+      {
+        id: "h-4",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirierkek.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/iftitahtekbirikiz.jpeg",
+        caption: "Kıyam ve Bakış Yönü İncelemesi",
+        clue: "“Zeynep kıyamda dururken etrafındaki arkadaşlarına ve tavandaki lambalara bakmaya başladı.”",
+        options: [
+          "Ellerini bağlayarak durması",
+          "Gözlerin secde yerine değil etrafa ve tavana bakması",
+          "İftitah tekbiri ile başlaması"
+        ],
+        correctIndex: 1,
+        explanation: "Doğru! Kıyamda gözler secde edeceğimiz yere bakmalı, dikkati dağıtacak hareketlerden kaçınılmalıdır."
+      },
+      {
+        id: "h-5",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukuerkek.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/rukukiz.jpeg",
+        caption: "Rükû Duruşu İncelemesi",
+        clue: "“Kerem rükûya eğildiğinde ellerini dizlerine koymak yerine kollarını yana salladı ve sırtını dik tutmadı.”",
+        options: [
+          "Ellerin dizlere konmaması ve duruşun aceleyle bozulması",
+          "Sübhâne rabbiyel'azîm okunması",
+          "Kıraatten sonra rükûya gidilmesi"
+        ],
+        correctIndex: 0,
+        explanation: "Çok iyi yakaladın! Rükûda eller diz kapaklarına yerleştirilir, sırt düz tutulur ve en az üç kez tesbih okunur."
+      },
+      {
+        id: "h-6",
+        maleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamerkek.jpeg",
+        femaleImg: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/selamkiz.jpeg",
+        caption: "Selam Verme İncelemesi",
+        clue: "“Ali namazı bitirirken önce sola döndü, sağ tarafa ise hiç selam vermeden ayağa kalktı.”",
+        options: [
+          "Önce sağa sonra sola dönerek selam verilmemesi",
+          "Esselâmü aleyküm ve rahmetüllâh denmesi",
+          "Son oturuştan sonra selam verilmesi"
+        ],
+        correctIndex: 0,
+        explanation: "Aferin! Namazın sonunda önce sağa, sonra sola dönerek her iki yöne de net bir şekilde selam veririz."
+      }
+    ];
 
     const SCRIPTURE_CARDS = [
       {
@@ -1687,6 +2155,19 @@
     let currentQuizQueue = [];
     let currentQuizIndex = 0;
 
+    /* Namazın Şartları State */
+    let conditionsShuffled = [];
+    let condPlacements = {}; // { [id]: 'outer' | 'inner' }
+    let condChecked = false;
+    let selectedCondId = null;
+    let draggedCondId = null;
+
+    /* Hata Avcısı State */
+    let hunterCaseIndex = 0;
+    let hunterAnswered = false;
+    let hunterBlurred = false;
+    let hunterTimerHandle = null;
+
     let activeScriptureFilter = "all";
 
     let selectedVakitId = NAMAZ_VAKITLERI[0].id;
@@ -1738,6 +2219,280 @@
 
     let draggedPieceIndex = null;
     let selectedPieceIndex = null;
+
+    /* ===========================
+       1) NAMAZIN ŞARTLARI LABORATUVARI
+       =========================== */
+    function resetConditionsLab() {
+      conditionsShuffled = [...NAMAZ_CONDITIONS].sort(() => Math.random() - 0.5);
+      condPlacements = {};
+      condChecked = false;
+      selectedCondId = null;
+      draggedCondId = null;
+      const fb = document.getElementById("conditionsFeedback");
+      if (fb) {
+        fb.style.color = "#0f766e";
+        fb.textContent = "";
+      }
+      renderConditionsLab();
+    }
+
+    function createCondChipElement(item) {
+      const chip = document.createElement("div");
+      chip.className = "cond-chip";
+      chip.draggable = true;
+      if (selectedCondId === item.id) chip.classList.add("selected-chip");
+
+      const placed = condPlacements[item.id];
+      if (condChecked && placed) {
+        chip.classList.add(placed === item.type ? "placed-ok" : "placed-wrong");
+      }
+
+      chip.innerHTML = `
+        <div class="cond-chip-top"><span>${item.icon}</span><span>${item.title}</span></div>
+        <div class="cond-chip-sub">${item.short}</div>
+      `;
+
+      chip.addEventListener("dragstart", e => {
+        draggedCondId = item.id;
+        selectedCondId = item.id;
+        if (e.dataTransfer) {
+          e.dataTransfer.setData("text/plain", item.id);
+          e.dataTransfer.effectAllowed = "move";
+        }
+      });
+
+      chip.addEventListener("click", e => {
+        e.stopPropagation();
+        condChecked = false;
+        selectedCondId = selectedCondId === item.id ? null : item.id;
+        renderConditionsLab();
+      });
+
+      return chip;
+    }
+
+    function renderConditionsLab() {
+      const poolEl = document.getElementById("conditionsPool");
+      const outerEl = document.getElementById("basketOuterItems");
+      const innerEl = document.getElementById("basketInnerItems");
+      if (!poolEl || !outerEl || !innerEl) return;
+
+      poolEl.innerHTML = "";
+      outerEl.innerHTML = "";
+      innerEl.innerHTML = "";
+
+      let outerCount = 0;
+      let innerCount = 0;
+
+      conditionsShuffled.forEach(item => {
+        const chip = createCondChipElement(item);
+        const target = condPlacements[item.id];
+        if (target === "outer") {
+          outerEl.appendChild(chip);
+          outerCount++;
+        } else if (target === "inner") {
+          innerEl.appendChild(chip);
+          innerCount++;
+        } else {
+          poolEl.appendChild(chip);
+        }
+      });
+
+      if (!outerCount) outerEl.innerHTML = '<div class="basket-empty-hint">Dışındaki şartları buraya bırak veya dokun...</div>';
+      if (!innerCount) innerEl.innerHTML = '<div class="basket-empty-hint">İçindeki şartları buraya bırak veya dokun...</div>';
+      if (outerCount + innerCount === conditionsShuffled.length) {
+        poolEl.innerHTML = '<div class="basket-empty-hint" style="color:#0f766e; font-weight:700;">Tüm kartlar sepetlere yerleşti! "Sepetleri Kontrol Et" butonuna basabilirsin.</div>';
+      }
+
+      document.getElementById("outerCountBadge").textContent = `${outerCount} / 6`;
+      document.getElementById("innerCountBadge").textContent = `${innerCount} / 6`;
+    }
+
+    function placeCondInBasket(condId, basketType) {
+      if (!condId) return;
+      condPlacements[condId] = basketType;
+      condChecked = false;
+      selectedCondId = null;
+      draggedCondId = null;
+      renderConditionsLab();
+    }
+
+    function handleBasketClick(basketType) {
+      if (selectedCondId) {
+        placeCondInBasket(selectedCondId, basketType);
+      }
+    }
+
+    function handleBasketDragOver(e, basketType) {
+      e.preventDefault();
+      document.getElementById(basketType === "outer" ? "basketOuter" : "basketInner").classList.add("drag-over");
+    }
+
+    function handleBasketDragLeave(basketType) {
+      document.getElementById(basketType === "outer" ? "basketOuter" : "basketInner").classList.remove("drag-over");
+    }
+
+    function handleBasketDrop(e, basketType) {
+      e.preventDefault();
+      handleBasketDragLeave(basketType);
+      const fromData = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+      const id = draggedCondId || fromData;
+      placeCondInBasket(id, basketType);
+    }
+
+    function checkConditionsLab() {
+      const fb = document.getElementById("conditionsFeedback");
+      const placedCount = Object.keys(condPlacements).length;
+      if (placedCount === 0) {
+        fb.style.color = "#b45309";
+        fb.textContent = "Önce en az bir kartı sepetlerden birine sürükle veya dokunarak yerleştir.";
+        return;
+      }
+
+      condChecked = true;
+      let correct = 0;
+      let wrong = 0;
+      NAMAZ_CONDITIONS.forEach(item => {
+        if (condPlacements[item.id] === item.type) correct++;
+        else if (condPlacements[item.id]) wrong++;
+      });
+
+      renderConditionsLab();
+
+      if (correct === NAMAZ_CONDITIONS.length) {
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Tebrikler! Namazın 6 dışındaki ve 6 içindeki tüm şartlarını hatasız ayırdın!";
+      } else {
+        fb.style.color = "#b45309";
+        fb.textContent = `💡 ${correct} doğru, ${wrong} yanlış yerleşim var. Kırmızı kartlara dokunup diğer sepete taşıyabilirsin.`;
+      }
+    }
+
+    /* ===========================
+       2) HATA AVCISI (2 Saniyelik Detay Kartı)
+       =========================== */
+    function clearHunterTimer() {
+      if (hunterTimerHandle) {
+        clearInterval(hunterTimerHandle);
+        hunterTimerHandle = null;
+      }
+    }
+
+    function renderHunterCase() {
+      clearHunterTimer();
+      hunterAnswered = false;
+      hunterBlurred = false;
+
+      const c = ERROR_HUNTER_CASES[hunterCaseIndex % ERROR_HUNTER_CASES.length];
+      document.getElementById("hunterProgressBadge").textContent =
+        `Vaka ${(hunterCaseIndex % ERROR_HUNTER_CASES.length) + 1} / ${ERROR_HUNTER_CASES.length}`;
+
+      const pill = document.getElementById("hunterTimerPill");
+      pill.textContent = "👁️ Görsel Açık";
+      pill.className = "hunter-timer-pill ready";
+
+      const sceneCard = document.getElementById("hunterSceneCard");
+      sceneCard.classList.remove("blurred-scene");
+      document.getElementById("hunterBlurOverlay").classList.add("hidden");
+
+      const imgEl = document.getElementById("hunterSceneImg");
+      imgEl.src = currentGender === "female" ? c.femaleImg : c.maleImg;
+      document.getElementById("hunterSceneCaption").textContent = c.caption;
+      document.getElementById("hunterClueText").textContent = c.clue;
+
+      const revealBox = document.getElementById("hunterRevealBox");
+      revealBox.classList.add("hidden");
+      revealBox.textContent = "";
+      document.getElementById("hunterFeedback").textContent = "";
+
+      const optsDiv = document.getElementById("hunterErrorOptions");
+      optsDiv.innerHTML = "";
+      c.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "hunter-opt-btn";
+        btn.textContent = optText;
+        btn.onclick = () => checkHunterOption(idx, btn);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function startHunterFlash() {
+      clearHunterTimer();
+      hunterBlurred = false;
+      const sceneCard = document.getElementById("hunterSceneCard");
+      const overlay = document.getElementById("hunterBlurOverlay");
+      const pill = document.getElementById("hunterTimerPill");
+
+      sceneCard.classList.remove("blurred-scene");
+      overlay.classList.add("hidden");
+
+      let remaining = 2;
+      pill.className = "hunter-timer-pill";
+      pill.textContent = `⏱️ ${remaining} saniye...`;
+
+      hunterTimerHandle = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          pill.textContent = `⏱️ ${remaining} saniye...`;
+        } else {
+          clearHunterTimer();
+          hunterBlurred = true;
+          sceneCard.classList.add("blurred-scene");
+          overlay.classList.remove("hidden");
+          pill.textContent = "🔒 Görsel Gizlendi!";
+        }
+      }, 1000);
+    }
+
+    function toggleHunterBlur() {
+      clearHunterTimer();
+      hunterBlurred = !hunterBlurred;
+      const sceneCard = document.getElementById("hunterSceneCard");
+      const overlay = document.getElementById("hunterBlurOverlay");
+      const pill = document.getElementById("hunterTimerPill");
+
+      sceneCard.classList.toggle("blurred-scene", hunterBlurred);
+      overlay.classList.toggle("hidden", !hunterBlurred);
+      pill.className = hunterBlurred ? "hunter-timer-pill" : "hunter-timer-pill ready";
+      pill.textContent = hunterBlurred ? "🔒 Görsel Gizlendi" : "👁️ Görsel Açık";
+    }
+
+    function checkHunterOption(idx, btnEl) {
+      if (hunterAnswered) return;
+      const c = ERROR_HUNTER_CASES[hunterCaseIndex % ERROR_HUNTER_CASES.length];
+      const fb = document.getElementById("hunterFeedback");
+
+      if (idx === c.correctIndex) {
+        hunterAnswered = true;
+        btnEl.classList.add("correct");
+        document.querySelectorAll(".hunter-opt-btn").forEach(b => (b.disabled = true));
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Harika gözlem! Hatayı yakaladınız.";
+        revealHunterAnswer();
+      } else {
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
+        fb.style.color = "#b45309";
+        fb.textContent = "💡 Sahne ipucunu tekrar okuyup diğer seçeneği deneyelim.";
+      }
+    }
+
+    function revealHunterAnswer() {
+      clearHunterTimer();
+      const c = ERROR_HUNTER_CASES[hunterCaseIndex % ERROR_HUNTER_CASES.length];
+      hunterBlurred = false;
+      document.getElementById("hunterSceneCard").classList.remove("blurred-scene");
+      document.getElementById("hunterBlurOverlay").classList.add("hidden");
+      const revealBox = document.getElementById("hunterRevealBox");
+      revealBox.textContent = `✅ Doğru Açıklama: ${c.explanation}`;
+      revealBox.classList.remove("hidden");
+    }
+
+    function nextHunterCase() {
+      hunterCaseIndex = (hunterCaseIndex + 1) % ERROR_HUNTER_CASES.length;
+      renderHunterCase();
+    }
 
     function getFallbackLessonForStep(step) {
       if (!step) return null;
@@ -2350,6 +3105,7 @@
 
     function togglePresentationMode() {
       stopAllAudio();
+      clearHunterTimer();
       isPresentationMode = !isPresentationMode;
       document.body.classList.toggle("presentation-mode", isPresentationMode);
       const btn = document.getElementById("btnPresentationMode");
@@ -2357,11 +3113,11 @@
         btn.classList.toggle("active", isPresentationMode);
       }
       if (isPresentationMode) {
-        ["scripturesCard", "vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
+        ["conditionsCard", "errorHunterCard", "scripturesCard", "vakitsCard", "conceptsCard", "matchingPairsCard", "gamesCard", "clozeCard", "matchingCard"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
-        ["btnToggleScriptures", "btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
+        ["btnToggleConditions", "btnToggleErrorHunter", "btnToggleScriptures", "btnToggleVakits", "btnToggleConcepts", "btnToggleMatchingPairs", "btnToggleGames", "btnToggleCloze", "btnToggleMatching"].forEach(id => {
           const b = document.getElementById(id);
           if (b) b.classList.remove("active");
         });
@@ -2370,11 +3126,14 @@
 
     function toggleActivityPanel(panelName) {
       stopAllAudio();
+      clearHunterTimer();
       if (isPresentationMode) {
         togglePresentationMode();
       }
 
       const panels = {
+        conditions: { card: "conditionsCard", btn: "btnToggleConditions", onOpen: resetConditionsLab },
+        errorHunter: { card: "errorHunterCard", btn: "btnToggleErrorHunter", onOpen: renderHunterCase },
         scriptures: {
           card: "scripturesCard",
           btn: "btnToggleScriptures",
@@ -2835,6 +3594,8 @@
       allQuestions = dbQuestions;
 
       renderPuzzleSelector();
+      resetConditionsLab();
+      renderHunterCase();
       renderScriptureCards();
       renderVakitsGuide();
       renderConceptCards();
@@ -2898,6 +3659,9 @@
       document.getElementById("btnGenderMale").classList.toggle("active", gender === "male");
       document.getElementById("btnGenderFemale").classList.toggle("active", gender === "female");
       renderLesson();
+      if (!document.getElementById("errorHunterCard").classList.contains("hidden")) {
+        renderHunterCase();
+      }
       if (!document.getElementById("gamesCard").classList.contains("hidden")) {
         if (activeVisualGameMode === "spot") renderVisualSpotRound();
         else initMemoryGame();
@@ -2906,6 +3670,7 @@
 
     function showOnlyView(viewId) {
       stopAllAudio();
+      clearHunterTimer();
       ["lessonView", "quizView", "puzzleView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
@@ -3486,6 +4251,7 @@
 
     window.addEventListener("beforeunload", () => {
       stopAllAudio();
+      clearHunterTimer();
     });
 
     document.addEventListener("keydown", e => {
