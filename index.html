@@ -218,6 +218,79 @@
       color: var(--primary);
     }
 
+
+    /* İlahi Dinleme Barı */
+    .ilahi-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 250, 0.96));
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+    body.theme-paper .ilahi-bar {
+      background: linear-gradient(135deg, #fdfaf2, #f5ebd6);
+    }
+    .ilahi-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ilahi-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ilahi-btn:hover { transform: translateY(-1px); }
+    .ilahi-btn.playing {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    .ilahi-stop-btn {
+      background: #fee2e2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ilahi-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ilahi-status {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .ilahi-vol {
+      width: 92px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    body.presentation-mode .ilahi-bar {
+      display: none !important;
+    }
+
     /* Etkinlik Barı */
     .activity-bar {
       display: flex;
@@ -843,6 +916,26 @@
     </main>
 
     <main class="main-content hidden" id="lessonView">
+      <div class="ilahi-bar" id="ilahiBar">
+        <div class="ilahi-left">
+          <span class="badge">🎵 İlahi Köşesi</span>
+          <button class="ilahi-btn" id="btnIlahiAbdest" type="button" onclick="toggleIlahi('abdest')">
+            💧 Abdest İlahisi
+          </button>
+          <button class="ilahi-btn" id="btnIlahiNamaz" type="button" onclick="toggleIlahi('namaz')">
+            🤲 Namaz İlahisi
+          </button>
+          <button class="ilahi-stop-btn hidden" id="btnIlahiStop" type="button" onclick="stopIlahi()">
+            ⏹️ Durdur
+          </button>
+        </div>
+        <div class="ilahi-right">
+          <span class="ilahi-status" id="ilahiStatus">Hazır</span>
+          <label for="ilahiVolume">🔊</label>
+          <input class="ilahi-vol" id="ilahiVolume" type="range" min="0" max="1" step="0.05" value="0.7" onchange="setIlahiVolume(this.value)" title="İlahi Sesi" />
+        </div>
+      </div>
+
       <div class="activity-bar">
         <span class="badge">✨ Sınıf Etkinlikleri & Oyunlar</span>
         <div class="activity-buttons">
@@ -2043,9 +2136,9 @@
 
     function renderPuzzleSelector() { const s = document.getElementById("puzzleSelector"); s.innerHTML = ""; puzzleList.forEach((p, idx) => { const o = document.createElement("option"); o.value = p.id; o.textContent = `${idx + 1}. 🕌 ${p.title}`; if (activePuzzle && String(p.id) === String(activePuzzle.id)) o.selected = true; s.appendChild(o); }); }
     function selectPuzzle(id) { stopAllAudio(); const idx = puzzleList.findIndex(p => String(p.id) === String(id)); if (idx !== -1) { activePuzzleIndex = idx; activePuzzle = puzzleList[idx]; selectedPieceIndex = null; updatePuzzleCounters(); renderPuzzleBoardContent(); } }
-    function switchModule(mod) { stopAllAudio(); currentModule = mod; currentStepIndex = 0; document.getElementById("btnModuleAbdest").classList.toggle("active", mod === "abdest"); document.getElementById("btnModuleNamaz").classList.toggle("active", mod === "namaz"); document.getElementById("btnViewPuzzle").classList.remove("active"); showOnlyView("lessonView"); renderLesson(); }
+    function switchModule(mod) { stopAllAudio(); stopIlahi(); currentModule = mod; currentStepIndex = 0; document.getElementById("btnModuleAbdest").classList.toggle("active", mod === "abdest"); document.getElementById("btnModuleNamaz").classList.toggle("active", mod === "namaz"); document.getElementById("btnViewPuzzle").classList.remove("active"); showOnlyView("lessonView"); renderLesson(); }
     function setGender(g) { stopAllAudio(); currentGender = g; document.getElementById("btnGenderMale").classList.toggle("active", g === "male"); document.getElementById("btnGenderFemale").classList.toggle("active", g === "female"); renderLesson(); if (!document.getElementById("errorHunterCard").classList.contains("hidden")) renderHunterCase(); }
-    function showOnlyView(id) { stopAllAudio(); clearHunterTimer(); clearPotatoTimer(); ["lessonView", "quizView", "puzzleView"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
+    function showOnlyView(id) { stopAllAudio(); stopIlahi(); clearHunterTimer(); clearPotatoTimer(); ["lessonView", "quizView", "puzzleView"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
 
     function renderLesson() {
       const steps = allLessons.filter(l => l.module === currentModule); if (!steps.length) return;
@@ -2351,6 +2444,85 @@
           battleTurn = battleTurn === "A" ? "B" : "A"; battleQIdx++; setTimeout(renderBattleQuestion, 500);
         };
         od.appendChild(b);
+      });
+    }
+
+
+    const ILAHI_TRACKS = {
+      abdest: {
+        label: "Abdest İlahisi",
+        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/abdestilahi.mp3"
+      },
+      namaz: {
+        label: "Namaz İlahisi",
+        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/illustrations/namazilahi.mp3"
+      }
+    };
+    let ilahiAudio = null;
+    let activeIlahiKey = null;
+
+    function updateIlahiUI(statusText) {
+      const btnA = document.getElementById("btnIlahiAbdest");
+      const btnN = document.getElementById("btnIlahiNamaz");
+      const btnS = document.getElementById("btnIlahiStop");
+      const st = document.getElementById("ilahiStatus");
+      if (btnA) btnA.classList.toggle("playing", activeIlahiKey === "abdest");
+      if (btnN) btnN.classList.toggle("playing", activeIlahiKey === "namaz");
+      if (btnS) btnS.classList.toggle("hidden", !activeIlahiKey);
+      if (st && statusText) st.textContent = statusText;
+    }
+
+    function stopIlahi() {
+      if (ilahiAudio) {
+        try { ilahiAudio.pause(); ilahiAudio.currentTime = 0; } catch (_) {}
+      }
+      activeIlahiKey = null;
+      updateIlahiUI("Hazır");
+    }
+
+    function setIlahiVolume(val) {
+      const v = Math.max(0, Math.min(1, Number(val) || 0));
+      if (ilahiAudio) ilahiAudio.volume = v;
+    }
+
+    function toggleIlahi(key) {
+      const track = ILAHI_TRACKS[key];
+      if (!track) return;
+
+      if (activeIlahiKey === key && ilahiAudio && !ilahiAudio.paused) {
+        ilahiAudio.pause();
+        activeIlahiKey = null;
+        updateIlahiUI(`${track.label} duraklatıldı`);
+        return;
+      }
+
+      // Diğer sesleri/TTS'i durdur
+      stopAllAudio();
+      if (ilahiAudio) {
+        try { ilahiAudio.pause(); } catch (_) {}
+      }
+
+      const volEl = document.getElementById("ilahiVolume");
+      const vol = volEl ? Number(volEl.value) : 0.7;
+
+      ilahiAudio = new Audio(track.url);
+      ilahiAudio.volume = isNaN(vol) ? 0.7 : vol;
+      activeIlahiKey = key;
+      updateIlahiUI(`${track.label} yükleniyor...`);
+
+      ilahiAudio.onplaying = () => updateIlahiUI(`▶️ ${track.label} çalıyor`);
+      ilahiAudio.onended = () => {
+        activeIlahiKey = null;
+        updateIlahiUI(`${track.label} tamamlandı`);
+      };
+      ilahiAudio.onerror = () => {
+        activeIlahiKey = null;
+        updateIlahiUI(`⚠️ ${track.label} açılamadı`);
+      };
+
+      ilahiAudio.play().catch(() => {
+        activeIlahiKey = null;
+        updateIlahiUI(`⚠️ Tarayıcı oynatmayı engelledi`);
       });
     }
 
