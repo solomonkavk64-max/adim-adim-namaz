@@ -967,6 +967,75 @@
       75% { transform: translateX(6px); }
     }
 
+
+    /* Estetik Oyun Nasıl Oynanır? Bilgi Kartları */
+    .how-to-play-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(240, 253, 250, 0.96), rgba(254, 249, 195, 0.65));
+      border: 1.5px solid rgba(15, 118, 110, 0.25);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 8px 0 16px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
+    }
+    body.theme-paper .how-to-play-card {
+      background: linear-gradient(135deg, #fdf6e3, #f3ead3);
+      border-color: var(--border-soft);
+      border-left-color: var(--accent);
+    }
+    .how-to-play-icon {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .how-to-play-body {
+      flex: 1;
+    }
+    .how-to-play-title {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .how-to-play-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 4px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .how-to-play-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    /* Üst Bar Ses Açık / Kapalı Butonu Vurgusu */
+    .sfx-toggle-btn {
+      background: linear-gradient(135deg, #ccfbf1, #fef3c7) !important;
+      border: 2px solid var(--primary) !important;
+      color: var(--primary-dark) !important;
+      font-weight: 800 !important;
+    }
+    .sfx-toggle-btn.muted {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+      opacity: 0.9 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1093,6 +1162,17 @@
           <h3>🧪 Namazın Şartları Laboratuvarı (Dışındakiler / İçindekiler)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('conditions')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Namazın Şartları Laboratuvarı</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Yukarıdaki 12 karttan birini sürükle veya dokunarak seç.</span>
+              <span class="how-to-play-step">2️⃣ <strong>Dışındaki (Hazırlık)</strong> veya <strong>İçindeki (Rükün)</strong> sepetine bırak.</span>
+              <span class="how-to-play-step">3️⃣ <strong>Sepetleri Kontrol Et</strong> ile doğru/yanlışlarını gör!</span>
+            </div>
+          </div>
+        </div>
         <p class="tray-desc">
           12 şart kartını <strong>sürükleyip bırakarak</strong> veya <strong>karta dokunup sepeti seçerek</strong> doğru sepete ayır!
         </p>
@@ -1141,6 +1221,17 @@
         <div class="class-card-head">
           <h3>🚩 Bayrak Yarışı / Halat Çekme (A vs B Grubu)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('flagRace')">✖️ Kapat</button>
+        </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Bayrak Yarışı</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ A ve B grubu sırayla soruları yanıtlar.</span>
+              <span class="how-to-play-step">2️⃣ Doğru cevap bayrağı <strong>1 adım</strong> kendi tarafına çeker.</span>
+              <span class="how-to-play-step">3️⃣ Yanlışta hak karşı gruba geçer; <strong>5 adım</strong> çeken kazanır!</span>
+            </div>
+          </div>
         </div>
         <p class="tray-desc">
           Doğru bilen bayrağı kendi tarafına <strong>1 adım</strong> çeker; yanlış bilirse hak karşı gruba geçer. <strong>5 adım</strong> çeken kazanır!
@@ -1203,6 +1294,17 @@
           <h3>💣 Sıcak Patates / 15 Saniye Yarışması (Hedef: 10 Puan!)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('hotPotato')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Sıcak Patates (15 Sn)</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ <strong>Görevi Başlat</strong> ile 15 saniyelik geri sayımı başlat.</span>
+              <span class="how-to-play-step">2️⃣ Doğru bilen grup <strong>+1 puan</strong> alır; süre biterse patates patlar!</span>
+              <span class="how-to-play-step">3️⃣ <strong>Patatesi Devret</strong> ile soruyu diğer gruba atabilirsin. İlk <strong>10 puan</strong> kazanır!</span>
+            </div>
+          </div>
+        </div>
         <p class="tray-desc">
           2 grup arasında dönen <strong>15 saniyelik</strong> hızlı görevler! Doğru bilen grup <strong>+1 puan</strong> alır. İlk <strong>10 puana</strong> ulaşan grup şampiyon olur!
         </p>
@@ -1259,6 +1361,17 @@
           <h3>⚔️ Yapboz Kapışması (2 Takımlı 3x2 Tahta)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('puzzleBattle')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Yapboz Kapışması</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Her grubun önünde 6 parçalı bir cami yapbozu vardır.</span>
+              <span class="how-to-play-step">2️⃣ Sırası gelen grup doğru bilirse <strong>1 parça</strong> açılır.</span>
+              <span class="how-to-play-step">3️⃣ 6 parçayı ilk tamamlayan grup şampiyon olur!</span>
+            </div>
+          </div>
+        </div>
         <p class="tray-desc">
           Solda <strong>A Grubu</strong>, sağda <strong>B Grubu</strong> cami yapbozu! <strong>6 parçayı</strong> ilk tamamlayan şampiyon olur!
         </p>
@@ -1301,6 +1414,17 @@
         <div class="class-card-head">
           <h3>🕵️ "Hata Avcısı" — 2 Saniyelik Detay Kartı</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('errorHunter')">✖️ Kapat</button>
+        </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Hata Avcısı</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ <strong>2 Saniye Göster</strong> butonuyla flaş modunu başlatabilirsin.</span>
+              <span class="how-to-play-step">2️⃣ Sahne ipucunu oku ve yapılan hatayı şıklardan seç.</span>
+              <span class="how-to-play-step">3️⃣ İstersen <strong>✏️ Çizim</strong> kalemiyle tahta üzerinde işaretleyebilirsin!</span>
+            </div>
+          </div>
         </div>
         <p class="tray-desc">
           Görseli ve sahne ipucunu incele! Sınıftan <strong>2 öğrenci</strong> tahtadaki <strong>✏️ Çizim</strong> kalemiyle hatayı işaretleyebilir veya aşağıdan doğru tespit kartını seçebilir.
@@ -1370,6 +1494,17 @@
           <h3>🕰️ Namaz Vakitleri & Rekat Sayacı Mini Rehberi</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('vakits')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Vakitler & Rekatlar</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Yukarıdan bir namaz vakti kartına dokun.</span>
+              <span class="how-to-play-step">2️⃣ O vakitteki sünnet, farz ve vitir bölümlerini seç.</span>
+              <span class="how-to-play-step">3️⃣ <strong>Bölümleri Kontrol Et</strong> ile cevabını test et!</span>
+            </div>
+          </div>
+        </div>
         <div class="vakit-cards-grid" id="vakitCardsGrid"></div>
         <div class="vakit-check-box">
           <h4 id="vakitCheckTitle">Sabah Namazında Hangi Bölümler Var?</h4>
@@ -1414,6 +1549,17 @@
           <h3>🔗 Kelime / Kavram Eşleştirme (2 Sütun)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('matchingPairs')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Kavram Eşleştir</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Sol sütundan bir kavram seç.</span>
+              <span class="how-to-play-step">2️⃣ Sağ sütundan o kavrama ait doğru açıklamaya tıkla.</span>
+              <span class="how-to-play-step">3️⃣ Tüm çiftleri eşleştirince konfeti patlar!</span>
+            </div>
+          </div>
+        </div>
         <div class="two-col-match-grid">
           <div class="match-col-box">
             <div class="match-col-header">1. Kavramlar</div>
@@ -1435,6 +1581,16 @@
         <div class="class-card-head">
           <h3>🎮 Namaz & Abdest Görsel Oyunları</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('games')">✖️ Kapat</button>
+        </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Görsel Oyunlar</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ <strong>Görselden Adımı Bul</strong> veya <strong>Görsel Hafıza</strong> modunu seç.</span>
+              <span class="how-to-play-step">2️⃣ Görseli dikkatlice incele ve doğru adımı/çifti yakala.</span>
+            </div>
+          </div>
         </div>
         <div class="game-mode-tabs">
           <button class="game-mode-btn active" id="btnGameSpot" onclick="switchVisualGame('spot')">👁️ Görselden Adımı Bul</button>
@@ -1465,6 +1621,16 @@
           <h3>✏️ Eksik Kelime / Boşluk Tamamlama Kartları</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('cloze')">✖️ Kapat</button>
         </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Eksik Kelime</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Cümledeki boşluğu (......) oku.</span>
+              <span class="how-to-play-step">2️⃣ Aşağıdaki 4 seçenekten en uygun kelimeye dokunarak tamamla.</span>
+            </div>
+          </div>
+        </div>
         <div class="cloze-sentence-box" id="clozeSentenceBox"></div>
         <div class="cloze-options-grid" id="clozeOptionsGrid"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1478,6 +1644,16 @@
         <div class="class-card-head">
           <h3>🧩 "Adımı Sırala" Görsel / Kart Bulmacası</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('matching')">✖️ Kapat</button>
+        </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Oynanır? — Adımı Sırala</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Karışık gelen adımlardaki ⬆️ ve ⬇️ oklarına bas.</span>
+              <span class="how-to-play-step">2️⃣ Adımları baştan sona doğru sıraya diz ve kontrol et!</span>
+            </div>
+          </div>
         </div>
         <p class="tray-desc" id="matchingPrompt">Karışık gelen adımları yukarı ve aşağı butonlarıyla yukarıdan aşağıya sıraya diz.</p>
         <div class="vertical-order-list" id="verticalOrderList"></div>
@@ -1496,6 +1672,16 @@
         <div class="class-card-head">
           <h3>📅 Günlük & Haftalık Namaz Takip Kartı (Çocuk / Ev Modu)</h3>
           <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('tracker')">✖️ Kapat</button>
+        </div>
+        <div class="how-to-play-card">
+          <span class="how-to-play-icon">🧭</span>
+          <div class="how-to-play-body">
+            <div class="how-to-play-title">Nasıl Kullanılır? — Günlük Namaz Takibi</div>
+            <div class="how-to-play-steps">
+              <span class="how-to-play-step">1️⃣ Bugün kıldığın her vakit için karta dokun.</span>
+              <span class="how-to-play-step">2️⃣ Tüm 5 vakti işaretleyince günün rozeti açılır ve cihazında saklanır.</span>
+            </div>
+          </div>
         </div>
         <p class="tray-desc">
           Bugün kıldığın her vakit için karta dokun ve rozetini aç! Tüm ilerlemen cihazında güvenle saklanır.
@@ -1645,6 +1831,12 @@
        YENİ: WEB AUDIO SES EFEKTLERİ (Harici MP3 Gerektirmez)
        ======================================================= */
     let sfxEnabled = true;
+
+    // Kullanıcı ilk tıkladığında Web Audio kilidini aç
+    document.addEventListener("pointerdown", () => {
+      if (sfxEnabled) getSfxCtx();
+    }, { once: true });
+
     let sfxCtx = null;
     function getSfxCtx() {
       if (!sfxCtx) {
@@ -2154,8 +2346,8 @@
       condChecked = true; let correct = 0, wrong = 0;
       NAMAZ_CONDITIONS.forEach(item => { if (condPlacements[item.id] === item.type) correct++; else if (condPlacements[item.id]) wrong++; });
       renderConditionsLab();
-      if (correct === NAMAZ_CONDITIONS.length) { fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Namazın 6 dışındaki ve 6 içindeki tüm şartlarını hatasız ayırdın!"; launchConfetti(); }
-      else { fb.style.color = "#b45309"; fb.textContent = `💡 ${correct} doğru, ${wrong} yanlış yerleşim var. Kırmızı kartlara dokunup diğer sepete taşıyabilirsin.`; }
+      if (correct === NAMAZ_CONDITIONS.length) { sfxCorrect(); fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Namazın 6 dışındaki ve 6 içindeki tüm şartlarını hatasız ayırdın!"; launchConfetti(); }
+      else { sfxWrong(); fb.style.color = "#b45309"; fb.textContent = `💡 ${correct} doğru, ${wrong} yanlış yerleşim var. Kırmızı kartlara dokunup diğer sepete taşıyabilirsin.`; }
     }
 
     /* ===========================
@@ -2184,8 +2376,8 @@
       let remaining = 2; pill.className = "hunter-timer-pill"; pill.textContent = `⏱️ ${remaining} saniye...`;
       hunterTimerHandle = setInterval(() => {
         remaining--;
-        if (remaining > 0) pill.textContent = `⏱️ ${remaining} saniye...`;
-        else { clearHunterTimer(); hunterBlurred = true; sceneCard.classList.add("blurred-scene"); overlay.classList.remove("hidden"); pill.textContent = "🔒 Görsel Gizlendi!"; }
+        if (remaining > 0) { sfxTick(); pill.textContent = `⏱️ ${remaining} saniye...`; }
+        else { clearHunterTimer(); sfxBoom(); hunterBlurred = true; sceneCard.classList.add("blurred-scene"); overlay.classList.remove("hidden"); pill.textContent = "🔒 Görsel Gizlendi!"; }
       }, 1000);
     }
     function toggleHunterBlur() {
@@ -2197,8 +2389,8 @@
     function checkHunterOption(idx, btnEl) {
       if (hunterAnswered) return;
       const c = ERROR_HUNTER_CASES[hunterCaseIndex % ERROR_HUNTER_CASES.length], fb = document.getElementById("hunterFeedback");
-      if (idx === c.correctIndex) { hunterAnswered = true; btnEl.classList.add("correct"); document.querySelectorAll(".hunter-opt-btn").forEach(b => (b.disabled = true)); fb.style.color = "#15803d"; fb.textContent = "🎉 Harika gözlem! Hatayı yakaladınız."; revealHunterAnswer(); }
-      else { btnEl.classList.add("wrong"); btnEl.disabled = true; fb.style.color = "#b45309"; fb.textContent = "💡 Sahne ipucunu tekrar okuyup diğer seçeneği deneyelim."; }
+      if (idx === c.correctIndex) { sfxCorrect(); hunterAnswered = true; btnEl.classList.add("correct"); document.querySelectorAll(".hunter-opt-btn").forEach(b => (b.disabled = true)); fb.style.color = "#15803d"; fb.textContent = "🎉 Harika gözlem! Hatayı yakaladınız."; revealHunterAnswer(); }
+      else { sfxWrong(); btnEl.classList.add("wrong"); btnEl.disabled = true; fb.style.color = "#b45309"; fb.textContent = "💡 Sahne ipucunu tekrar okuyup diğer seçeneği deneyelim."; }
     }
     function revealHunterAnswer() { clearHunterTimer(); const c = ERROR_HUNTER_CASES[hunterCaseIndex % ERROR_HUNTER_CASES.length]; hunterBlurred = false; document.getElementById("hunterSceneCard").classList.remove("blurred-scene"); document.getElementById("hunterBlurOverlay").classList.add("hidden"); const revealBox = document.getElementById("hunterRevealBox"); revealBox.textContent = `✅ Doğru Açıklama: ${c.explanation}`; revealBox.classList.remove("hidden"); }
     function nextHunterCase() { hunterCaseIndex = (hunterCaseIndex + 1) % ERROR_HUNTER_CASES.length; renderHunterCase(); }
@@ -2257,8 +2449,8 @@
     function handlePairDefinitionClick(defId, btnEl) {
       const fb = document.getElementById("matchPairsFeedback");
       if (!selectedPairTermId) { fb.style.color = "#b45309"; fb.textContent = "Önce sol sütundan bir kavram seç, sonra açıklamasını tıkla."; return; }
-      if (selectedPairTermId === defId) { if (!matchedPairIds.includes(defId)) matchedPairIds.push(defId); selectedPairTermId = null; renderConceptPairsGame(); if (matchedPairIds.length === CONCEPT_MATCH_PAIRS.length) { fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Tüm kavramları doğru açıklamalarıyla eşleştirdin."; launchConfetti(); } else { fb.style.color = "#15803d"; fb.textContent = `Doğru eşleşme! (${matchedPairIds.length} / ${CONCEPT_MATCH_PAIRS.length})`; } }
-      else { btnEl.classList.add("wrong-flash"); setTimeout(() => btnEl.classList.remove("wrong-flash"), 450); fb.style.color = "#b45309"; fb.textContent = "Bu açıklama seçtiğin kavrama ait değil; tekrar deneyelim."; }
+      if (selectedPairTermId === defId) { sfxCorrect(); if (!matchedPairIds.includes(defId)) matchedPairIds.push(defId); selectedPairTermId = null; renderConceptPairsGame(); if (matchedPairIds.length === CONCEPT_MATCH_PAIRS.length) { fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Tüm kavramları doğru açıklamalarıyla eşleştirdin."; launchConfetti(); } else { fb.style.color = "#15803d"; fb.textContent = `Doğru eşleşme! (${matchedPairIds.length} / ${CONCEPT_MATCH_PAIRS.length})`; } }
+      else { sfxWrong(); btnEl.classList.add("wrong-flash"); setTimeout(() => btnEl.classList.remove("wrong-flash"), 450); fb.style.color = "#b45309"; fb.textContent = "Bu açıklama seçtiğin kavrama ait değil; tekrar deneyelim."; }
     }
 
     /* Görsel Oyunlar */
@@ -2273,7 +2465,7 @@
       choicesList.innerHTML = "";
       options.forEach(opt => {
         const btn = document.createElement("button"); btn.className = "cloze-opt-btn"; btn.style.textAlign = "left"; btn.textContent = opt.title;
-        btn.onclick = () => { if (spotAnswered) return; if (opt.title === target.title) { spotAnswered = true; btn.classList.add("correct"); choicesList.querySelectorAll("button").forEach(b => (b.disabled = true)); fb.style.color = "#15803d"; fb.textContent = `🎉 Doğru! Bu görsel "${target.title}" adımına ait.`; } else { btn.classList.add("wrong"); btn.disabled = true; fb.style.color = "#b45309"; fb.textContent = "💡 Görseldeki duruşu dikkatle inceleyip diğer seçeneği dene."; } };
+        btn.onclick = () => { if (spotAnswered) return; if (opt.title === target.title) { sfxCorrect(); spotAnswered = true; btn.classList.add("correct"); choicesList.querySelectorAll("button").forEach(b => (b.disabled = true)); fb.style.color = "#15803d"; fb.textContent = `🎉 Doğru! Bu görsel "${target.title}" adımına ait.`; } else { sfxWrong(); btn.classList.add("wrong"); btn.disabled = true; fb.style.color = "#b45309"; fb.textContent = "💡 Görseldeki duruşu dikkatle inceleyip diğer seçeneği dene."; } };
         choicesList.appendChild(btn);
       });
     }
@@ -2298,8 +2490,8 @@
       memoryFlipped.push(card.uid); renderMemoryCards();
       if (memoryFlipped.length === 2) {
         memoryLock = true; const [u1, u2] = memoryFlipped, c1 = memoryDeck.find(c => c.uid === u1), c2 = memoryDeck.find(c => c.uid === u2), fb = document.getElementById("memoryGameFeedback");
-        if (c1 && c2 && c1.pairId === c2.pairId) { memoryMatched.push(c1.pairId); memoryFlipped = []; memoryLock = false; renderMemoryCards(); if (memoryMatched.length === memoryDeck.length / 2) { fb.style.color = "#15803d"; fb.textContent = "🎉 Harika! Tüm görsel kart çiftlerini buldun."; launchConfetti(); } else { fb.style.color = "#15803d"; fb.textContent = `Eşleşti: "${c1.title}"`; } }
-        else setTimeout(() => { memoryFlipped = []; memoryLock = false; renderMemoryCards(); }, 750);
+        if (c1 && c2 && c1.pairId === c2.pairId) { sfxCorrect(); memoryMatched.push(c1.pairId); memoryFlipped = []; memoryLock = false; renderMemoryCards(); if (memoryMatched.length === memoryDeck.length / 2) { fb.style.color = "#15803d"; fb.textContent = "🎉 Harika! Tüm görsel kart çiftlerini buldun."; launchConfetti(); } else { fb.style.color = "#15803d"; fb.textContent = `Eşleşti: "${c1.title}"`; } }
+        else { sfxWrong(); setTimeout(() => { memoryFlipped = []; memoryLock = false; renderMemoryCards(); }, 750); }
       }
     }
 
@@ -2390,8 +2582,8 @@
       vakitPartFeedbackMap = {}; pickedVakitParts.forEach(p => { if (!exp.includes(p)) vakitPartFeedbackMap[p] = "wrong"; });
       const ok = exp.every(p => pickedVakitParts.includes(p)) && pickedVakitParts.every(p => exp.includes(p));
       renderVakitsGuide();
-      if (ok) { fb.style.color = "#15803d"; fb.textContent = `🎉 Harika! ${av.name} namazının bölümleri (${exp.join(" • ")}) tam ve doğru.`; }
-      else { fb.style.color = "#b45309"; fb.textContent = `💡 İpucu: ${av.name} namazında ${exp.length} bölüm bulunur.`; }
+      if (ok) { sfxCorrect(); fb.style.color = "#15803d"; fb.textContent = `🎉 Harika! ${av.name} namazının bölümleri (${exp.join(" • ")}) tam ve doğru.`; }
+      else { sfxWrong(); fb.style.color = "#b45309"; fb.textContent = `💡 İpucu: ${av.name} namazında ${exp.length} bölüm bulunur.`; }
     }
 
     function renderConceptCards() {
@@ -2425,7 +2617,7 @@
       const og = document.getElementById("clozeOptionsGrid"); og.innerHTML = ""; document.getElementById("clozeFeedback").textContent = "";
       [...card.options].sort(() => Math.random() - 0.5).forEach(opt => {
         const b = document.createElement("button"); b.className = "cloze-opt-btn"; b.textContent = opt;
-        b.onclick = () => { if (clozeSolved) return; const fb = document.getElementById("clozeFeedback"); if (opt === card.answer) { clozeSolved = true; document.getElementById("clozeBlankPill").textContent = opt; document.getElementById("clozeBlankPill").classList.add("filled"); b.classList.add("correct"); fb.style.color = "#15803d"; fb.textContent = `🎉 Harika! ${card.tip}`; } else { b.classList.add("wrong"); b.disabled = true; fb.style.color = "#b45309"; fb.textContent = `💡 İpucu: ${card.tip}`; } };
+        b.onclick = () => { if (clozeSolved) return; const fb = document.getElementById("clozeFeedback"); if (opt === card.answer) { sfxCorrect(); clozeSolved = true; document.getElementById("clozeBlankPill").textContent = opt; document.getElementById("clozeBlankPill").classList.add("filled"); b.classList.add("correct"); fb.style.color = "#15803d"; fb.textContent = `🎉 Harika! ${card.tip}`; } else { sfxWrong(); b.classList.add("wrong"); b.disabled = true; fb.style.color = "#b45309"; fb.textContent = `💡 İpucu: ${card.tip}`; } };
         og.appendChild(b);
       });
     }
@@ -2448,8 +2640,8 @@
     function checkVerticalOrder() {
       let ok = 0; orderRowStatus = currentOrderedSteps.map((s, i) => { const m = s === currentTargetOrder[i]; if (m) ok++; return m ? "ok" : "bad"; }); renderVerticalOrderList();
       const fb = document.getElementById("matchingFeedback");
-      if (ok === currentTargetOrder.length) { fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Tüm adımlar doğru sırada."; launchConfetti(); }
-      else { fb.style.color = "#b45309"; fb.textContent = `💡 ${ok} / ${currentTargetOrder.length} adım doğru sırada.`; }
+      if (ok === currentTargetOrder.length) { sfxCorrect(); fb.style.color = "#15803d"; fb.textContent = "🎉 Tebrikler! Tüm adımlar doğru sırada."; launchConfetti(); }
+      else { sfxWrong(); fb.style.color = "#b45309"; fb.textContent = `💡 ${ok} / ${currentTargetOrder.length} adım doğru sırada.`; }
     }
 
     function getPuzzleState(id) { const k = String(id || (activePuzzle && activePuzzle.id) || "default"); if (!puzzleProgressMap[k]) puzzleProgressMap[k] = { unlocked: [], placed: [], answered: [] }; return puzzleProgressMap[k]; }
@@ -2530,8 +2722,8 @@
       if (q.type === "tf") { od.classList.add("hidden"); td.classList.remove("hidden"); ["btnTrueOption", "btnFalseOption"].forEach(id => { const el = document.getElementById(id); el.className = "tf-btn"; el.disabled = false; }); }
       else { td.classList.add("hidden"); od.classList.remove("hidden"); od.innerHTML = ""; ["A", "B", "C", "D"].forEach((l, i) => { const b = document.createElement("button"); b.className = "option-btn"; b.textContent = `${l}) ${q.options[i]}`; b.onclick = () => checkMcqAnswer(i, b); od.appendChild(b); }); }
     }
-    function checkMcqAnswer(i, btn) { const q = currentQuizQueue[currentQuizIndex]; if (i === Number(q.correct_index)) { document.querySelectorAll(".option-btn").forEach(b => b.disabled = true); btn.classList.add("correct"); handleCorrectAnswer(q); } else { btn.classList.add("wrong"); btn.disabled = true; const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback error"; fb.textContent = q.hint_text; fb.classList.remove("hidden"); } }
-    function checkTrueFalse(val, btn) { const q = currentQuizQueue[currentQuizIndex]; if (val === Boolean(q.is_true)) { document.getElementById("btnTrueOption").disabled = true; document.getElementById("btnFalseOption").disabled = true; btn.classList.add("correct"); handleCorrectAnswer(q); } else { btn.classList.add("wrong"); btn.disabled = true; const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback error"; fb.textContent = q.hint_text; fb.classList.remove("hidden"); } }
+    function checkMcqAnswer(i, btn) { const q = currentQuizQueue[currentQuizIndex]; if (i === Number(q.correct_index)) { document.querySelectorAll(".option-btn").forEach(b => b.disabled = true); btn.classList.add("correct"); handleCorrectAnswer(q); } else { sfxWrong(); btn.classList.add("wrong"); btn.disabled = true; const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback error"; fb.textContent = q.hint_text; fb.classList.remove("hidden"); } }
+    function checkTrueFalse(val, btn) { const q = currentQuizQueue[currentQuizIndex]; if (val === Boolean(q.is_true)) { document.getElementById("btnTrueOption").disabled = true; document.getElementById("btnFalseOption").disabled = true; btn.classList.add("correct"); handleCorrectAnswer(q); } else { sfxWrong(); btn.classList.add("wrong"); btn.disabled = true; const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback error"; fb.textContent = q.hint_text; fb.classList.remove("hidden"); } }
     function handleCorrectAnswer(q) {
       const st = getPuzzleState(activePuzzle && activePuzzle.id), key = getQuestionKey(q, currentQuizIndex);
       if (!st.answered.includes(key)) {
@@ -2625,11 +2817,13 @@
     function checkFlagAnswer(idx, btn, q) {
       if (flagAnswered || Math.abs(flagPos) >= 5) return; const fb = document.getElementById("flagFeedback");
       if (idx === q.correctIndex) {
+        sfxCorrect();
         flagAnswered = true; btn.classList.add("correct"); document.querySelectorAll("#flagQOptions button").forEach(b => b.disabled = true);
         flagPos = flagTurn === "A" ? Math.max(-5, flagPos - 1) : Math.min(5, flagPos + 1);
         fb.style.color = flagTurn === "A" ? "#0369a1" : "#be123c"; fb.textContent = `🎉 Doğru! ${flagTurn === "A" ? "🔵 A Grubu" : "🔴 B Grubu"} bayrağı 1 adım çekti!`;
         flagTurn = flagTurn === "A" ? "B" : "A"; flagStealAttempt = false; renderFlagRaceUI();
       } else {
+        sfxWrong();
         btn.classList.add("wrong"); btn.disabled = true;
         if (!flagStealAttempt) { flagStealAttempt = true; flagTurn = flagTurn === "A" ? "B" : "A"; fb.style.color = "#b45309"; fb.textContent = `❌ Yanlış! Hak karşı gruba geçti.`; renderFlagRaceUI(); }
         else { flagAnswered = true; document.querySelectorAll("#flagQOptions button").forEach(b => b.disabled = true); fb.style.color = "#991b1b"; fb.textContent = `Doğru cevap: "${q.options[q.correctIndex]}".`; }
@@ -2678,6 +2872,7 @@
     function setPotatoActionButtons(active) {
       document.getElementById("btnPotatoCorrect").disabled = !active || potatoGameOver;
       document.getElementById("btnPotatoWrong").disabled = !active || potatoGameOver;
+      const passBtn = document.getElementById("btnPotatoPass"); if (passBtn) passBtn.disabled = !active || potatoGameOver;
       document.getElementById("btnPotatoStart").disabled = potatoGameOver;
     }
 
@@ -2712,9 +2907,14 @@
 
       potatoInterval = setInterval(() => {
         potatoTimeLeft--;
+        if (potatoTimeLeft > 0) {
+          sfxTick();
+          if (potatoTimeLeft <= 5) setTimeout(() => sfxTick(), 180);
+        }
         renderHotPotatoUI();
         if (potatoTimeLeft <= 0) {
           clearPotatoTimer();
+          sfxBoom();
           setPotatoActionButtons(false);
           const fb = document.getElementById("potatoFeedback");
           fb.style.color = "#991b1b";
@@ -2733,6 +2933,7 @@
       const activeLabel = potatoTurn === "A" ? "🔵 A Grubu" : "🔴 B Grubu";
 
       if (isCorrect) {
+        sfxCorrect();
         if (potatoTurn === "A") potatoScoreA++;
         else potatoScoreB++;
 
@@ -2752,6 +2953,7 @@
         fb.style.color = "#15803d";
         fb.textContent = `✅ Süper! ${activeLabel} +1 puan aldı! (${potatoScoreA} - ${potatoScoreB})`;
       } else {
+        sfxWrong();
         fb.style.color = "#b45309";
         fb.textContent = `❌ Pas geçildi. Sıra şimdi ${potatoTurn === "A" ? "🔴 B Grubu" : "🔵 A Grubu"}nda!`;
       }
@@ -2813,10 +3015,11 @@
           battleLocked = true;
           const fb = document.getElementById("battleFeedback");
           if (i === q.correctIndex) {
+            sfxCorrect();
             if (battleTurn === "A" && battlePlacedA.length < 6) { battlePlacedA.push(battlePlacedA.length); fb.style.color = "#0369a1"; fb.textContent = "🎉 Doğru! 🔵 A Grubu 1 parça açtı!"; }
             else if (battleTurn === "B" && battlePlacedB.length < 6) { battlePlacedB.push(battlePlacedB.length); fb.style.color = "#be123c"; fb.textContent = "🎉 Doğru! 🔴 B Grubu 1 parça açtı!"; }
             renderBattleBoards();
-          } else { fb.style.color = "#b45309"; fb.textContent = "❌ Yanlış! Sıra diğer gruba geçti."; }
+          } else { sfxWrong(); fb.style.color = "#b45309"; fb.textContent = "❌ Yanlış! Sıra diğer gruba geçti."; }
           battleTurn = battleTurn === "A" ? "B" : "A"; battleQIdx++; setTimeout(() => { battleLocked = false; renderBattleQuestion(); }, 500);
         };
         od.appendChild(b);
