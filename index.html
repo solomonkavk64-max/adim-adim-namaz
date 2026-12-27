@@ -864,6 +864,109 @@
       margin-bottom: 14px;
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.2);
     }
+
+    /* Yeni Gelişmiş Özellik Stilleri */
+    .sfx-toggle-btn.muted { opacity: 0.65; }
+    .team-name-input {
+      background: rgba(255,255,255,0.75);
+      border: 1.5px solid rgba(15,23,42,0.18);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: inherit;
+      width: 135px;
+      max-width: 100%;
+    }
+    .team-name-input:focus { outline: 2px solid #f59e0b; background: #fff; }
+    .ilahi-loop-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .ilahi-loop-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .ilahi-progress {
+      width: 90px;
+      height: 6px;
+      background: rgba(148,163,184,0.35);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .ilahi-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      transition: width 0.2s linear;
+    }
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tracker-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .tracker-card:hover { transform: translateY(-2px); }
+    .tracker-card.done {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .tracker-card-icon { font-size: 2rem; margin-bottom: 6px; }
+    .tracker-card-name { font-weight: 800; font-size: 1.05rem; }
+    .tracker-card-status { font-size: 0.82rem; font-weight: 700; margin-top: 4px; opacity: 0.85; }
+    .tracker-week-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tracker-day-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      color: var(--muted);
+    }
+    .tracker-day-pill.full { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .tracker-day-pill.partial { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .potato-mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+    .potato-mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px auto 16px;
+      max-width: 780px;
+      text-align: left;
+    }
+    .shake-wrong {
+      animation: shakeWrongAnim 0.35s ease;
+    }
+    @keyframes shakeWrongAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
   </style>
 </head>
 <body>
@@ -904,6 +1007,7 @@
           <button class="gender-btn" id="btnGenderFemale" onclick="setGender('female')">👧 Kız</button>
         </div>
 
+        <button class="icon-btn sfx-toggle-btn" id="btnSfxToggle" onclick="toggleSfx()" title="Oyun Ses Efektlerini Aç / Kapat">🔔 Ses Açık</button>
         <button class="icon-btn" id="btnDrawOverlay" onclick="toggleDrawOverlay()" title="Tahta Üzerinde Kalemle İşaretle">✏️ Çizim</button>
         <button class="icon-btn" id="btnPaperTheme" onclick="togglePaperTheme()" title="Göz Yormayan Krem / Kağıt Tema">🕯️ Krem Tema</button>
         <button class="icon-btn" id="btnPresentationMode" onclick="togglePresentationMode()" title="Öğretmen / Ebeveyn Tek Tuş Sunum Modu">📺 Sunum Modu</button>
@@ -930,9 +1034,11 @@
           </button>
         </div>
         <div class="ilahi-right">
+          <button class="ilahi-loop-btn" id="btnIlahiLoop" type="button" onclick="toggleIlahiLoop()" title="İlahiyi Tekrar Çal">🔁 Tekrar</button>
+          <div class="ilahi-progress" title="İlerleme"><div class="ilahi-progress-fill" id="ilahiProgressFill"></div></div>
           <span class="ilahi-status" id="ilahiStatus">Hazır</span>
           <label for="ilahiVolume">🔊</label>
-          <input class="ilahi-vol" id="ilahiVolume" type="range" min="0" max="1" step="0.05" value="0.7" onchange="setIlahiVolume(this.value)" title="İlahi Sesi" />
+          <input class="ilahi-vol" id="ilahiVolume" type="range" min="0" max="1" step="0.05" value="0.7" oninput="setIlahiVolume(this.value)" onchange="setIlahiVolume(this.value)" title="İlahi Sesi" />
         </div>
       </div>
 
@@ -974,6 +1080,9 @@
           </button>
           <button class="activity-toggle-btn" id="btnToggleMatching" onclick="toggleActivityPanel('matching')">
             🧩 Adımı Sırala
+          </button>
+          <button class="activity-toggle-btn new-highlight" id="btnToggleTracker" onclick="toggleActivityPanel('tracker')">
+            📅 Namaz Takibi
           </button>
         </div>
       </div>
@@ -1040,14 +1149,14 @@
         <div class="team-banner-grid">
           <div class="team-pill-card team-a active-turn" id="flagTeamAPill">
             <div class="team-pill-top">
-              <span>🔵 A Grubu</span>
+              <span>🔵 <input class="team-name-input" id="teamNameInputA" type="text" value="A Grubu" onchange="updateTeamNames()" onclick="event.stopPropagation()" aria-label="A Grubu Adı" /></span>
               <span class="team-score-badge" id="flagPosLabelA">0 / 5</span>
             </div>
           </div>
           <div style="text-align:center; font-weight:900; font-size:1.1rem; color:var(--primary-dark);" id="flagTurnBanner">Sıra: A Grubu</div>
           <div class="team-pill-card team-b" id="flagTeamBPill">
             <div class="team-pill-top">
-              <span>🔴 B Grubu</span>
+              <span>🔴 <input class="team-name-input" id="teamNameInputB" type="text" value="B Grubu" onchange="updateTeamNames()" onclick="event.stopPropagation()" aria-label="B Grubu Adı" /></span>
               <span class="team-score-badge" id="flagPosLabelB">0 / 5</span>
             </div>
           </div>
@@ -1121,16 +1230,23 @@
         <div id="potatoWinnerBanner" class="battle-winner-banner hidden"></div>
 
         <div class="potato-arena" id="potatoArena">
+          <div class="potato-mode-tabs">
+            <button class="game-mode-btn active" id="btnPotatoModeOral" onclick="setPotatoMode('oral')">🗣️ Sözlü Hızlı</button>
+            <button class="game-mode-btn" id="btnPotatoModeMcq" onclick="setPotatoMode('mcq')">🎯 Şıklı Mini Bomba</button>
+            <button class="game-mode-btn" id="btnPotatoModeChain" onclick="setPotatoMode('chain')">⏱️ 60 Sn Zincir</button>
+          </div>
           <div style="display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
             <span class="badge" id="potatoLevelBadge" style="font-size:0.98rem; padding:6px 14px;">Seviye: Hazır</span>
             <span class="badge" id="potatoRoundBadge" style="font-size:0.95rem; padding:6px 14px;">Soru 0 / 24</span>
           </div>
           <div class="potato-timer-ring" id="potatoTimerRing">15</div>
           <div class="potato-task-card" id="potatoTaskText">Başlamak için "Görevi Başlat" butonuna bas!</div>
+          <div class="potato-mcq-grid hidden" id="potatoMcqOptions"></div>
           <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
             <button class="nav-btn primary" id="btnPotatoStart" onclick="startPotatoRound()">⏱️ Görevi Başlat / Yeni Görev</button>
             <button class="nav-btn" id="btnPotatoCorrect" style="background:linear-gradient(135deg,#16a34a,#22c55e); color:#fff;" onclick="markPotatoResult(true)" disabled>✅ Doğru! (+1 Puan)</button>
             <button class="nav-btn" id="btnPotatoWrong" style="background:linear-gradient(135deg,#ef4444,#f87171); color:#fff;" onclick="markPotatoResult(false)" disabled>❌ Pas / Bilemedi</button>
+            <button class="nav-btn secondary" id="btnPotatoPass" onclick="passPotatoTurn()" disabled>🔥 Patatesi Devret</button>
             <button class="nav-btn secondary" onclick="resetHotPotato()">🔄 Sıfırla</button>
           </div>
         </div>
@@ -1374,6 +1490,30 @@
         </div>
       </section>
 
+      
+      <!-- Günlük & Haftalık Namaz Takip Kartı -->
+      <section class="class-activity-card hidden" id="trackerCard">
+        <div class="class-card-head">
+          <h3>📅 Günlük & Haftalık Namaz Takip Kartı (Çocuk / Ev Modu)</h3>
+          <button class="close-panel-btn" type="button" onclick="toggleActivityPanel('tracker')">✖️ Kapat</button>
+        </div>
+        <p class="tray-desc">
+          Bugün kıldığın her vakit için karta dokun ve rozetini aç! Tüm ilerlemen cihazında güvenle saklanır.
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <span class="badge" id="trackerTodayBadge">Bugün: 0 / 5 Vakit</span>
+          <span class="badge" id="trackerStreakBadge" style="background:#fef3c7; color:#92400e;">Toplam Rozet: 0</span>
+        </div>
+        <div class="tracker-grid" id="trackerGrid"></div>
+        <div style="margin-top:10px;">
+          <strong style="color:var(--primary-dark); font-size:0.95rem;">Son 7 Günlük Özet:</strong>
+          <div class="tracker-week-bar" id="trackerWeekBar"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+          <button class="nav-btn secondary" style="padding:10px 18px; font-size:0.95rem;" onclick="resetTodayTracker()">🔄 Bugünü Sıfırla</button>
+        </div>
+      </section>
+
       <!-- Ders İçeriği -->
       <div class="progress-bar-wrap">
         <div class="progress-info">
@@ -1434,6 +1574,7 @@
         <div class="quiz-feedback hidden" id="quizFeedback"></div>
         <div class="quiz-footer">
           <button class="nav-btn secondary" onclick="backToLessons()">📖 Konuya Dön</button>
+          <button class="nav-btn secondary" onclick="resetActivePuzzleQuestions()">🔄 Bu Yapının Sorularını Sıfırla</button>
           <button class="nav-btn primary hidden" id="btnNextQuestion" onclick="nextQuestion()">Devam Et ➡️</button>
         </div>
       </div>
@@ -1484,6 +1625,7 @@
               <h3 id="puzzleTitle">Camii</h3>
               <p class="puzzle-location" id="puzzleLocation">📍 Türkiye</p>
               <p class="puzzle-story" id="puzzleStory"></p>
+              <button class="speak-btn" style="margin-top:14px;" type="button" onclick="speakActivePuzzleStory()">🔊 Hikayeyi Sesli Dinle</button>
             </div>
           </div>
         </div>
@@ -1497,6 +1639,208 @@
     const supabaseClient = (window.supabase && window.supabase.createClient)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
+
+
+    /* =======================================================
+       YENİ: WEB AUDIO SES EFEKTLERİ (Harici MP3 Gerektirmez)
+       ======================================================= */
+    let sfxEnabled = true;
+    let sfxCtx = null;
+    function getSfxCtx() {
+      if (!sfxCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) sfxCtx = new AC();
+      }
+      if (sfxCtx && sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
+      return sfxCtx;
+    }
+    function playTone(freq, dur, type = "sine", vol = 0.12) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getSfxCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (_) {}
+    }
+    function sfxCorrect() {
+      playTone(523.25, 0.12, "triangle", 0.14);
+      setTimeout(() => playTone(659.25, 0.14, "triangle", 0.14), 90);
+      setTimeout(() => playTone(783.99, 0.22, "triangle", 0.14), 180);
+    }
+    function sfxWrong() {
+      playTone(240, 0.18, "sawtooth", 0.08);
+      setTimeout(() => playTone(180, 0.24, "sawtooth", 0.08), 120);
+    }
+    function sfxTick() { playTone(880, 0.045, "sine", 0.05); }
+    function sfxBoom() {
+      playTone(130, 0.35, "sawtooth", 0.15);
+      setTimeout(() => playTone(85, 0.45, "square", 0.1), 80);
+    }
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById("btnSfxToggle");
+      if (btn) {
+        btn.textContent = sfxEnabled ? "🔔 Ses Açık" : "🔕 Ses Kapalı";
+        btn.classList.toggle("muted", !sfxEnabled);
+      }
+      if (sfxEnabled) sfxCorrect();
+    }
+
+    /* =======================================================
+       YENİ: TAKIM İSİMLERİ (A Grubu / B Grubu Düzenleme)
+       ======================================================= */
+    let teamNameA = "A Grubu";
+    let teamNameB = "B Grubu";
+    function updateTeamNames() {
+      const aEl = document.getElementById("teamNameInputA");
+      const bEl = document.getElementById("teamNameInputB");
+      if (aEl && aEl.value.trim()) teamNameA = aEl.value.trim().slice(0, 18);
+      if (bEl && bEl.value.trim()) teamNameB = bEl.value.trim().slice(0, 18);
+      if (typeof renderFlagRaceUI === "function" && flagInitialized) renderFlagRaceUI();
+      if (typeof renderHotPotatoUI === "function") renderHotPotatoUI();
+    }
+
+    /* =======================================================
+       YENİ: GÜNLÜK & HAFTALIK NAMAZ TAKİP KARTI (localStorage)
+       ======================================================= */
+    const TRACKER_KEY = "adimAdimNamazDailyTrackerV1";
+    const TRACKER_VAKITS = [
+      { id: "sabah", name: "Sabah", icon: "🌅" },
+      { id: "ogle", name: "Öğle", icon: "☀️" },
+      { id: "ikindi", name: "İkindi", icon: "🌤️" },
+      { id: "aksam", name: "Akşam", icon: "🌇" },
+      { id: "yatsi", name: "Yatsı", icon: "🌙" }
+    ];
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function loadTrackerData() {
+      try { return JSON.parse(localStorage.getItem(TRACKER_KEY) || "{}") || {}; } catch (_) { return {}; }
+    }
+    function saveTrackerData(data) {
+      try { localStorage.setItem(TRACKER_KEY, JSON.stringify(data)); } catch (_) {}
+    }
+    function toggleTrackerVakit(vakitId) {
+      const data = loadTrackerData();
+      const today = getTodayStr();
+      if (!Array.isArray(data[today])) data[today] = [];
+      const idx = data[today].indexOf(vakitId);
+      if (idx === -1) { data[today].push(vakitId); sfxCorrect(); }
+      else data[today].splice(idx, 1);
+      saveTrackerData(data);
+      renderDailyTracker();
+      if (data[today].length === 5) launchConfetti();
+    }
+    function resetTodayTracker() {
+      const data = loadTrackerData();
+      data[getTodayStr()] = [];
+      saveTrackerData(data);
+      renderDailyTracker();
+    }
+    function renderDailyTracker() {
+      const grid = document.getElementById("trackerGrid");
+      const weekBar = document.getElementById("trackerWeekBar");
+      if (!grid || !weekBar) return;
+      const data = loadTrackerData();
+      const today = getTodayStr();
+      const doneList = Array.isArray(data[today]) ? data[today] : [];
+      grid.innerHTML = "";
+      TRACKER_VAKITS.forEach(v => {
+        const isDone = doneList.includes(v.id);
+        const card = document.createElement("div");
+        card.className = "tracker-card" + (isDone ? " done" : "");
+        card.innerHTML = `<div class="tracker-card-icon">${isDone ? "✅" : v.icon}</div><div class="tracker-card-name">${v.name}</div><div class="tracker-card-status">${isDone ? "Kılındı!" : "İşaretle"}</div>`;
+        card.onclick = () => toggleTrackerVakit(v.id);
+        grid.appendChild(card);
+      });
+      document.getElementById("trackerTodayBadge").textContent = `Bugün: ${doneList.length} / 5 Vakit`;
+      let totalBadges = 0;
+      Object.values(data).forEach(arr => { if (Array.isArray(arr)) totalBadges += arr.length; });
+      document.getElementById("trackerStreakBadge").textContent = `Toplam Rozet: ${totalBadges}`;
+
+      weekBar.innerHTML = "";
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const cnt = Array.isArray(data[ds]) ? data[ds].length : 0;
+        const pill = document.createElement("span");
+        pill.className = "tracker-day-pill" + (cnt === 5 ? " full" : cnt > 0 ? " partial" : "");
+        pill.textContent = `${i === 0 ? "Bugün" : ds.slice(5)}: ${cnt}/5`;
+        weekBar.appendChild(pill);
+      }
+    }
+
+    /* =======================================================
+       YENİ: İLAHİ LOOP & İLERLEME ÇUBUĞU
+       ======================================================= */
+    let ilahiLoopEnabled = false;
+    function toggleIlahiLoop() {
+      ilahiLoopEnabled = !ilahiLoopEnabled;
+      const btn = document.getElementById("btnIlahiLoop");
+      if (btn) btn.classList.toggle("active", ilahiLoopEnabled);
+      if (ilahiAudio) ilahiAudio.loop = ilahiLoopEnabled;
+    }
+
+    /* =======================================================
+       YENİ: ZENGİNLEŞTİRİLMİŞ SORU HAVUZU (Rekat, D/Y, Dua, Şart)
+       ======================================================= */
+    const EXTRA_RICH_QUESTIONS = [
+      { type: "mcq", text: "Sabah namazının sünneti ve farzı toplam kaç rekattır?", options: ["2 rekat", "4 rekat", "5 rekat", "8 rekat"], correctIndex: 1 },
+      { type: "mcq", text: "Akşam namazında ilk önce hangisi kılınır?", options: ["Sünnet (2 rekat)", "Farz (3 rekat)", "Vitir (3 rekat)", "İlk Sünnet (4 rekat)"], correctIndex: 1 },
+      { type: "mcq", text: "Öğle namazı toplam kaç rekattır?", options: ["8 rekat", "10 rekat", "12 rekat", "13 rekat"], correctIndex: 1 },
+      { type: "mcq", text: "Yatsı namazının sonunda kılınan 3 rekatlık vacip namaz hangisidir?", options: ["Sabah", "İkindi", "Vitir", "Teravih"], correctIndex: 2 },
+      { type: "mcq", text: "İftitah tekbiri namazın hangi şartları arasındadır?", options: ["Dışındaki (Hazırlık)", "İçindeki (Rükünler)", "Abdestin Farzları", "Namaz Dışı Sünnetler"], correctIndex: 1 },
+      { type: "mcq", text: "Namazın ilk rekatında iftitah tekbirinden sonra hangi dua okunur?", options: ["Ettehiyyâtü", "Sübhaneke", "Rabbenâ", "Kunut"], correctIndex: 1 },
+      { type: "mcq", text: "Rükûda en az 3 kez hangi tesbih okunur?", options: ["Sübhâne rabbiyel'a'lâ", "Sübhâne rabbiyel'azîm", "Allahu Ekber", "Elhamdülillah"], correctIndex: 1 },
+      { type: "mcq", text: "Secdede en az 3 kez hangi tesbih okunur?", options: ["Sübhâne rabbiyel'a'lâ", "Sübhâne rabbiyel'azîm", "Semiallahu limen hamideh", "Rabbenâ âtinâ"], correctIndex: 0 },
+      { type: "tf", text: "Doğru mu Yanlış mı? 'Abdestte başın tamamı ıslak elle yıkanır (akıtılır).'", options: ["Doğru", "Yanlış"], correctIndex: 1 },
+      { type: "tf", text: "Doğru mu Yanlış mı? 'Setr-i Avret namazın dışındaki (hazırlık) şartlarındandır.'", options: ["Doğru", "Yanlış"], correctIndex: 0 },
+      { type: "tf", text: "Doğru mu Yanlış mı? 'Namazda iki secde arasındaki kısa oturuşa Celse denir.'", options: ["Doğru", "Yanlış"], correctIndex: 0 },
+      { type: "tf", text: "Doğru mu Yanlış mı? 'Rükûdan doğrulurken doğrudan secdeye inilir.'", options: ["Doğru", "Yanlış"], correctIndex: 1 },
+      { type: "mcq", text: "Namazın 5 vaktindeki FARZ rekatların toplamı kaçtır?", options: ["12", "15", "17", "20"], correctIndex: 2 }
+    ];
+
+    /* =======================================================
+       YENİ: SICAK PATATES 3 ALT MOD (Sözlü / Şıklı / 60 Sn Zincir)
+       ======================================================= */
+    let potatoMode = "oral";
+    function setPotatoMode(mode) {
+      potatoMode = mode;
+      document.getElementById("btnPotatoModeOral").classList.toggle("active", mode === "oral");
+      document.getElementById("btnPotatoModeMcq").classList.toggle("active", mode === "mcq");
+      document.getElementById("btnPotatoModeChain").classList.toggle("active", mode === "chain");
+      document.getElementById("potatoMcqOptions").classList.toggle("hidden", mode !== "mcq");
+      resetHotPotato();
+    }
+    function passPotatoTurn() {
+      if (potatoGameOver || !potatoInterval) return;
+      potatoTurn = potatoTurn === "A" ? "B" : "A";
+      sfxTick();
+      const fb = document.getElementById("potatoFeedback");
+      fb.style.color = "#b45309";
+      fb.textContent = `🔥 Patates devredildi! Şimdi ${potatoTurn === "A" ? "🔵 " + teamNameA : "🔴 " + teamNameB} düşünüyor!`;
+      renderHotPotatoUI();
+    }
+
+    /* =======================================================
+       YENİ: YAPBOZ HİKAYESİNİ SESLİ DİNLE & SORU SIFIRLA
+       ======================================================= */
+    function speakActivePuzzleStory() {
+      if (!activePuzzle) return;
+      playExternalOrSpeech("", [activePuzzle.title, activePuzzle.location, activePuzzle.info_text]);
+    }
+    function resetActivePuzzleQuestions() {
+      const st = getPuzzleState(activePuzzle && activePuzzle.id);
+      st.answered = [];
+      savePuzzleProgressMap();
+      startQuizForActivePuzzle();
+    }
 
     /* Konfeti Efekti */
     function launchConfetti() {
@@ -1888,7 +2232,7 @@
     function setupDrawCanvasEvents() {
       const canvas = document.getElementById("boardDrawCanvas"); if (!canvas) return; const ctx = canvas.getContext("2d");
       const getCoords = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) }; };
-      canvas.addEventListener("pointerdown", e => { if (!drawOverlayOpen) return; isDrawing = true; const pt = getCoords(e); ctx.beginPath(); ctx.moveTo(pt.x, pt.y); });
+      canvas.addEventListener("pointerdown", e => { if (!drawOverlayOpen) return; isDrawing = true; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} const pt = getCoords(e); ctx.beginPath(); ctx.moveTo(pt.x, pt.y); });
       canvas.addEventListener("pointermove", e => { if (!isDrawing || !drawOverlayOpen) return; const pt = getCoords(e); ctx.lineCap = "round"; ctx.lineJoin = "round"; if (drawTool === "eraser") { ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = 28; } else if (drawTool === "marker") { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = drawColor + "66"; ctx.lineWidth = 22; } else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = drawColor; ctx.lineWidth = 4.5; } ctx.lineTo(pt.x, pt.y); ctx.stroke(); });
       window.addEventListener("pointerup", () => { if (isDrawing) { isDrawing = false; ctx.closePath(); ctx.globalCompositeOperation = "source-over"; } });
       window.addEventListener("resize", resizeDrawCanvas);
@@ -2014,7 +2358,8 @@
         matchingPairs: { card: "matchingPairsCard", btn: "btnToggleMatchingPairs", onOpen: resetConceptPairsGame },
         games: { card: "gamesCard", btn: "btnToggleGames", onOpen: () => switchVisualGame(activeVisualGameMode) },
         cloze: { card: "clozeCard", btn: "btnToggleCloze", onOpen: () => renderClozeCard(false) },
-        matching: { card: "matchingCard", btn: "btnToggleMatching", onOpen: resetMatchingGame }
+        matching: { card: "matchingCard", btn: "btnToggleMatching", onOpen: resetMatchingGame },
+        tracker: { card: "trackerCard", btn: "btnToggleTracker", onOpen: renderDailyTracker }
       };
       const target = panels[panelName]; if (!target) return;
       const willOpen = document.getElementById(target.card).classList.contains("hidden");
@@ -2189,7 +2534,14 @@
     function checkTrueFalse(val, btn) { const q = currentQuizQueue[currentQuizIndex]; if (val === Boolean(q.is_true)) { document.getElementById("btnTrueOption").disabled = true; document.getElementById("btnFalseOption").disabled = true; btn.classList.add("correct"); handleCorrectAnswer(q); } else { btn.classList.add("wrong"); btn.disabled = true; const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback error"; fb.textContent = q.hint_text; fb.classList.remove("hidden"); } }
     function handleCorrectAnswer(q) {
       const st = getPuzzleState(activePuzzle && activePuzzle.id), key = getQuestionKey(q, currentQuizIndex);
-      if (!st.answered.includes(key)) { st.answered.push(key); for (let i = 0; i < 6; i++) if (!st.unlocked.includes(i)) { st.unlocked.push(i); break; } savePuzzleProgressMap(); updatePuzzleCounters(); }
+      if (!st.answered.includes(key)) {
+        st.answered.push(key);
+        const preferred = (typeof q.piece_index === "number" && q.piece_index >= 0 && q.piece_index < 6) ? q.piece_index : -1;
+        if (preferred !== -1 && !st.unlocked.includes(preferred)) { st.unlocked.push(preferred); }
+        else { for (let i = 0; i < 6; i++) if (!st.unlocked.includes(i)) { st.unlocked.push(i); break; } }
+        savePuzzleProgressMap(); updatePuzzleCounters();
+      }
+      sfxCorrect();
       const fb = document.getElementById("quizFeedback"); fb.className = "quiz-feedback success"; fb.textContent = "Tebrikler! Yeni bir yapboz parçası açıldı!"; fb.classList.remove("hidden");
       document.getElementById("btnNextQuestion").classList.remove("hidden");
     }
@@ -2204,7 +2556,26 @@
       for (let i = 0; i < 6; i++) {
         const c = document.createElement("div");
         if (st.placed.includes(i)) { c.className = "board-cell placed-cell"; c.innerHTML = `<span class="placed-check-pill">#${i+1} ✓</span>`; }
-        else if (st.unlocked.includes(i)) { c.className = "board-cell drop-cell"; c.innerHTML = `<span>Yeri #${i+1}</span>`; c.onclick = () => { if (selectedPieceIndex === i) { st.placed.push(i); savePuzzleProgressMap(); updatePuzzleCounters(); renderPuzzleBoardContent(); if (st.placed.length === 6) launchConfetti(); } }; }
+        else if (st.unlocked.includes(i)) {
+          c.className = "board-cell drop-cell"; c.innerHTML = `<span>Yeri #${i+1}</span>`;
+          const tryPlacePiece = (pieceIdx) => {
+            if (pieceIdx === i) {
+              st.placed.push(i); selectedPieceIndex = null; draggedPieceIndex = null;
+              savePuzzleProgressMap(); updatePuzzleCounters(); renderPuzzleBoardContent();
+              sfxCorrect(); setPuzzleToast(`Harika! Parça #${i+1} yerine yerleşti!`);
+              if (st.placed.length === 6) launchConfetti();
+            } else if (pieceIdx !== null && !isNaN(pieceIdx)) {
+              sfxWrong(); c.classList.add("shake-wrong"); setTimeout(() => c.classList.remove("shake-wrong"), 360);
+              setPuzzleToast(`Parça #${pieceIdx+1} buraya ait değil, #${pieceIdx+1} yuvasını dene!`, true);
+            } else {
+              setPuzzleToast(`Önce sağdan açık bir yapboz parçası seç veya sürükle!`, true);
+            }
+          };
+          c.onclick = () => tryPlacePiece(selectedPieceIndex);
+          c.ondragover = (e) => { e.preventDefault(); c.classList.add("drag-over"); };
+          c.ondragleave = () => c.classList.remove("drag-over");
+          c.ondrop = (e) => { e.preventDefault(); c.classList.remove("drag-over"); const val = draggedPieceIndex !== null ? draggedPieceIndex : Number(e.dataTransfer.getData("text/plain")); tryPlacePiece(val); };
+        }
         else { c.className = "board-cell locked-cell"; c.innerHTML = `<span>Parça #${i+1}</span>`; }
         ov.appendChild(c);
       }
@@ -2212,13 +2583,15 @@
       st.unlocked.filter(x => !st.placed.includes(x)).forEach(idx => {
         const p = document.createElement("div"); p.className = "tray-piece-card" + (selectedPieceIndex === idx ? " selected-piece" : ""); p.innerHTML = `<span class="piece-num-pill">#${idx+1}</span>`;
         p.style.backgroundImage = `url('${activePuzzle.image_url}')`; p.style.backgroundSize = "300% 200%"; p.style.backgroundPosition = `${(idx%3)*50}% ${Math.floor(idx/3)*100}%`;
+        p.draggable = true;
+        p.ondragstart = (e) => { draggedPieceIndex = idx; selectedPieceIndex = idx; if (e.dataTransfer) { e.dataTransfer.setData("text/plain", String(idx)); e.dataTransfer.effectAllowed = "move"; } };
         p.onclick = () => { selectedPieceIndex = idx; setPuzzleToast(`Parça #${idx+1} seçildi. #${idx+1} yuvasına tıkla.`); renderPuzzleBoardContent(); };
         tray.appendChild(p);
       });
       const all = st.placed.length >= 6; document.getElementById("puzzleLockedInfo").classList.toggle("hidden", all); document.getElementById("puzzleUnlockedInfo").classList.toggle("hidden", !all);
       if (all) { document.getElementById("puzzleTitle").textContent = activePuzzle.title; document.getElementById("puzzleLocation").textContent = `📍 ${activePuzzle.location}`; document.getElementById("puzzleStory").textContent = activePuzzle.info_text; }
     }
-    function resetPuzzleProgress() { const k = String((activePuzzle && activePuzzle.id) || "default"); puzzleProgressMap[k] = { unlocked: [], placed: [], answered: [] }; savePuzzleProgressMap(); updatePuzzleCounters(); renderPuzzleBoardContent(); }
+    function resetPuzzleProgress() { const k = String((activePuzzle && activePuzzle.id) || "default"); puzzleProgressMap[k] = { unlocked: [], placed: [], answered: [] }; selectedPieceIndex = null; draggedPieceIndex = null; savePuzzleProgressMap(); updatePuzzleCounters(); renderPuzzleBoardContent(); setPuzzleToast("Yapboz sıfırlandı."); }
     function speakCurrentStep() { playExternalOrSpeech("", [document.getElementById("lessonTitle").textContent, document.getElementById("lessonDesc").textContent]); }
     function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
 
@@ -2231,6 +2604,7 @@
       ERROR_HUNTER_CASES.forEach(c => p.push({ type: "🕵️ Hata Avcısı", text: `${currentGender === "female" ? c.femaleClue : c.maleClue} — Hata hangisi?`, options: c.options, correctIndex: c.correctIndex }));
       CLOZE_CARDS.forEach(c => p.push({ type: "✏️ Eksik Kelime", text: `${c.before} ______ ${c.after}`, options: c.options, correctIndex: c.options.indexOf(c.answer) }));
       PUZZLE_QUESTION_BANKS.flat().filter(q => q.type === "mcq").forEach(q => p.push({ type: "❓ Çoktan Seçmeli", text: q.question_text, options: q.options, correctIndex: Number(q.correct_index) }));
+      EXTRA_RICH_QUESTIONS.forEach(q => p.push({ type: q.type === "tf" ? "⚡ Doğru / Yanlış" : "🎯 Bilgi & Rekat", text: q.text, options: q.options, correctIndex: q.correctIndex }));
       return p.sort(() => Math.random() - 0.5);
     }
     function initFlagRaceIfNeeded() { if (!flagInitialized) { resetFlagRace(); flagInitialized = true; } }
@@ -2401,7 +2775,7 @@
     /* =======================================================
        5) YAPBOZ KAPIŞMASI
        ======================================================= */
-    let battlePlacedA = [], battlePlacedB = [], battleTurn = "A", battlePool = [], battleQIdx = 0, battleInitialized = false, battlePuzzleA = null, battlePuzzleB = null;
+    let battlePlacedA = [], battlePlacedB = [], battleTurn = "A", battlePool = [], battleQIdx = 0, battleInitialized = false, battlePuzzleA = null, battlePuzzleB = null, battleLocked = false;
     function initPuzzleBattleIfNeeded() { if (!battleInitialized) { resetPuzzleBattle(); battleInitialized = true; } }
     function resetPuzzleBattle() {
       battlePlacedA = []; battlePlacedB = []; battleTurn = "A"; battleQIdx = 0; battlePool = buildFlagRacePool();
@@ -2435,13 +2809,15 @@
       q.options.forEach((opt, i) => {
         const b = document.createElement("button"); b.className = "hunter-opt-btn"; b.textContent = opt;
         b.onclick = () => {
+          if (battleLocked) return;
+          battleLocked = true;
           const fb = document.getElementById("battleFeedback");
           if (i === q.correctIndex) {
             if (battleTurn === "A" && battlePlacedA.length < 6) { battlePlacedA.push(battlePlacedA.length); fb.style.color = "#0369a1"; fb.textContent = "🎉 Doğru! 🔵 A Grubu 1 parça açtı!"; }
             else if (battleTurn === "B" && battlePlacedB.length < 6) { battlePlacedB.push(battlePlacedB.length); fb.style.color = "#be123c"; fb.textContent = "🎉 Doğru! 🔴 B Grubu 1 parça açtı!"; }
             renderBattleBoards();
           } else { fb.style.color = "#b45309"; fb.textContent = "❌ Yanlış! Sıra diğer gruba geçti."; }
-          battleTurn = battleTurn === "A" ? "B" : "A"; battleQIdx++; setTimeout(renderBattleQuestion, 500);
+          battleTurn = battleTurn === "A" ? "B" : "A"; battleQIdx++; setTimeout(() => { battleLocked = false; renderBattleQuestion(); }, 500);
         };
         od.appendChild(b);
       });
@@ -2507,6 +2883,8 @@
 
       ilahiAudio = new Audio(track.url);
       ilahiAudio.volume = isNaN(vol) ? 0.7 : vol;
+      ilahiAudio.loop = ilahiLoopEnabled;
+      ilahiAudio.ontimeupdate = () => { const f = document.getElementById("ilahiProgressFill"); if (f && ilahiAudio && ilahiAudio.duration) f.style.width = `${(ilahiAudio.currentTime / ilahiAudio.duration) * 100}%`; };
       activeIlahiKey = key;
       updateIlahiUI(`${track.label} yükleniyor...`);
 
