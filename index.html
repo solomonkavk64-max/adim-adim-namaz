@@ -2828,461 +2828,490 @@
         else if (st.unlocked.includes(i)) {
           c.className = "board-cell drop-cell"; c.innerHTML = `<span>Yeri #${i+1}</span>`;
           const tryPlacePiece = (pieceIdx) => {
-            if (pieceIdx === i) { st.placed.push(i); savePuzzleProgressMap(); updatePuzzleCounters(); selectedPieceIndex = null; sfxCorrect(); renderPuzzleBoardContent(); if (st.placed.length >= 6) launchConfetti(); }
+            if (pieceIdx === i) { st.placed.push(i); selectedPieceIndex = null; savePuzzleProgressMap(); sfxCorrect(); updatePuzzleCounters(); renderPuzzleBoardContent(); if (st.placed.length === 6) launchConfetti(); }
             else { sfxWrong(); setPuzzleToast(`Bu parça #${i+1} numaralı yuvaya ait değil!`, true); }
           };
-          c.onclick = () => { if (selectedPieceIndex !== null) tryPlacePiece(selectedPieceIndex); };
+          c.onclick = () => { if (selectedPieceIndex === null) { setPuzzleToast("Önce sağdaki tepsiden bir parça seç!", true); return; } tryPlacePiece(selectedPieceIndex); };
           c.ondragover = e => { e.preventDefault(); c.classList.add("drag-over"); };
           c.ondragleave = () => c.classList.remove("drag-over");
-          c.ondrop = e => { e.preventDefault(); c.classList.remove("drag-over"); const pIdx = draggedPieceIndex !== null ? draggedPieceIndex : Number(e.dataTransfer ? e.dataTransfer.getData("text/plain") : -1); draggedPieceIndex = null; tryPlacePiece(pIdx); };
+          c.ondrop = e => { e.preventDefault(); c.classList.remove("drag-over"); const val = draggedPieceIndex !== null ? draggedPieceIndex : Number(e.dataTransfer ? e.dataTransfer.getData("text/plain") : -1); draggedPieceIndex = null; if (val >= 0) tryPlacePiece(val); };
         }
-        else { c.className = "board-cell locked-cell"; c.innerHTML = `<span>🔒 Parça ${i+1}</span>`; }
+        else { c.className = "board-cell locked-cell"; c.innerHTML = `<div>#${i+1}</div><small>Kilitli</small>`; }
         ov.appendChild(c);
       }
-      const tr = document.getElementById("trayPieces"); tr.innerHTML = "";
+      const tray = document.getElementById("trayPieces"); tray.innerHTML = "";
       const pend = st.unlocked.filter(i => !st.placed.includes(i));
-      if (!pend.length) tr.innerHTML = `<div class="tray-empty">${st.placed.length >= 6 ? "🎉 Tüm parçalar yerleşti!" : "Henüz açık parça yok. Soruları çöz!"}</div>`;
-      else pend.forEach(idx => {
-        const col = idx % 3, row = Math.floor(idx / 3), d = document.createElement("div");
-        d.className = "tray-piece-card" + (selectedPieceIndex === idx ? " selected-piece" : "");
-        d.draggable = true;
-        d.style.backgroundImage = `url('${activePuzzle.image_url}')`;
-        d.style.backgroundSize = "300% 200%";
-        d.style.backgroundPosition = `${col*50}% ${row*100}%`;
-        d.innerHTML = `<span class="piece-num-pill">#${idx+1}</span>`;
-        d.addEventListener("dragstart", e => { draggedPieceIndex = idx; selectedPieceIndex = idx; if (e.dataTransfer) { e.dataTransfer.setData("text/plain", String(idx)); e.dataTransfer.effectAllowed = "move"; } });
-        d.addEventListener("dragend", () => { draggedPieceIndex = null; });
-        d.onclick = () => { selectedPieceIndex = selectedPieceIndex === idx ? null : idx; renderPuzzleBoardContent(); };
-        tr.appendChild(d);
+      if (!pend.length) tray.innerHTML = `<div class="tray-empty">${st.placed.length===6 ? "🎉 Tüm parçalar yerleşti!" : "Soruları çözerek parça açabilirsin."}</div>`;
+      else pend.forEach(i => {
+        const card = document.createElement("div"); card.className = "tray-piece-card" + (selectedPieceIndex === i ? " selected-piece" : ""); card.draggable = true;
+        card.style.backgroundImage = `url('${activePuzzle.image_url}')`; card.style.backgroundSize = "300% 200%"; card.style.backgroundPosition = `${(i%3)*50}% ${Math.floor(i/3)*100}%`;
+        card.innerHTML = `<span class="piece-num-pill">#${i+1}</span>`;
+        card.ondragstart = e => { draggedPieceIndex = i; selectedPieceIndex = i; if (e.dataTransfer) { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; } };
+        card.onclick = () => { selectedPieceIndex = selectedPieceIndex === i ? null : i; renderPuzzleBoardContent(); }; tray.appendChild(card);
       });
-      const done = st.placed.length >= 6;
-      document.getElementById("puzzleLockedInfo").classList.toggle("hidden", done);
-      document.getElementById("puzzleUnlockedInfo").classList.toggle("hidden", !done);
+      const done = st.placed.length === 6; document.getElementById("puzzleLockedInfo").classList.toggle("hidden", done); document.getElementById("puzzleUnlockedInfo").classList.toggle("hidden", !done);
       if (done) { document.getElementById("puzzleTitle").textContent = activePuzzle.title; document.getElementById("puzzleLocation").textContent = `📍 ${activePuzzle.location}`; document.getElementById("puzzleStory").textContent = activePuzzle.info_text; }
     }
-    function resetPuzzleProgress() { if (!activePuzzle) return; puzzleProgressMap[String(activePuzzle.id)] = { unlocked: [], placed: [], answered: [] }; savePuzzleProgressMap(); selectedPieceIndex = null; updatePuzzleCounters(); renderPuzzleBoardContent(); setPuzzleToast("Bu yapboz sıfırlandı."); }
-    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
+    function resetPuzzleProgress() { const st = getPuzzleState(activePuzzle && activePuzzle.id); st.unlocked = []; st.placed = []; st.answered = []; savePuzzleProgressMap(); updatePuzzleCounters(); renderPuzzleBoardContent(); }
     function speakCurrentStep() { const s = allLessons.filter(l => l.module === currentModule)[currentStepIndex]; if (s) playExternalOrSpeech("", [s.title, s.description, s.attention_note]); }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
 
-    /* =========================================================================
-       2 GRUPLU OYUNLAR: BAYRAK YARIŞI, SICAK PATATES (10 PUAN), YAPBOZ KAPIŞMASI
-       ========================================================================= */
-    function getUnifiedTeamQuestions() {
-      const pool = [];
-      PUZZLE_QUESTION_BANKS.forEach(bank => {
-        bank.forEach(q => {
-          if (q.type === "tf") pool.push({ type: "tf", text: `Doğru mu Yanlış mı? "${q.question_text}"`, options: ["Doğru", "Yanlış"], correctIndex: q.is_true ? 0 : 1 });
-          else pool.push({ type: "mcq", text: q.question_text, options: q.options, correctIndex: q.correct_index });
-        });
+    /* =======================================================
+       3) BAYRAK YARIŞI
+       ======================================================= */
+    let flagPos = 0, flagTurn = "A", flagQuestions = [], flagQIndex = 0, flagAttemptedByOther = false, flagQResolved = false;
+
+    function buildCombinedGroupQuestions() {
+      const list = [];
+      const bankPool = PUZZLE_QUESTION_BANKS.flat();
+      bankPool.forEach(q => {
+        if (q.type === "mcq") list.push({ type: "mcq", text: q.question_text, options: [...q.options], correctIndex: Number(q.correct_index) });
+        else list.push({ type: "tf", text: `Doğru mu Yanlış mı? "${q.question_text}"`, options: ["Doğru", "Yanlış"], correctIndex: q.is_true ? 0 : 1 });
       });
-      CLOZE_CARDS.forEach(c => pool.push({ type: "cloze", text: `Boşluğu doldur: ${c.before} ______ ${c.after}`, options: c.options, correctIndex: c.options.indexOf(c.answer) }));
-      return [...pool, ...EXTRA_RICH_QUESTIONS].sort(() => Math.random() - 0.5);
+      CLOZE_CARDS.forEach(c => list.push({ type: "cloze", text: `${c.before} [ ______ ] ${c.after}`, options: [...c.options], correctIndex: c.options.indexOf(c.answer) }));
+      EXTRA_RICH_QUESTIONS.forEach(q => list.push({ type: q.type, text: q.text, options: [...q.options], correctIndex: q.correctIndex }));
+      return list.sort(() => Math.random() - 0.5);
     }
 
-    /* 1) Bayrak Yarışı */
-    let flagInitialized = false;
-    let flagQueue = [];
-    let flagQIdx = 0;
-    let flagTurn = "A";
-    let flagPos = 0;
-    let flagStealAttempted = false;
-    let flagRoundLocked = false;
-
-    function initFlagRaceIfNeeded() { if (!flagInitialized) resetFlagRace(); }
+    function initFlagRaceIfNeeded() { if (!flagQuestions.length) resetFlagRace(); else renderFlagRaceUI(); }
     function resetFlagRace() {
-      flagInitialized = true; flagQueue = getUnifiedTeamQuestions(); flagQIdx = 0; flagTurn = "A"; flagPos = 0; flagStealAttempted = false; flagRoundLocked = false;
+      flagPos = 0; flagTurn = "A"; flagQuestions = buildCombinedGroupQuestions(); flagQIndex = 0; flagAttemptedByOther = false; flagQResolved = false;
       document.getElementById("flagWinnerBanner").classList.add("hidden");
+      document.getElementById("flagQuestionBox").classList.remove("hidden");
+      document.getElementById("btnFlagNext").disabled = false;
       document.getElementById("flagFeedback").textContent = "";
       renderFlagRaceUI();
     }
     function renderFlagRaceUI() {
-      const nameA = getTeamLabel("A", false);
-      const nameB = getTeamLabel("B", false);
+      const pct = 50 + (flagPos / 5) * 44;
+      document.getElementById("tugFlagMarker").style.left = `${pct}%`;
+      document.getElementById("flagPosLabelA").textContent = `${flagPos < 0 ? Math.abs(flagPos) : 0} / 5`;
+      document.getElementById("flagPosLabelB").textContent = `${flagPos > 0 ? flagPos : 0} / 5`;
       document.getElementById("flagTeamAPill").classList.toggle("active-turn", flagTurn === "A");
       document.getElementById("flagTeamBPill").classList.toggle("active-turn", flagTurn === "B");
       document.getElementById("flagTurnBanner").textContent = `Sıra: ${getTeamLabel(flagTurn)}`;
-      document.getElementById("flagPosLabelA").textContent = `${flagPos < 0 ? Math.abs(flagPos) : 0} / 5`;
-      document.getElementById("flagPosLabelB").textContent = `${flagPos > 0 ? flagPos : 0} / 5`;
-      const fTitle = document.getElementById("flagCardTitle");
-      if (fTitle) fTitle.textContent = `🚩 Bayrak Yarışı / Halat Çekme (${nameA} vs ${nameB})`;
-      const fTrackA = document.getElementById("flagTrackLabelA");
-      if (fTrackA) fTrackA.textContent = `⬅️ ${nameA} Kalesi (-5)`;
-      const fTrackB = document.getElementById("flagTrackLabelB");
-      if (fTrackB) fTrackB.textContent = `${nameB} Kalesi (+5) ➡️`;
-      document.getElementById("tugFlagMarker").style.left = `${50 + (flagPos * 9)}%`;
-
-      const q = flagQueue[flagQIdx % flagQueue.length];
-      document.getElementById("flagQTypeBadge").textContent = q.type === "tf" ? "Doğru / Yanlış" : (q.type === "cloze" ? "Boşluk Tamamlama" : "Çoktan Seçmeli");
-      document.getElementById("flagStealNotice").textContent = flagStealAttempted ? "⚡ Çalma Hakkı!" : "";
+      updateDynamicTeamTexts();
+      const q = flagQuestions[flagQIndex % flagQuestions.length]; if (!q) return;
+      document.getElementById("flagQTypeBadge").textContent = q.type === "tf" ? "Doğru / Yanlış" : q.type === "cloze" ? "Boşluk Doldurma" : "Bilgi Sorusu";
+      document.getElementById("flagStealNotice").textContent = flagAttemptedByOther ? `⚡ Kapma Hakkı: ${getTeamLabel(flagTurn)}` : "";
       document.getElementById("flagQText").textContent = q.text;
-      const og = document.getElementById("flagQOptions"); og.innerHTML = "";
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button"); btn.className = "cloze-opt-btn"; btn.textContent = opt; btn.disabled = flagRoundLocked;
-        btn.onclick = () => answerFlagQuestion(idx, btn); og.appendChild(btn);
+      const od = document.getElementById("flagQOptions"); od.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button"); b.className = "cloze-opt-btn"; b.style.textAlign = "left"; b.textContent = opt; b.disabled = flagQResolved;
+        b.onclick = () => answerFlagQuestion(i, b, q); od.appendChild(b);
       });
     }
-    function answerFlagQuestion(idx, btn) {
-      if (flagRoundLocked || Math.abs(flagPos) >= 5) return;
-      const q = flagQueue[flagQIdx % flagQueue.length], fb = document.getElementById("flagFeedback");
+    function answerFlagQuestion(idx, btnEl, q) {
+      if (flagQResolved || Math.abs(flagPos) >= 5) return;
+      const fb = document.getElementById("flagFeedback");
       if (idx === q.correctIndex) {
-        sfxCorrect();
-        btn.classList.add("correct"); flagRoundLocked = true; flagPos += (flagTurn === "A" ? -1 : 1);
-        document.querySelectorAll("#flagQOptions button").forEach(b => b.disabled = true);
-        fb.style.color = "#15803d"; fb.textContent = `🎉 Doğru! ${getTeamLabel(flagTurn)} bayrağı 1 adım kendi tarafına çekti!`;
-        if (Math.abs(flagPos) >= 5) {
-          const w = document.getElementById("flagWinnerBanner"); w.textContent = flagPos <= -5 ? `🏆 ${getTeamLabel("A")} Kazandı!` : `🏆 ${getTeamLabel("B")} Kazandı!`; w.classList.remove("hidden"); launchConfetti();
-        }
+        sfxCorrect(); flagQResolved = true; btnEl.classList.add("correct");
+        document.querySelectorAll("#flagQOptions button").forEach(b => (b.disabled = true));
+        flagPos += (flagTurn === "A" ? -1 : 1);
+        fb.style.color = "#15803d"; fb.textContent = `🎉 Doğru! ${getTeamLabel(flagTurn)} bayrağı 1 adım çekti!`;
+        flagTurn = flagTurn === "A" ? "B" : "A";
         renderFlagRaceUI();
+        if (Math.abs(flagPos) >= 5) {
+          const w = document.getElementById("flagWinnerBanner");
+          w.textContent = flagPos <= -5 ? `🏆 ${getTeamLabel("A")} Kazandı!` : `🏆 ${getTeamLabel("B")} Kazandı!`;
+          w.classList.remove("hidden"); document.getElementById("flagQuestionBox").classList.add("hidden"); document.getElementById("btnFlagNext").disabled = true; launchConfetti();
+        }
       } else {
-        sfxWrong();
-        btn.classList.add("wrong"); btn.disabled = true;
-        if (!flagStealAttempted) { flagStealAttempted = true; flagTurn = flagTurn === "A" ? "B" : "A"; fb.style.color = "#b45309"; fb.textContent = `❌ Yanlış! Çalma hakkı ${getTeamLabel(flagTurn)}'na geçti!`; renderFlagRaceUI(); }
-        else { flagRoundLocked = true; document.querySelectorAll("#flagQOptions button").forEach(b => b.disabled = true); fb.style.color = "#991b1b"; fb.textContent = `İki grup da bilemedi! Doğru cevap: "${q.options[q.correctIndex]}"`; }
+        sfxWrong(); btnEl.classList.add("wrong"); btnEl.disabled = true;
+        if (!flagAttemptedByOther) {
+          flagAttemptedByOther = true; flagTurn = flagTurn === "A" ? "B" : "A";
+          fb.style.color = "#b45309"; fb.textContent = `❌ Yanlış! Kapma hakkı ${getTeamLabel(flagTurn)} takımında!`;
+          document.getElementById("flagStealNotice").textContent = `⚡ Kapma Hakkı: ${getTeamLabel(flagTurn)}`;
+          document.getElementById("flagTurnBanner").textContent = `Sıra: ${getTeamLabel(flagTurn)}`;
+          document.getElementById("flagTeamAPill").classList.toggle("active-turn", flagTurn === "A");
+          document.getElementById("flagTeamBPill").classList.toggle("active-turn", flagTurn === "B");
+        } else {
+          flagQResolved = true; document.querySelectorAll("#flagQOptions button").forEach(b => (b.disabled = true));
+          fb.style.color = "#991b1b"; fb.textContent = `İki grup da bilemedi. Doğru cevap: "${q.options[q.correctIndex]}"`;
+        }
       }
     }
-    function nextFlagQuestion() { if (Math.abs(flagPos) >= 5) { resetFlagRace(); return; } flagQIdx++; flagStealAttempted = false; flagRoundLocked = false; flagTurn = flagTurn === "A" ? "B" : "A"; document.getElementById("flagFeedback").textContent = ""; renderFlagRaceUI(); }
+    function nextFlagQuestion() { if (Math.abs(flagPos) >= 5) return; flagQIndex++; flagAttemptedByOther = false; flagQResolved = false; document.getElementById("flagFeedback").textContent = ""; renderFlagRaceUI(); }
 
-    /* 2) Sıcak Patates (15 Saniye, 10 Puan Hedefli) */
+    /* =======================================================
+       4) SICAK PATATES — 15 SN / 10 PUAN HEDEFLİ
+       ======================================================= */
     const POTATO_WIN_SCORE = 10;
     const HOT_POTATO_TASKS = [
-      { level: "Kolay", text: "Abdestte ağza su verme işleminin adını söyle!" },
-      { level: "Kolay", text: "Abdestte burna su çekme işleminin adını söyle!" },
-      { level: "Kolay", text: "Namazın sonunda sağa ve sola dönerken ne söyleriz?" },
-      { level: "Kolay", text: "Namaza başlarken yöneldiğimiz Kâbe yönünün adı nedir?" },
-      { level: "Kolay", text: "Namaza başlarken söylediğimiz 'Allahu Ekber' tekbirinin adı nedir?" },
+      { level: "Kolay", text: "Abdestte eller nereye kadar yıkanır?" },
+      { level: "Kolay", text: "Namaza başlarken hangi tekbir getirilir?" },
       { level: "Kolay", text: "Namazda eğilip elleri dizlere koyduğumuz duruşun adı nedir?" },
-      { level: "Kolay", text: "Sabah namazının toplam kaç rekat olduğunu söyle!" },
-      { level: "Kolay", text: "Namazın ilk rekatında iftitah tekbirinden sonra hangi dua okunur?" },
-      { level: "Orta", text: "Namazın dışındaki (hazırlık) şartlarından 3 tanesini say!" },
-      { level: "Orta", text: "Namazın içindeki şartlardan (rükünlerden) 3 tanesini say!" },
-      { level: "Orta", text: "Rükûda en az 3 defa söylediğimiz tesbihi oku!" },
-      { level: "Orta", text: "Secdede en az 3 defa söylediğimiz tesbihi oku!" },
-      { level: "Orta", text: "Rükûdan doğrulup ayakta dik durmanın adını söyle!" },
-      { level: "Orta", text: "İki secde arasındaki kısa ara oturuşun adını söyle!" },
-      { level: "Orta", text: "Öğle namazının sünnet ve farz bölümlerini sırasıyla say!" },
-      { level: "Orta", text: "Akşam namazının farz ve sünnet rekat sayılarını söyle!" },
-      { level: "Orta", text: "Abdestin farzlarını (4 farzı) hızlıca say!" },
-      { level: "Orta", text: "Namazda ayakta durma şartının (rükün) adını söyle!" },
-      { level: "Zor", text: "Namazın 5 vaktini sabahdan yatsıya sırasıyla say!" },
-      { level: "Zor", text: "Vitir namazının 3. rekatında okunan duaların adını söyle!" },
-      { level: "Zor", text: "Son oturuşta sırasıyla hangi dualar okunur?" },
-      { level: "Zor", text: "Ta'dîl-i erkân ne demektir? 1 cümleyle açıkla!" },
-      { level: "Zor", text: "Setr-i avret ve Necasetten taharet arasındaki farkı söyle!" },
-      { level: "Zor", text: "Mescid-i Nebevî'nin hangi şehirde olduğunu ve meşhur kubbesinin rengini söyle!" }
+      { level: "Kolay", text: "Namazda kıble hangi yöndür?" },
+      { level: "Kolay", text: "Abdestte ağza su verip çalkalamaya ne denir?" },
+      { level: "Kolay", text: "Namaz sonunda hangi yöne doğru önce selam verilir?" },
+      { level: "Kolay", text: "Sabah namazının sünneti kaç rekattır?" },
+      { level: "Kolay", text: "Abdeste başlarken hangi söz söylenir?" },
+      { level: "Orta", text: "Abdestin 4 farzından 2 tanesini söyle!" },
+      { level: "Orta", text: "Akşam namazının farzı ve sünneti kaç rekattır?" },
+      { level: "Orta", text: "Namazın dışındaki (hazırlık) şartlarından 2 tanesini say!" },
+      { level: "Orta", text: "Rükûdan doğrulup dik durduğumuz aşamaya ne denir?" },
+      { level: "Orta", text: "İki secde arasındaki kısa oturuşa ne ad verilir?" },
+      { level: "Orta", text: "Son oturuşta okunan dualardan 2 tanesini söyle!" },
+      { level: "Orta", text: "Secdede yere değmesi gereken alın ve burun dışında bir uzuv daha söyle!" },
+      { level: "Orta", text: "Yatsı namazının sonunda kılınan vacip namaz hangisidir?" },
+      { level: "Zor", text: "Öğle namazının toplam rekat sayısını ve bölümlerini say!" },
+      { level: "Zor", text: "Namazın içindeki şartlardan (rükünlerden) 3 tanesini say!" },
+      { level: "Zor", text: "Ta'dîl-i Erkân ne demektir?" },
+      { level: "Zor", text: "Abdestte baş, kulaklar ve boyun nasıl mesh edilir?" },
+      { level: "Zor", text: "Rükû ve secdede okunan tesbihlerin farkını söyle!" },
+      { level: "Zor", text: "Namazın dışındaki 6 şarttan 4 tanesini say!" },
+      { level: "Zor", text: "İkindi namazının sünneti ve farzı toplam kaç rekattır?" },
+      { level: "Zor", text: "Kur'an-ı Kerim'in en kısa suresi olan ve namazda okunan sure hangisidir?" }
     ];
 
-    let potatoTasksShuffled = [];
-    let potatoIdx = 0;
-    let potatoTurn = "A";
-    let potatoScoreA = 0;
-    let potatoScoreB = 0;
-    let potatoInterval = null;
-    let potatoTimeLeft = 15;
-    let potatoGameOver = false;
-
-    function clearPotatoTimer() {
-      if (potatoInterval) { clearInterval(potatoInterval); potatoInterval = null; }
-      const arena = document.getElementById("potatoArena");
-      if (arena) arena.classList.remove("danger-zone");
-      const ring = document.getElementById("potatoTimerRing");
-      if (ring) ring.classList.remove("danger");
+    let potatoScoreA = 0, potatoScoreB = 0, potatoTurn = "A", potatoRoundIndex = 0, potatoTimeLeft = 15, potatoInterval = null, potatoGameOver = false;
+    function clearPotatoTimer() { if (potatoInterval) { clearInterval(potatoInterval); potatoInterval = null; } }
+    function resetHotPotato() {
+      clearPotatoTimer();
+      potatoScoreA = 0; potatoScoreB = 0; potatoTurn = "A"; potatoRoundIndex = 0; potatoTimeLeft = 15; potatoGameOver = false;
+      document.getElementById("potatoWinnerBanner").classList.add("hidden");
+      document.getElementById("potatoTaskText").textContent = 'Başlamak için "Görevi Başlat" butonuna bas!';
+      document.getElementById("potatoLevelBadge").textContent = "Seviye: Hazır";
+      document.getElementById("potatoFeedback").textContent = "";
+      document.getElementById("potatoArena").classList.remove("danger-zone");
+      document.getElementById("btnPotatoCorrect").disabled = true;
+      document.getElementById("btnPotatoWrong").disabled = true;
+      document.getElementById("btnPotatoPass").disabled = true;
+      document.getElementById("btnPotatoStart").disabled = false;
+      const mcqBox = document.getElementById("potatoMcqOptions");
+      if (mcqBox) mcqBox.innerHTML = "";
+      renderHotPotatoUI();
     }
-
     function renderHotPotatoUI() {
-      document.getElementById("potatoTeamAPill").classList.toggle("active-turn", potatoTurn === "A" && !potatoGameOver);
-      document.getElementById("potatoTeamBPill").classList.toggle("active-turn", potatoTurn === "B" && !potatoGameOver);
       document.getElementById("potatoScoreA").textContent = `${potatoScoreA} / ${POTATO_WIN_SCORE}`;
       document.getElementById("potatoScoreB").textContent = `${potatoScoreB} / ${POTATO_WIN_SCORE}`;
       document.getElementById("potatoBarA").style.width = `${Math.min(100, (potatoScoreA / POTATO_WIN_SCORE) * 100)}%`;
       document.getElementById("potatoBarB").style.width = `${Math.min(100, (potatoScoreB / POTATO_WIN_SCORE) * 100)}%`;
+      document.getElementById("potatoTeamAPill").classList.toggle("active-turn", potatoTurn === "A" && !potatoGameOver);
+      document.getElementById("potatoTeamBPill").classList.toggle("active-turn", potatoTurn === "B" && !potatoGameOver);
       document.getElementById("potatoTurnBanner").textContent = potatoGameOver ? "🏆 OYUN BİTTİ!" : `Sıra: ${getTeamLabel(potatoTurn)}`;
-      document.getElementById("potatoRoundBadge").textContent = `Soru ${potatoIdx} / ${HOT_POTATO_TASKS.length}`;
+      document.getElementById("potatoRoundBadge").textContent = `Soru ${potatoRoundIndex} / ${HOT_POTATO_TASKS.length}`;
+      const ring = document.getElementById("potatoTimerRing");
+      ring.textContent = potatoTimeLeft;
+      const inDanger = potatoTimeLeft <= 5 && potatoInterval !== null;
+      ring.classList.toggle("danger", inDanger);
+      document.getElementById("potatoArena").classList.toggle("danger-zone", inDanger);
     }
-
     function startPotatoRound() {
       if (potatoGameOver) { resetHotPotato(); return; }
       clearPotatoTimer();
-      if (!potatoTasksShuffled.length) potatoTasksShuffled = [...HOT_POTATO_TASKS].sort(() => Math.random() - 0.5);
-      const task = potatoTasksShuffled[potatoIdx % potatoTasksShuffled.length];
-      potatoIdx++;
-
-      document.getElementById("potatoLevelBadge").textContent = `Seviye: ${task.level}`;
+      potatoTimeLeft = potatoMode === "chain" ? 60 : 15;
+      document.getElementById("potatoFeedback").textContent = "";
+      document.getElementById("btnPotatoCorrect").disabled = (potatoMode === "mcq");
+      document.getElementById("btnPotatoWrong").disabled = false;
+      document.getElementById("btnPotatoPass").disabled = false;
       const mcqBox = document.getElementById("potatoMcqOptions");
+      if (mcqBox) mcqBox.innerHTML = "";
+
       if (potatoMode === "mcq") {
-        const qList = getUnifiedTeamQuestions();
-        const mq = qList[potatoIdx % qList.length];
-        document.getElementById("potatoTaskText").textContent = mq.text;
-        mcqBox.innerHTML = "";
+        const pool = [...EXTRA_RICH_QUESTIONS, ...PUZZLE_QUESTION_BANKS.flat().filter(x => x.type === "mcq").map(x => ({ type: "mcq", text: x.question_text, options: x.options, correctIndex: Number(x.correct_index) }))];
+        const q = pool[potatoRoundIndex % pool.length];
+        potatoRoundIndex++;
+        document.getElementById("potatoLevelBadge").textContent = "Mod: 🎯 Şıklı Mini Bomba";
+        document.getElementById("potatoTaskText").textContent = q.text;
         mcqBox.classList.remove("hidden");
-        mq.options.forEach((opt, oi) => {
+        q.options.forEach((opt, i) => {
           const btn = document.createElement("button");
-          btn.className = "cloze-opt-btn";
-          btn.textContent = opt;
+          btn.className = "cloze-opt-btn"; btn.style.textAlign = "left"; btn.textContent = opt;
           btn.onclick = () => {
-            if (oi === mq.correctIndex) { btn.classList.add("correct"); markPotatoResult(true); }
-            else { btn.classList.add("wrong"); btn.classList.add("shake-wrong"); btn.disabled = true; sfxWrong(); }
+            if (!potatoInterval) return;
+            if (i === q.correctIndex) { btn.classList.add("correct"); markPotatoResult(true); }
+            else { btn.classList.add("wrong"); btn.disabled = true; sfxWrong(); }
           };
           mcqBox.appendChild(btn);
         });
       } else {
-        mcqBox.classList.add("hidden");
+        const task = HOT_POTATO_TASKS[potatoRoundIndex % HOT_POTATO_TASKS.length];
+        potatoRoundIndex++;
+        document.getElementById("potatoLevelBadge").textContent = potatoMode === "chain" ? "Mod: ⏱️ 60 Sn Zincir" : `Seviye: ${task.level}`;
         document.getElementById("potatoTaskText").textContent = task.text;
+        if (mcqBox) mcqBox.classList.add("hidden");
       }
-      document.getElementById("potatoFeedback").textContent = "";
-      document.getElementById("btnPotatoCorrect").disabled = false;
-      document.getElementById("btnPotatoWrong").disabled = false;
-      const passBtn = document.getElementById("btnPotatoPass"); if (passBtn) passBtn.disabled = false;
 
-      const isChain = potatoMode === "chain";
-      potatoTimeLeft = isChain ? 60 : 15;
-      const ring = document.getElementById("potatoTimerRing"), arena = document.getElementById("potatoArena");
-      ring.textContent = potatoTimeLeft; ring.classList.remove("danger"); arena.classList.remove("danger-zone");
       renderHotPotatoUI();
-
       potatoInterval = setInterval(() => {
         potatoTimeLeft--;
-        ring.textContent = potatoTimeLeft;
-        if (potatoTimeLeft <= 5 && potatoTimeLeft > 0) {
-          sfxTick();
-          ring.classList.add("danger");
-          arena.classList.add("danger-zone");
-        }
-        if (potatoTimeLeft <= 0) {
-          clearPotatoTimer();
-          sfxBoom();
-          ring.textContent = "💥";
-          const fb = document.getElementById("potatoFeedback");
-          fb.style.color = "#991b1b";
-          fb.textContent = `💥 Süre doldu! Patates ${getTeamLabel(potatoTurn)}'nun elinde patladı!`;
+        if (potatoTimeLeft > 0) { sfxTick(); renderHotPotatoUI(); }
+        else {
+          clearPotatoTimer(); sfxBoom(); renderHotPotatoUI();
           document.getElementById("btnPotatoCorrect").disabled = true;
           document.getElementById("btnPotatoWrong").disabled = true;
-          const pb = document.getElementById("btnPotatoPass"); if (pb) pb.disabled = true;
+          document.getElementById("btnPotatoPass").disabled = true;
+          const fb = document.getElementById("potatoFeedback");
+          fb.style.color = "#991b1b";
+          fb.textContent = `💥 SÜRE DOLDU! Patates ${getTeamLabel(potatoTurn)} elinde patladı! Sıra karşı gruba geçiyor.`;
           potatoTurn = potatoTurn === "A" ? "B" : "A";
           renderHotPotatoUI();
         }
       }, 1000);
     }
-
-    function markPotatoResult(isOk) {
+    function markPotatoResult(isCorrect) {
       if (potatoGameOver) return;
       clearPotatoTimer();
+      document.getElementById("btnPotatoCorrect").disabled = true;
+      document.getElementById("btnPotatoWrong").disabled = true;
+      document.getElementById("btnPotatoPass").disabled = true;
       const fb = document.getElementById("potatoFeedback");
-      if (isOk) {
+      if (isCorrect) {
         sfxCorrect();
         if (potatoTurn === "A") potatoScoreA++; else potatoScoreB++;
         fb.style.color = "#15803d";
-        fb.textContent = `🎉 Harika! ${getTeamLabel(potatoTurn)} +1 puan kazandı!`;
-        if (potatoScoreA >= POTATO_WIN_SCORE || potatoScoreB >= POTATO_WIN_SCORE) {
-          potatoGameOver = true;
-          const winnerLabel = potatoScoreA >= POTATO_WIN_SCORE ? getTeamLabel("A") : getTeamLabel("B");
-          const wb = document.getElementById("potatoWinnerBanner");
-          wb.textContent = `🏆 TEBRİKLER! ${winnerLabel} ${POTATO_WIN_SCORE} puana ulaştı ve Sıcak Patates şampiyonu oldu! (${potatoScoreA} - ${potatoScoreB})`;
-          wb.classList.remove("hidden");
-          document.getElementById("btnPotatoCorrect").disabled = true;
-          document.getElementById("btnPotatoWrong").disabled = true;
-          const pbEnd = document.getElementById("btnPotatoPass"); if (pbEnd) pbEnd.disabled = true;
-          document.getElementById("btnPotatoStart").textContent = "🔄 Yeni Oyun Başlat";
-          renderHotPotatoUI();
-          launchConfetti();
-          return;
-        }
+        fb.textContent = `🎉 +1 Puan! ${getTeamLabel(potatoTurn)} görevi başarıyla bildi!`;
       } else {
         sfxWrong();
         fb.style.color = "#b45309";
-        fb.textContent = `➡️ Pas! Sıra diğer gruba geçti.`;
+        fb.textContent = `❌ Pas geçildi! Sıra karşı gruba geçiyor.`;
       }
-      document.getElementById("btnPotatoCorrect").disabled = true;
-      document.getElementById("btnPotatoWrong").disabled = true;
-      const pb2 = document.getElementById("btnPotatoPass"); if (pb2) pb2.disabled = true;
-      potatoTurn = potatoTurn === "A" ? "B" : "A";
+      if (potatoScoreA >= POTATO_WIN_SCORE || potatoScoreB >= POTATO_WIN_SCORE) {
+        potatoGameOver = true;
+        document.getElementById("btnPotatoStart").disabled = true;
+        const winnerLabel = potatoScoreA >= POTATO_WIN_SCORE ? getTeamLabel("A") : getTeamLabel("B");
+        const w = document.getElementById("potatoWinnerBanner");
+        w.textContent = `🏆 TEBRİKLER! ${winnerLabel} ${POTATO_WIN_SCORE} puana ulaştı ve Sıcak Patates şampiyonu oldu! (${potatoScoreA} - ${potatoScoreB})`;
+        w.classList.remove("hidden");
+        launchConfetti();
+      } else {
+        potatoTurn = potatoTurn === "A" ? "B" : "A";
+      }
       renderHotPotatoUI();
     }
 
-    function resetHotPotato() {
-      clearPotatoTimer();
-      potatoTasksShuffled = [...HOT_POTATO_TASKS].sort(() => Math.random() - 0.5);
-      potatoIdx = 0; potatoTurn = "A"; potatoScoreA = 0; potatoScoreB = 0; potatoGameOver = false;
-      document.getElementById("potatoWinnerBanner").classList.add("hidden");
-      document.getElementById("potatoTimerRing").textContent = potatoMode === "chain" ? "60" : "15";
-      document.getElementById("potatoLevelBadge").textContent = "Seviye: Hazır";
-      document.getElementById("potatoTaskText").textContent = "Başlamak için \"Görevi Başlat\" butonuna bas!";
-      document.getElementById("potatoFeedback").textContent = "";
-      document.getElementById("btnPotatoCorrect").disabled = true;
-      document.getElementById("btnPotatoWrong").disabled = true;
-      const pbR = document.getElementById("btnPotatoPass"); if (pbR) pbR.disabled = true;
-      document.getElementById("btnPotatoStart").textContent = "⏱️ Görevi Başlat / Yeni Görev";
-      renderHotPotatoUI();
-    }
+    /* =======================================================
+       5) YAPBOZ KAPIŞMASI
+       ======================================================= */
+    let battlePuzzleA = null, battlePuzzleB = null, battlePlacedA = [], battlePlacedB = [], battleTurn = "A", battleQuestions = [], battleQIndex = 0;
 
-    /* 3) Yapboz Kapışması */
-    let battleInitialized = false;
-    let battlePuzzleA = null;
-    let battlePuzzleB = null;
-    let battlePlacedA = [];
-    let battlePlacedB = [];
-    let battleTurn = "A";
-    let battleQueue = [];
-    let battleQIdx = 0;
-
-    function initPuzzleBattleIfNeeded() { if (!battleInitialized) resetPuzzleBattle(); }
+    function initPuzzleBattleIfNeeded() { if (!battlePuzzleA) resetPuzzleBattle(); else renderPuzzleBattleUI(); }
     function resetPuzzleBattle() {
-      battleInitialized = true;
-      const pool = (puzzleList.length >= 2 ? puzzleList : FALLBACK_MOSQUE_PUZZLES).slice().sort(() => Math.random() - 0.5);
-      battlePuzzleA = pool[0]; battlePuzzleB = pool[1] || pool[0];
-      battlePlacedA = []; battlePlacedB = []; battleTurn = "A"; battleQueue = getUnifiedTeamQuestions(); battleQIdx = 0;
+      const pool = puzzleList.length >= 2 ? [...puzzleList].sort(() => Math.random() - 0.5) : [...FALLBACK_MOSQUE_PUZZLES];
+      battlePuzzleA = pool[0]; battlePuzzleB = pool[1];
+      battlePlacedA = []; battlePlacedB = []; battleTurn = "A";
+      battleQuestions = buildCombinedGroupQuestions(); battleQIndex = 0;
       document.getElementById("battleWinnerBanner").classList.add("hidden");
+      document.getElementById("battleQuestionCard").classList.remove("hidden");
       document.getElementById("battleStoryA").classList.add("hidden");
       document.getElementById("battleStoryB").classList.add("hidden");
       document.getElementById("battleFeedback").textContent = "";
-      document.getElementById("battleQuestionCard").classList.remove("hidden");
-      updateDynamicTeamTexts();
-      renderPuzzleBattle();
+      renderPuzzleBattleUI();
     }
-    function renderPuzzleBattle() {
+    function renderMiniBoard(elId, puzzle, placedArr) {
+      const el = document.getElementById(elId); el.style.backgroundImage = `url('${puzzle.image_url}')`; el.innerHTML = "";
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement("div"); const isOpen = placedArr.includes(i);
+        c.className = "battle-cell " + (isOpen ? "open" : "locked"); c.textContent = isOpen ? "" : `#${i + 1}`;
+        el.appendChild(c);
+      }
+    }
+    function renderPuzzleBattleUI() {
+      if (!battlePuzzleA || !battlePuzzleB) return;
       document.getElementById("battleTitleA").textContent = battlePuzzleA.title;
       document.getElementById("battleTitleB").textContent = battlePuzzleB.title;
       document.getElementById("battleCountA").textContent = `${battlePlacedA.length} / 6`;
       document.getElementById("battleCountB").textContent = `${battlePlacedB.length} / 6`;
-
-      const bA = document.getElementById("battleBoardA"); bA.style.backgroundImage = `url('${battlePuzzleA.image_url}')`; bA.innerHTML = "";
-      for (let i = 0; i < 6; i++) { const c = document.createElement("div"); c.className = "battle-cell " + (battlePlacedA.includes(i) ? "open" : "locked"); c.textContent = battlePlacedA.includes(i) ? "" : `🔒 ${i+1}`; bA.appendChild(c); }
-
-      const bB = document.getElementById("battleBoardB"); bB.style.backgroundImage = `url('${battlePuzzleB.image_url}')`; bB.innerHTML = "";
-      for (let i = 0; i < 6; i++) { const c = document.createElement("div"); c.className = "battle-cell " + (battlePlacedB.includes(i) ? "open" : "locked"); c.textContent = battlePlacedB.includes(i) ? "" : `🔒 ${i+1}`; bB.appendChild(c); }
-
+      renderMiniBoard("battleBoardA", battlePuzzleA, battlePlacedA);
+      renderMiniBoard("battleBoardB", battlePuzzleB, battlePlacedB);
       document.getElementById("battleTurnBadge").textContent = `Sıra: ${getTeamLabel(battleTurn)}`;
-      const q = battleQueue[battleQIdx % battleQueue.length];
-      document.getElementById("battleQText").textContent = q.text;
-      const og = document.getElementById("battleQOptions"); og.innerHTML = "";
-      q.options.forEach((opt, idx) => { const btn = document.createElement("button"); btn.className = "cloze-opt-btn"; btn.textContent = opt; btn.onclick = () => answerBattleQuestion(idx, btn); og.appendChild(btn); });
-    }
-    function answerBattleQuestion(idx, btn) {
+      updateDynamicTeamTexts();
       if (battlePlacedA.length >= 6 || battlePlacedB.length >= 6) return;
-      const q = battleQueue[battleQIdx % battleQueue.length], fb = document.getElementById("battleFeedback");
+      const q = battleQuestions[battleQIndex % battleQuestions.length];
+      document.getElementById("battleQText").textContent = q.text;
+      const od = document.getElementById("battleQOptions"); od.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button"); b.className = "cloze-opt-btn"; b.style.textAlign = "left"; b.textContent = opt;
+        b.onclick = () => answerBattleQuestion(i, b, q); od.appendChild(b);
+      });
+    }
+    function answerBattleQuestion(idx, btnEl, q) {
+      if (battlePlacedA.length >= 6 || battlePlacedB.length >= 6) return;
+      const fb = document.getElementById("battleFeedback");
       if (idx === q.correctIndex) {
         sfxCorrect();
-        btn.classList.add("correct");
-        if (battleTurn === "A") { for (let i = 0; i < 6; i++) if (!battlePlacedA.includes(i)) { battlePlacedA.push(i); break; } }
-        else { for (let i = 0; i < 6; i++) if (!battlePlacedB.includes(i)) { battlePlacedB.push(i); break; } }
-        fb.style.color = "#15803d"; fb.textContent = `🎉 Doğru! ${getTeamLabel(battleTurn)} 1 yapboz parçası açtı!`;
-        if (battlePlacedA.length >= 6 || battlePlacedB.length >= 6) {
-          const w = document.getElementById("battleWinnerBanner");
-          w.textContent = battlePlacedA.length >= 6 ? `🏆 ŞAMPİYON: ${getTeamLabel("A")} (${battlePuzzleA.title})` : `🏆 ŞAMPİYON: ${getTeamLabel("B")} (${battlePuzzleB.title})`;
-          w.classList.remove("hidden");
-          if (battlePlacedA.length >= 6) { const sA = document.getElementById("battleStoryA"); sA.textContent = `📍 ${battlePuzzleA.location} — ${battlePuzzleA.info_text}`; sA.classList.remove("hidden"); }
-          if (battlePlacedB.length >= 6) { const sB = document.getElementById("battleStoryB"); sB.textContent = `📍 ${battlePuzzleB.location} — ${battlePuzzleB.info_text}`; sB.classList.remove("hidden"); }
-          renderPuzzleBattle(); launchConfetti(); return;
+        const arr = battleTurn === "A" ? battlePlacedA : battlePlacedB;
+        if (arr.length < 6) arr.push(arr.length);
+        fb.style.color = "#15803d"; fb.textContent = `🎉 Harika! ${getTeamLabel(battleTurn)} 1 parça açtı!`;
+        if (arr.length === 6) {
+          renderPuzzleBattleUI();
+          const winBanner = document.getElementById("battleWinnerBanner");
+          winBanner.textContent = battleTurn === "A" ? `🏆 ŞAMPİYON: ${getTeamLabel("A")} (${battlePuzzleA.title})` : `🏆 ŞAMPİYON: ${getTeamLabel("B")} (${battlePuzzleB.title})`;
+          winBanner.classList.remove("hidden");
+          const sBox = document.getElementById(battleTurn === "A" ? "battleStoryA" : "battleStoryB");
+          sBox.textContent = `📜 ${(battleTurn === "A" ? battlePuzzleA : battlePuzzleB).info_text}`;
+          sBox.classList.remove("hidden");
+          document.getElementById("battleQuestionCard").classList.add("hidden");
+          launchConfetti(); return;
         }
       } else {
         sfxWrong();
-        btn.classList.add("wrong");
         fb.style.color = "#b45309"; fb.textContent = `❌ Yanlış! Sıra diğer gruba geçti.`;
       }
-      battleQIdx++; battleTurn = battleTurn === "A" ? "B" : "A";
-      setTimeout(() => renderPuzzleBattle(), 650);
+      battleTurn = battleTurn === "A" ? "B" : "A"; battleQIndex++;
+      setTimeout(renderPuzzleBattleUI, 650);
     }
 
     /* =======================================================
-       İLAHİ DİNLEME KÖŞESİ (Supabase Storage Public URL)
+       İLAHİ ÇALAR (DÜZELTİLDİ: Güvenilir yükleme, hata yakalama,
+       çalışan URL + Web Audiofallback ilahi melodisi)
        ======================================================= */
-    const ILAHI_TRACKS = {
+    const ILAHI_PLAYLIST = {
       abdest: {
         title: "Abdest İlahisi",
-        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/abdest_ilahisi.mp3"
+        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/abdest-ilahisi.mp3",
+        tempo: 112,
+        notes: [
+          [293.66, 0.45], [329.63, 0.45], [349.23, 0.45], [392.00, 0.9],
+          [349.23, 0.45], [329.63, 0.45], [293.66, 0.9],
+          [261.63, 0.45], [293.66, 0.45], [329.63, 0.45], [349.23, 0.9],
+          [329.63, 0.45], [293.66, 0.45], [261.63, 0.45], [293.66, 0.9]
+        ]
       },
       namaz: {
         title: "Namaz İlahisi",
-        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/namaz_ilahisi.mp3"
+        url: "https://xmhduwynhskjsqwekzos.supabase.co/storage/v1/object/public/sureler/namaz-ilahisi.mp3",
+        tempo: 98,
+        notes: [
+          [329.63, 0.5], [392.00, 0.5], [440.00, 0.5], [392.00, 1.0],
+          [349.23, 0.5], [329.63, 0.5], [293.66, 1.0],
+          [329.63, 0.5], [349.23, 0.5], [392.00, 0.5], [329.63, 1.0],
+          [293.66, 0.5], [261.63, 0.5], [293.66, 1.2]
+        ]
       }
     };
 
     let ilahiAudio = null;
     let activeIlahiKey = null;
+    let synthFallbackTimer = null;
+    let synthFallbackStep = 0;
 
-    function updateIlahiButtons() {
-      const btnA = document.getElementById("btnIlahiAbdest");
-      const btnN = document.getElementById("btnIlahiNamaz");
-      const btnStop = document.getElementById("btnIlahiStop");
-      const isPlaying = !!(ilahiAudio && !ilahiAudio.paused && activeIlahiKey);
-
-      if (btnA) {
-        btnA.classList.toggle("playing", activeIlahiKey === "abdest" && isPlaying);
-        btnA.textContent = (activeIlahiKey === "abdest" && isPlaying) ? "⏸️ Abdest İlahisi" : "💧 Abdest İlahisi";
+    function stopSynthFallback() {
+      if (synthFallbackTimer) {
+        clearTimeout(synthFallbackTimer);
+        synthFallbackTimer = null;
       }
-      if (btnN) {
-        btnN.classList.toggle("playing", activeIlahiKey === "namaz" && isPlaying);
-        btnN.textContent = (activeIlahiKey === "namaz" && isPlaying) ? "⏸️ Namaz İlahisi" : "🤲 Namaz İlahisi";
-      }
-      if (btnStop) {
-        btnStop.classList.toggle("hidden", !activeIlahiKey);
-      }
+      synthFallbackStep = 0;
     }
 
-    function setIlahiStatus(msg) {
-      const el = document.getElementById("ilahiStatus");
-      if (el) el.textContent = msg;
+    function playSynthIlahi(key) {
+      stopSynthFallback();
+      const track = ILAHI_PLAYLIST[key];
+      if (!track) return;
+      const volInput = document.getElementById("ilahiVolume");
+      const vol = volInput ? parseFloat(volInput.value) : 0.7;
+      const ctx = getSfxCtx();
+      if (!ctx) {
+        updateIlahiUI("Ses sistemi kullanılamıyor");
+        return;
+      }
+
+      const bar = document.getElementById("ilahiProgressFill");
+      activeIlahiKey = key;
+      updateIlahiUI(`🎵 Çalınıyor: ${track.title} (Melodi)`);
+
+      function step() {
+        if (activeIlahiKey !== key) return;
+        const idx = synthFallbackStep % track.notes.length;
+        const [freq, dur] = track.notes[idx];
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(Math.max(0.01, vol * 0.14), ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur * 0.95);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (_) {}
+
+        synthFallbackStep++;
+        const progressPct = ((idx + 1) / track.notes.length) * 100;
+        if (bar) bar.style.width = `${progressPct}%`;
+
+        if (synthFallbackStep >= track.notes.length && !ilahiLoopEnabled) {
+          synthFallbackTimer = setTimeout(() => {
+            if (activeIlahiKey === key) stopIlahi();
+          }, dur * 1000);
+          return;
+        }
+        synthFallbackTimer = setTimeout(step, dur * 1000);
+      }
+      step();
     }
 
     function toggleIlahi(key) {
-      const track = ILAHI_TRACKS[key];
-      if (!track) return;
-
-      if (activeIlahiKey === key && ilahiAudio) {
-        if (ilahiAudio.paused) {
-          ilahiAudio.play().then(() => {
-            setIlahiStatus(`Çalıyor: ${track.title}`);
-            updateIlahiButtons();
-          }).catch(() => {
-            setIlahiStatus("Tarayıcı otomatik oynatmayı engelledi");
-          });
-        } else {
-          ilahiAudio.pause();
-          setIlahiStatus(`Duraklatıldı: ${track.title}`);
-          updateIlahiButtons();
-        }
+      if (activeIlahiKey === key) {
+        stopIlahi();
         return;
       }
+
+      const track = ILAHI_PLAYLIST[key];
+      if (!track) return;
 
       stopAllAudio();
       stopIlahi();
 
       activeIlahiKey = key;
       const volInput = document.getElementById("ilahiVolume");
-      const vol = volInput ? Number(volInput.value) : 0.7;
+      const vol = volInput ? parseFloat(volInput.value) : 0.7;
 
-      ilahiAudio = new Audio(track.url);
-      ilahiAudio.volume = isNaN(vol) ? 0.7 : vol;
-      ilahiAudio.loop = ilahiLoopEnabled;
-      ilahiAudio.ontimeupdate = () => {
-        const pf = document.getElementById("ilahiProgressFill");
-        if (pf && ilahiAudio && ilahiAudio.duration) pf.style.width = `${(ilahiAudio.currentTime / ilahiAudio.duration) * 100}%`;
-      };
-      ilahiAudio.onended = () => {
-        activeIlahiKey = null;
-        ilahiAudio = null;
-        const pf = document.getElementById("ilahiProgressFill"); if (pf) pf.style.width = "0%";
-        setIlahiStatus("Tamamlandı");
-        updateIlahiButtons();
-      };
-      ilahiAudio.onerror = () => {
-        activeIlahiKey = null;
-        ilahiAudio = null;
-        setIlahiStatus("Ses yüklenemedi (dosya adı/yetki kontrol edin)");
-        updateIlahiButtons();
-      };
+      updateIlahiUI(`⏳ Yükleniyor: ${track.title}...`);
 
-      setIlahiStatus(`Yükleniyor: ${track.title}...`);
-      updateIlahiButtons();
-      ilahiAudio.play().then(() => {
-        setIlahiStatus(`Çalıyor: ${track.title}`);
-        updateIlahiButtons();
-      }).catch(() => {
-        setIlahiStatus("Oynatmak için tekrar dokunun");
-        updateIlahiButtons();
-      });
+      try {
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.volume = vol;
+        audio.loop = ilahiLoopEnabled;
+        audio.src = track.url;
+        ilahiAudio = audio;
+
+        audio.ontimeupdate = () => {
+          const bar = document.getElementById("ilahiProgressFill");
+          if (bar && audio.duration) {
+            bar.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+          }
+        };
+
+        audio.onended = () => {
+          if (!ilahiLoopEnabled) stopIlahi();
+        };
+
+        let fallbackTriggered = false;
+        const triggerFallback = () => {
+          if (fallbackTriggered || activeIlahiKey !== key) return;
+          fallbackTriggered = true;
+          if (ilahiAudio) {
+            try { ilahiAudio.pause(); ilahiAudio.src = ""; } catch (_) {}
+            ilahiAudio = null;
+          }
+          playSynthIlahi(key);
+        };
+
+        audio.onerror = triggerFallback;
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (activeIlahiKey === key && !fallbackTriggered) {
+                updateIlahiUI(`🎵 Çalınıyor: ${track.title}`);
+              }
+            })
+            .catch(triggerFallback);
+        } else {
+          updateIlahiUI(`🎵 Çalınıyor: ${track.title}`);
+        }
+      } catch (_) {
+        playSynthIlahi(key);
+      }
     }
 
     function stopIlahi() {
+      stopSynthFallback();
       if (ilahiAudio) {
         try {
           ilahiAudio.pause();
@@ -3292,19 +3321,30 @@
         ilahiAudio = null;
       }
       activeIlahiKey = null;
-      const pf = document.getElementById("ilahiProgressFill"); if (pf) pf.style.width = "0%";
-      setIlahiStatus("Hazır");
-      updateIlahiButtons();
+      const bar = document.getElementById("ilahiProgressFill");
+      if (bar) bar.style.width = "0%";
+      updateIlahiUI("Hazır");
     }
 
     function setIlahiVolume(val) {
-      const v = Number(val);
-      if (ilahiAudio && !isNaN(v)) {
-        ilahiAudio.volume = Math.max(0, Math.min(1, v));
+      const v = parseFloat(val);
+      if (ilahiAudio) {
+        ilahiAudio.volume = v;
       }
     }
 
-    document.addEventListener("DOMContentLoaded", initApp);
+    function updateIlahiUI(statusText) {
+      const statusEl = document.getElementById("ilahiStatus");
+      if (statusEl) statusEl.textContent = statusText;
+      const bA = document.getElementById("btnIlahiAbdest");
+      const bN = document.getElementById("btnIlahiNamaz");
+      const bS = document.getElementById("btnIlahiStop");
+      if (bA) bA.classList.toggle("playing", activeIlahiKey === "abdest");
+      if (bN) bN.classList.toggle("playing", activeIlahiKey === "namaz");
+      if (bS) bS.classList.toggle("hidden", !activeIlahiKey);
+    }
+
+    initApp();
   </script>
 </body>
 </html>
